@@ -1,9 +1,11 @@
 import express from "express";
-import { getMyBoutiques, switchBoutique, updateDailyOrderLimit, getActiveBoutique, getDailyOrderLimit } from "../controllers/boutiqueController";
+import { createBoutique, getMyBoutiques, switchBoutique, updateDailyOrderLimit, getActiveBoutique, getDailyOrderLimit } from "../controllers/boutiqueController";
 import { requireBoutique } from "../middleware/boutiqueMiddleware";
 import { authMiddleware } from "../middleware/authMiddleware";
 
 const router = express.Router();
+
+router.post("/create", authMiddleware, createBoutique);
 
 router.post("/switch", authMiddleware, requireBoutique, switchBoutique);
 

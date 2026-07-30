@@ -303,7 +303,7 @@ export default function OrderDetails() {
     const pdfMoney = (amount = 0) => `${pdfFont === "Poppins" ? "₹" : "Rs. "}${amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     const textRight = (value: string, y: number) => doc.text(value, right, y, { align: "right" });
 
-    doc.setTextColor(6, 95, 70);
+    doc.setTextColor(29, 29, 31);
     doc.setFont(pdfFont, "bold");
     doc.setFontSize(18);
     doc.text("TailorPro", left, 25);
@@ -317,7 +317,7 @@ export default function OrderDetails() {
     doc.setFontSize(9);
     doc.text("Tailoring and boutique services", left, 31);
     textRight(`Issued ${date(new Date().toISOString())}`, 38);
-    doc.setDrawColor(4, 120, 87);
+    doc.setDrawColor(29, 29, 31);
     doc.setLineWidth(0.6);
     doc.line(left, 47, right, 47);
 
@@ -399,24 +399,35 @@ export default function OrderDetails() {
       ...(extraChargesTotal > 0 ? [["Total extra charges", pdfMoney(extraChargesTotal)]] : []),
       ...((order.discountAmount || 0) > 0 ? [[offerLabel, `- ${pdfMoney(order.discountAmount)}`]] : []),
       ["Final total", pdfMoney(order.totalAmount)],
-      ["Advance received", `- ${pdfMoney(order.advanceGiven)}`],
+      ["Total payment received", `- ${pdfMoney(order.advanceGiven)}`],
       ["Balance due", pdfMoney(order.balanceDue)],
     ];
     summary.forEach(([label, value], index) => {
-      const isTotal = label === "Final total" || label === "Balance due";
+      const isBalance = label === "Balance due";
+      const isPaymentReceived = label === "Total payment received";
+      const isTotal = label === "Final total" || isBalance;
       const rowY = y + index * 8;
       if (label === "Final total") {
         doc.setDrawColor(209, 213, 219);
         doc.setLineWidth(0.5);
         doc.line(90, rowY - 5.5, right, rowY - 5.5);
       }
-      if (label === "Balance due") {
-        doc.setFillColor(236, 253, 245);
+      if (isBalance) {
+        if (Number(order.balanceDue || 0) === 0) doc.setFillColor(236, 253, 245);
+        else doc.setFillColor(255, 251, 235);
         doc.rect(90, rowY - 5.8, right - 90, 10, "F");
       }
-      doc.setFont(pdfFont, isTotal ? "bold" : "normal");
+      doc.setFont(pdfFont, isTotal || isPaymentReceived ? "bold" : "normal");
       doc.setFontSize(isTotal ? 12 : 10);
-      doc.setTextColor(label === "Balance due" ? 6 : 75, label === "Balance due" ? 95 : 85, label === "Balance due" ? 70 : 99);
+      if (isPaymentReceived) {
+        doc.setTextColor(4, 120, 87);
+      } else if (isBalance && Number(order.balanceDue || 0) === 0) {
+        doc.setTextColor(4, 120, 87);
+      } else if (isBalance) {
+        doc.setTextColor(180, 83, 9);
+      } else {
+        doc.setTextColor(75, 85, 99);
+      }
       doc.text(label, 93, rowY);
       doc.text(value, right - 3, rowY, { align: "right" });
     });

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import api from "@/lib/axios";
 import { useAuth } from "@/app/context/AuthContext";
+import { Building2, Plus, X } from "lucide-react";
 
 export default function BoutiqueSettingsPage() {
   const { user, setUser } = useAuth();
@@ -17,17 +18,32 @@ export default function BoutiqueSettingsPage() {
   const [showSwitchModal, setShowSwitchModal] = useState(false);
   const [selectedBoutique, setSelectedBoutique] = useState<any>(null);
   const [isSwitching, setIsSwitching] = useState(false);
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [isCreating, setIsCreating] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [newBoutique, setNewBoutique] = useState({
+    name: "",
+    tailorType: "both",
+    dailyOrderLimit: 15,
+    phone: "",
+    address: "",
+  });
+
+  const loadBoutiques = async () => {
+    const { data } = await api.get("/api/boutique/my-boutiques");
+    setBoutiques(data);
+  };
+
+  const loadDailyLimit = async () => {
+    const { data } = await api.get("/api/boutique/daily-limit");
+    setDailyOrderLimit(data?.dailyOrderLimit ?? null);
+  };
 
   useEffect(() => {
-    api.get("/api/boutique/my-boutiques").then((res) => {
-    setBoutiques(res.data);
-
-    api.get("/api/boutique/daily-limit").then((res) => {
-    
-    setDailyOrderLimit(res.data?.dailyOrderLimit ?? null);
-  });
+    Promise.all([loadBoutiques(), loadDailyLimit()]).catch(() => {
+      setStatusMessage("Unable to load boutique settings");
     });
-  }, []);
+  }, [user?.activeBoutique]);
 
   const saveLimit = async () => {
     try {
@@ -56,9 +72,35 @@ const switchBoutique = async () => {
     });
 
     setUser(res.data.user);
+    setStatusMessage(`${selectedBoutique.name} is now active`);
+    await loadDailyLimit();
+  } catch (error: any) {
+    setStatusMessage(error.response?.data?.message || "Failed to switch boutique");
   } finally {
     setIsSwitching(false);
     setShowSwitchModal(false);
+  }
+};
+
+const createBoutique = async (event: React.FormEvent) => {
+  event.preventDefault();
+  if (!newBoutique.name.trim()) {
+    setFormError("Boutique name is required");
+    return;
+  }
+  try {
+    setIsCreating(true);
+    setFormError("");
+    const { data } = await api.post("/api/boutique/create", newBoutique);
+    setBoutiques((current) => [...current, data.boutique]);
+    if (data.user) setUser(data.user);
+    setNewBoutique({ name: "", tailorType: "both", dailyOrderLimit: 15, phone: "", address: "" });
+    setShowCreateModal(false);
+    setStatusMessage("Boutique added successfully");
+  } catch (error: any) {
+    setFormError(error.response?.data?.message || "Unable to add boutique");
+  } finally {
+    setIsCreating(false);
   }
 };
 
@@ -66,13 +108,12 @@ const switchBoutique = async () => {
   return (
     <div className="mx-auto max-w-2xl space-y-8 px-4 pb-4 pt-8 sm:px-6 sm:pb-6 sm:pt-10 lg:px-8 lg:pb-8 lg:pt-12">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-brand-color">
-          Boutique Settings
-        </h1>
-        <p className="text-gray-600 mt-3 font-semibold text-lg">
-          Manage your boutiques and configure daily order limits.
-        </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-brand-color">Boutique Settings</h1>
+          <p className="mt-3 text-lg font-semibold text-gray-600">Manage your boutiques and configure each workspace.</p>
+        </div>
+        
       </div>
 
       {/* Daily Order Limit Card */}
@@ -81,8 +122,7 @@ const switchBoutique = async () => {
           Daily Order Limit
         </h2>
         <p className="text-md font-semibold text-gray-600 mb-4">
-          Set the maximum number of orders allowed per day
-          boutique.
+          Set the maximum number of orders allowed per day for the active boutique.
         </p>
 
         <div className="flex items-center gap-4">
@@ -126,9 +166,14 @@ const switchBoutique = async () => {
 
       {/* Boutiques Section */}
       <div>
+        <div className="flex justify-between mb-5">
         <h2 className="text-2xl font-bold text-brand-color mb-4">
           My Boutiques
         </h2>
+        <button type="button" onClick={() => setShowCreateModal(true)} className="flex items-center w-fit justify-center gap-2 rounded-[2px] border border-brand-color bg-brand-color px-5 py-3 text-sm font-semibold text-white hover:bg-transparent hover:text-brand-color">
+           Add boutique
+        </button>
+        </div>
 
         <div className="space-y-4">
           {boutiques.map((b) => {
@@ -162,7 +207,7 @@ const switchBoutique = async () => {
                       setShowSwitchModal(true);
                     }}
 
-                    className="bg-brand-color text-white font-semibold px-4 py-2 rounded-lg hover:bg-brand-color/80"
+                    className="rounded-[2px] border border-brand-color bg-brand-color px-4 py-2 font-semibold text-white hover:bg-transparent hover:text-brand-color"
                   >
                     Switch
                   </button>
@@ -175,8 +220,8 @@ const switchBoutique = async () => {
 
       {showSwitchModal && (
   <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-    <div className="bg-white rounded-xl w-full max-w-md p-6 shadow-lg">
-      <h2 className="text-xl text-center font-bold text-blue-600 mb-2">
+    <div className="w-full max-w-md rounded-[4px] bg-white p-6 shadow-lg">
+      <h2 className="mb-2 text-center text-xl font-bold text-brand-color">
         Switch Boutique?
       </h2>
 
@@ -201,7 +246,7 @@ const switchBoutique = async () => {
         <button
           onClick={switchBoutique}
           disabled={isSwitching}
-          className="px-4 py-2 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 disabled:opacity-50"
+          className="rounded-[2px] border border-brand-color bg-brand-color px-4 py-2 font-semibold text-white hover:bg-transparent hover:text-brand-color disabled:opacity-50"
         >
           {isSwitching ? "Switching..." : "Yes, Switch"}
         </button>
@@ -209,6 +254,32 @@ const switchBoutique = async () => {
     </div>
   </div>
 )}
+
+      {showCreateModal && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
+          <form onSubmit={createBoutique} className="w-full max-w-lg rounded-[4px] bg-white shadow-xl">
+            <div className="flex items-start justify-between border-b border-gray-200 p-6">
+              <div className="flex gap-3">
+                <span className="grid h-10 w-10 place-items-center rounded-[2px] bg-brand-color/10 text-brand-color"><Building2 size={20} /></span>
+                <div><h2 className="text-xl font-bold text-gray-900">Add another boutique</h2><p className="mt-1 text-sm text-gray-500">This boutique gets separate staff, customers, orders, and settings.</p></div>
+              </div>
+              <button type="button" onClick={() => setShowCreateModal(false)} aria-label="Close add boutique"><X size={20} /></button>
+            </div>
+            <div className="grid gap-4 p-6 sm:grid-cols-2">
+              <label className="sm:col-span-2"><span className="mb-1.5 block text-sm font-semibold text-gray-700">Boutique name</span><input required value={newBoutique.name} onChange={(event) => setNewBoutique({ ...newBoutique, name: event.target.value })} className="h-11 w-full border border-gray-300 px-3 outline-none focus:border-brand-color" placeholder="e.g. Tani Bridal Studio" /></label>
+              <label><span className="mb-1.5 block text-sm font-semibold text-gray-700">Tailoring type</span><select value={newBoutique.tailorType} onChange={(event) => setNewBoutique({ ...newBoutique, tailorType: event.target.value })} className="h-11 w-full border border-gray-300 bg-white px-3 outline-none focus:border-brand-color"><option value="both">Ladies and gents</option><option value="ladies">Ladies</option><option value="gents">Gents</option></select></label>
+              <label><span className="mb-1.5 block text-sm font-semibold text-gray-700">Daily order limit</span><input type="number" min="1" value={newBoutique.dailyOrderLimit} onChange={(event) => setNewBoutique({ ...newBoutique, dailyOrderLimit: Math.max(Number(event.target.value) || 1, 1) })} className="h-11 w-full border border-gray-300 px-3 outline-none focus:border-brand-color" /></label>
+              <label><span className="mb-1.5 block text-sm font-semibold text-gray-700">Phone</span><input type="tel" value={newBoutique.phone} onChange={(event) => setNewBoutique({ ...newBoutique, phone: event.target.value })} className="h-11 w-full border border-gray-300 px-3 outline-none focus:border-brand-color" /></label>
+              <label><span className="mb-1.5 block text-sm font-semibold text-gray-700">Address</span><input value={newBoutique.address} onChange={(event) => setNewBoutique({ ...newBoutique, address: event.target.value })} className="h-11 w-full border border-gray-300 px-3 outline-none focus:border-brand-color" /></label>
+              {formError && <p role="alert" className="sm:col-span-2 border border-red-200 bg-red-50 p-3 text-sm text-red-700">{formError}</p>}
+            </div>
+            <div className="flex justify-end gap-3 border-t border-gray-200 bg-gray-50 px-6 py-4">
+              <button type="button" onClick={() => setShowCreateModal(false)} className="border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700">Cancel</button>
+              <button type="submit" disabled={isCreating} className="border border-brand-color bg-brand-color px-5 py-2 text-sm font-semibold text-white hover:bg-transparent hover:text-brand-color disabled:opacity-50">{isCreating ? "Adding..." : "Add boutique"}</button>
+            </div>
+          </form>
+        </div>
+      )}
 
     </div>
   );

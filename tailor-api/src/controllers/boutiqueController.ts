@@ -2,6 +2,58 @@ import { Request, Response } from "express";
 import User from "../models/User";
 import Boutique from "../models/Boutique";
 
+export const createBoutique = async (req: Request, res: Response) => {
+  try {
+    const userContext = (req as any).user;
+    if (!userContext || userContext.role !== "owner") {
+      return res.status(403).json({ message: "Only owners can add boutiques" });
+    }
+
+    const name = String(req.body.name || "").trim();
+    if (!name) return res.status(400).json({ message: "Boutique name is required" });
+
+    const owner = await User.findById(userContext.userId);
+    if (!owner) return res.status(404).json({ message: "Owner not found" });
+
+    const duplicate = await Boutique.findOne({
+      owner: owner._id,
+      name: { $regex: `^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, $options: "i" },
+    });
+    if (duplicate) return res.status(409).json({ message: "You already have a boutique with this name" });
+
+    const boutique = await Boutique.create({
+      name,
+      owner: owner._id,
+      tailorType: ["gents", "ladies", "both"].includes(req.body.tailorType) ? req.body.tailorType : "both",
+      dailyOrderLimit: Math.max(Number(req.body.dailyOrderLimit) || 15, 1),
+      phone: String(req.body.phone || "").trim(),
+      address: String(req.body.address || "").trim(),
+    });
+
+    owner.boutiques = [...(owner.boutiques || []), boutique._id];
+    if (!owner.activeBoutique) owner.activeBoutique = boutique._id;
+    owner.isProfileCompleted = true;
+    await owner.save();
+
+    return res.status(201).json({
+      message: "Boutique created",
+      boutique,
+      user: {
+        id: owner._id,
+        email: owner.email,
+        isProfileCompleted: owner.isProfileCompleted,
+        fullName: owner.fullName || "",
+        phone: owner.phone || "",
+        role: owner.role,
+        boutiques: owner.boutiques?.map((id) => id.toString()) || [],
+        activeBoutique: owner.activeBoutique?.toString() || null,
+      },
+    });
+  } catch {
+    return res.status(500).json({ message: "Failed to create boutique" });
+  }
+};
+
 export const switchBoutique = async (req: Request, res: Response) => {
   try {
     console.log("Switch boutique called", req.body);
@@ -15,7 +67,7 @@ export const switchBoutique = async (req: Request, res: Response) => {
     }
 
     const currentUser = await User.findById(user.userId);
-    if (!currentUser?.boutiques?.includes(boutiqueId)) {
+    if (!currentUser?.boutiques?.some((id) => id.toString() === String(boutiqueId))) {
       return res.status(403).json({ message: "Boutique does not belong to you" });
     }
 
@@ -97,13 +149,14 @@ export const updateDailyOrderLimit = async (req: Request, res: Response) => {
       });
     }
 
-    await Boutique.updateMany(
-      { _id: { $in: user.boutiques } },
+    if (!user?.activeBoutique) return res.status(400).json({ message: "No active boutique selected" });
+    await Boutique.updateOne(
+      { _id: user.activeBoutique, owner: user.userId },
       { $set: { dailyOrderLimit } }
     );
 
     res.json({
-      message: "Daily order limit updated for all boutiques",
+      message: "Daily order limit updated for the active boutique",
       dailyOrderLimit,
     });
   } catch (err: any) {

@@ -1,10 +1,14 @@
 import { Request, Response } from "express";
+import mongoose from "mongoose";
 import Payment from "../models/Payment";
 import { getRevenueDateRange } from "../utils/revenueDateRange";
 
+const asObjectId = (value: unknown) =>
+  value instanceof mongoose.Types.ObjectId ? value : new mongoose.Types.ObjectId(String(value));
+
 export const getRevenueSummary = async (req: Request, res: Response) => {
   try {
-    const boutiqueId = (req as any).boutiqueId;
+    const boutiqueId = asObjectId((req as any).boutiqueId);
     const { period, selectedValue, start, end } = getRevenueDateRange(req.query.period, req.query);
 
     const result = await Payment.aggregate([
@@ -44,7 +48,7 @@ export const getRevenueSummary = async (req: Request, res: Response) => {
 
 export const getDailyRevenue = async (req: Request, res: Response) => {
   try {
-    const boutiqueId = (req as any).boutiqueId;
+    const boutiqueId = asObjectId((req as any).boutiqueId);
     const { start, end } = getRevenueDateRange(req.query.period, req.query);
 
     const revenue = await Payment.aggregate([
@@ -74,7 +78,7 @@ export const getDailyRevenue = async (req: Request, res: Response) => {
 
 export const getRevenueBreakdownByDate = async (req: Request, res: Response) => {
   try {
-    const boutiqueId = (req as any).boutiqueId;
+    const boutiqueId = asObjectId((req as any).boutiqueId);
     const dateParam = req.params.date;
     const date = Array.isArray(dateParam) ? dateParam[0] : dateParam;
     if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {

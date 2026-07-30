@@ -264,18 +264,20 @@ const orderId = params.id as string;
               </div>
             )}
 
-            {/* Reference Images */}
+            {/* Reference Media */}
             {item.referenceImages?.length > 0 && (
               <div>
-                <strong>Reference Images:</strong>
+                <strong>Reference Media:</strong>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-2">
-                  {item.referenceImages.map((img: any, idx: number) => (
-                    <img
-                      key={idx}
-                      src={img.url}
-                      className="w-full h-32 object-cover rounded-[2px] shadow"
-                    />
-                  ))}
+                  {item.referenceImages.map((entry: any, idx: number) => {
+                    const media = typeof entry === "string" ? { url: entry, type: "image" } : entry;
+                    const isVideo = media.type === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(media.url || "");
+                    return isVideo ? (
+                      <video key={media.url || idx} src={media.url} controls preload="metadata" className="h-40 w-full rounded-[2px] bg-black object-contain shadow" />
+                    ) : (
+                      <img key={media.url || idx} src={media.url} alt="Outfit reference" className="h-40 w-full rounded-[2px] object-cover shadow" />
+                    );
+                  })}
                 </div>
               </div>
             )}

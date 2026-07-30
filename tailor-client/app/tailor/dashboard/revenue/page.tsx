@@ -67,6 +67,19 @@ export default function RevenuePage() {
     fetchSummary();
   }, [period, filters.daily, filters.weekly, filters.monthly, filters.yearly]);
 
+  useEffect(() => {
+    const refreshRevenue = () => {
+      fetchDailyRevenue();
+      fetchSummary();
+    };
+    window.addEventListener("pageshow", refreshRevenue);
+    window.addEventListener("focus", refreshRevenue);
+    return () => {
+      window.removeEventListener("pageshow", refreshRevenue);
+      window.removeEventListener("focus", refreshRevenue);
+    };
+  }, [period, filters.daily, filters.weekly, filters.monthly, filters.yearly]);
+
   const fetchDailyRevenue = async () => {
     const params = getRevenueParams();
 

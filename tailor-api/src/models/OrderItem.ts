@@ -57,7 +57,11 @@ export interface IOrderItem extends Document {
 
     specialInstructions?: string;
 
-    referenceImages?: string;
+    referenceImages?: {
+      url: string;
+      publicId?: string;
+      type?: "image" | "video";
+    }[];
 
     measurements?: {
     defaults?: {
@@ -133,7 +137,11 @@ const orderitemSchema = new Schema<IOrderItem>(
 
   specialInstructions: String,
 
-  referenceImages: [{ url: String, publicId: String }],
+  referenceImages: [{
+    url: { type: String, required: true },
+    publicId: String,
+    type: { type: String, enum: ["image", "video"], default: "image" },
+  }],
 
   measurements: MeasurementsSchema,
 

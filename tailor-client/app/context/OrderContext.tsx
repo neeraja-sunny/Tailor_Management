@@ -17,7 +17,7 @@ export interface OutfitItem {
 
   inspirationLink?: string;
   audioUrl?: string;
-  referenceImages?: string[];
+  referenceImages?: ReferenceMedia[];
   specialInstructions?: string;
 
     measurements?: {
@@ -50,6 +50,12 @@ export interface OutfitItem {
   };
 
   stitchOptions?: any;
+}
+
+export interface ReferenceMedia {
+  url: string;
+  type: "image" | "video";
+  publicId?: string | null;
 }
 
 export interface CustomMeasurement {

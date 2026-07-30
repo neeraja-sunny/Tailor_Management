@@ -1255,3 +1255,185 @@ Server listening on http://localhost:4000
 ◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
 MongoDB Connected Successfully
 Server listening on http://localhost:4000
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+GET /api/user/get-user 304 - 105ms
+GET /api/orders/6a50e0053de15c542ad085ec 304 - 162ms
+GET /api/staff/get 304 - 152ms
+GET /api/boutique/active 304 - 87ms
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+GET /api/user/get-user 401 - 20ms
+POST /api/token/refresh 200 - 4ms
+GET /api/user/get-user 304 - 138ms
+GET /api/orders/all?limit=50 304 - 228ms
+GET /api/user/get-user 304 - 113ms
+GET /api/customers 304 - 149ms
+GET /api/customers 304 - 131ms
+GET /api/user/get-user 304 - 84ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 200 - 138ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 304 - 138ms
+GET /api/user/get-user 304 - 108ms
+GET /api/orders/all?limit=50 304 - 218ms
+GET /api/user/get-user 304 - 91ms
+GET /api/orders/6a69d7393efaad14e89c1d14 304 - 161ms
+GET /api/orders/6a69d7393efaad14e89c1d14 304 - 146ms
+GET /api/user/get-user 304 - 102ms
+GET /api/orders/all?limit=50 304 - 189ms
+GET /api/user/get-user 304 - 103ms
+GET /api/customers 304 - 161ms
+GET /api/customers 304 - 163ms
+GET /api/user/get-user 304 - 94ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 304 - 147ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 304 - 174ms
+Fetched customer: {
+  _id: new ObjectId('6a69bd5759c5a2a7dc05efcd'),
+  name: 'asdfghj',
+  phone: '1234567890',
+  email: 'tedff.gmail.com',
+  address: 'esrdytfuyguh',
+  city: 'fyfg',
+  state: 'Kerala',
+  postalCode: '683545',
+  gender: 'male',
+  boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+  createdAt: 2026-07-29T08:44:07.803Z,
+  updatedAt: 2026-07-29T08:44:07.803Z,
+  __v: 0
+}
+GET /api/customers/6a69bd5759c5a2a7dc05efcd 304 - 108ms
+GET /api/user/get-user 304 - 104ms
+Fetched customer: {
+  _id: new ObjectId('6a69bd5759c5a2a7dc05efcd'),
+  name: 'asdfghj',
+  phone: '1234567890',
+  email: 'tedff.gmail.com',
+  address: 'esrdytfuyguh',
+  city: 'fyfg',
+  state: 'Kerala',
+  postalCode: '683545',
+  gender: 'male',
+  boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+  createdAt: 2026-07-29T08:44:07.803Z,
+  updatedAt: 2026-07-29T08:44:07.803Z,
+  __v: 0
+}
+GET /api/customers/6a69bd5759c5a2a7dc05efcd 304 - 90ms
+GET /api/user/get-user 304 - 91ms
+GET /api/orders/all?limit=50 304 - 195ms
+GET /api/boutique/my-boutiques 304 - 122ms
+GET /api/user/get-user 304 - 90ms
+GET /api/user/get-profile 304 - 108ms
+GET /api/boutique/my-boutiques 304 - 95ms
+GET /api/user/get-profile 304 - 98ms
+GET /api/boutique/my-boutiques 304 - 109ms
+GET /api/boutique/active 304 - 98ms
+GET /api/user/get-user 304 - 111ms
+GET /api/boutique/my-boutiques 304 - 95ms
+GET /api/boutique/daily-limit 304 - 90ms
+GET /api/boutique/active 304 - 87ms
+GET /api/boutique/daily-limit 304 - 91ms
+PUT /api/boutique/update-daily-limit 200 - 131ms
+PUT /api/boutique/update-daily-limit 200 - 109ms
+GET /api/revenue/daily?period=daily&date=2026-07-30&week=2026-W31&month=2026-07&year=2026 200 - 110ms
+GET /api/revenue/summary?period=daily&date=2026-07-30&week=2026-W31&month=2026-07&year=2026 200 - 98ms
+GET /api/user/get-user 304 - 98ms
+GET /api/revenue/daily?period=daily&date=2026-07-30&week=2026-W31&month=2026-07&year=2026 304 - 83ms
+GET /api/revenue/summary?period=daily&date=2026-07-30&week=2026-W31&month=2026-07&year=2026 304 - 89ms
+GET /api/boutique/my-boutiques 200 - 90ms
+GET /api/user/get-user 304 - 99ms
+GET /api/boutique/daily-limit 304 - 89ms
+GET /api/boutique/my-boutiques 304 - 163ms
+GET /api/boutique/daily-limit 304 - 94ms
+GET /api/revenue/daily?period=daily&date=2026-07-30&week=2026-W31&month=2026-07&year=2026 304 - 95ms
+GET /api/revenue/summary?period=daily&date=2026-07-30&week=2026-W31&month=2026-07&year=2026 304 - 81ms
+GET /api/user/get-user 304 - 88ms
+GET /api/revenue/daily?period=daily&date=2026-07-30&week=2026-W31&month=2026-07&year=2026 304 - 86ms
+GET /api/revenue/summary?period=daily&date=2026-07-30&week=2026-W31&month=2026-07&year=2026 304 - 90ms
+GET /api/user/get-user 304 - 93ms
+GET /api/staff/get 304 - 140ms
+GET /api/staff/get 304 - 137ms
+GET /api/enquiries 304 - 92ms
+GET /api/user/get-user 304 - 101ms
+GET /api/customers 304 - 157ms
+GET /api/enquiries 304 - 87ms
+GET /api/orders/all 304 - 199ms
+GET /api/customers 304 - 135ms
+GET /api/orders/all 304 - 187ms
+GET /api/boutique/my-boutiques 304 - 84ms
+GET /api/user/get-user 304 - 89ms
+GET /api/user/get-profile 304 - 95ms
+GET /api/boutique/my-boutiques 304 - 83ms
+GET /api/user/get-profile 304 - 92ms
+GET /api/user/get-user 304 - 80ms
+GET /api/user/get-profile 304 - 91ms
+GET /api/user/get-profile 304 - 90ms
+GET /api/user/get-profile 304 - 92ms
+GET /api/user/get-profile 304 - 83ms
+GET /api/boutique/my-boutiques 304 - 99ms
+GET /api/user/get-user 304 - 91ms
+GET /api/user/get-profile 304 - 93ms
+GET /api/boutique/my-boutiques 304 - 106ms
+GET /api/boutique/my-boutiques 304 - 87ms
+GET /api/boutique/active 304 - 92ms
+GET /api/user/get-user 304 - 96ms
+GET /api/boutique/my-boutiques 304 - 95ms
+GET /api/boutique/daily-limit 304 - 90ms
+GET /api/boutique/active 304 - 106ms
+GET /api/boutique/daily-limit 304 - 87ms
+GET /api/user/get-user 304 - 82ms
+GET /api/revenue/summary?period=daily&date=2026-07-30&week=2026-W31&month=2026-07&year=2026 304 - 87ms
+GET /api/revenue/daily?period=daily&date=2026-07-30&week=2026-W31&month=2026-07&year=2026 304 - 91ms
+GET /api/revenue/daily?period=daily&date=2026-07-30&week=2026-W31&month=2026-07&year=2026 304 - 87ms
+GET /api/revenue/summary?period=daily&date=2026-07-30&week=2026-W31&month=2026-07&year=2026 304 - 92ms
+GET /api/boutique/my-boutiques 304 - 90ms
+GET /api/user/get-user 304 - 105ms
+GET /api/boutique/my-boutiques 304 - 98ms
+GET /api/boutique/daily-limit 304 - 95ms
+GET /api/boutique/daily-limit 304 - 96ms
+GET /api/user/get-user 304 - 107ms
+GET /api/staff/get 304 - 141ms
+GET /api/staff/get 304 - 139ms
+GET /api/user/get-user 401 - 13ms
+GET /api/boutique/my-boutiques 401 - 1ms
+GET /api/boutique/my-boutiques 401 - 1ms
+POST /api/token/refresh 200 - 13ms
+GET /api/boutique/my-boutiques 304 - 89ms
+GET /api/user/get-user 304 - 99ms
+GET /api/boutique/my-boutiques 304 - 87ms
+GET /api/boutique/daily-limit 304 - 91ms
+GET /api/boutique/daily-limit 304 - 99ms
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+GET /api/boutique/daily-limit 304 - 81ms
+GET /api/boutique/my-boutiques 304 - 96ms
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+MongoDB Connected Successfully
+Server listening on http://localhost:4000

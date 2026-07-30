@@ -129,6 +129,7 @@ export default function OrderDetailsPage() {
   const [prevOutfitIndex, setPrevOutfitIndex] = useState(0);
 
   const [uploadingaudio, setUploadingAudio] = useState(false);
+  const [referenceError, setReferenceError] = useState("");
 
   const activeOutfit = orderData.outfits?.[activeOutfitIndex];
 
@@ -488,28 +489,39 @@ const handleAudioRecorded = async (file: File) => {
     if (field === "audioUrl") setUploadingAudio(true);
     else setUploading(true);
     try {
-      const uploadedUrls: string[] = [];
+      const uploadedMedia: { url: string; type: "image" | "video" }[] = [];
       for (const file of Array.from(files)) {
+        const isVideo = file.type.startsWith("video/");
+        if (field === "referenceImages" && isVideo && file.size >= 10 * 1024 * 1024) {
+          throw new Error(`${file.name} must be smaller than 10 MB.`);
+        }
+        if (field === "referenceImages" && !file.type.startsWith("image/") && !isVideo) {
+          throw new Error(`${file.name} is not a supported image or video.`);
+        }
         const url = await uploadToCloudinary(file);
-        uploadedUrls.push(url);
+        uploadedMedia.push({ url, type: isVideo ? "video" : "image" });
       }
 
       setOrderData((prev: any) => {
         const outfits = [...prev.outfits];
         if (field === "audioUrl") {
-          outfits[activeOutfitIndex].audioUrl = uploadedUrls[0];
+          outfits[activeOutfitIndex].audioUrl = uploadedMedia[0]?.url;
         } else {
-          outfits[activeOutfitIndex].referenceImages = Array.from(
-            new Set([
-              ...(outfits[activeOutfitIndex].referenceImages || []),
-              ...uploadedUrls,
-            ])
+          const existing = (outfits[activeOutfitIndex].referenceImages || []).map((media: any) =>
+            typeof media === "string" ? { url: media, type: "image" as const } : media
           );
+          const knownUrls = new Set(existing.map((media: any) => media.url));
+          outfits[activeOutfitIndex].referenceImages = [
+            ...existing,
+            ...uploadedMedia.filter((media) => !knownUrls.has(media.url)),
+          ];
         }
         return { ...prev, outfits };
       });
+      if (field === "referenceImages") setReferenceError("");
     } catch (err) {
       console.error("Upload failed:", err);
+      if (field === "referenceImages") setReferenceError(err instanceof Error ? err.message : "Reference upload failed.");
     } finally {
       if (field === "audioUrl") setUploadingAudio(false);
       else setUploading(false);
@@ -517,14 +529,14 @@ const handleAudioRecorded = async (file: File) => {
     }
   };
 
-  const removeReferenceImage = (imageUrl: string) => {
-    if (!window.confirm("Remove this reference image?")) return;
+  const removeReferenceImage = (mediaUrl: string) => {
+    if (!window.confirm("Remove this reference media?")) return;
     setOrderData((prev: any) => {
       const outfits = [...prev.outfits];
       outfits[activeOutfitIndex] = {
         ...outfits[activeOutfitIndex],
         referenceImages: outfits[activeOutfitIndex].referenceImages.filter(
-          (img: string) => img !== imageUrl
+          (media: any) => (typeof media === "string" ? media : media.url) !== mediaUrl
         ),
       };
       return { ...prev, outfits };
@@ -687,42 +699,46 @@ const handleAudioRecorded = async (file: File) => {
       </div>
 
       <h3 className="font-semibold text-md text-gray-600 mt-4">
-        Reference Images
+        Reference Media
       </h3>
       <label className="inline-block cursor-pointer">
         <div className="px-4 py-2 border border-brand-color rounded-[2px] bg-gray-50 hover:bg-gray-100 text-sm font-medium">
-          + Add Reference Image
+          + Add Images or Video
         </div>
         <input
           type="file"
-          accept="image/*"
+          accept="image/*,video/mp4,video/webm,video/quicktime"
           multiple
           className="hidden"
           onChange={(e) => handleFileUpload(e, "referenceImages")}
         />
       </label>
+      <p className="mt-2 text-xs text-gray-500">Reference videos must be smaller than 10 MB. Supported video formats: MP4, WebM, and MOV.</p>
+      {referenceError && <p role="alert" className="mt-2 border border-red-200 bg-red-50 p-2 text-sm text-red-700">{referenceError}</p>}
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
-        {activeOutfit.referenceImages?.map((img: string, index: number) => (
+        {activeOutfit.referenceImages?.map((entry: any, index: number) => {
+          const media = typeof entry === "string" ? { url: entry, type: "image" } : entry;
+          return (
           <div
-            key={img}
+            key={media.url || index}
             className="relative w-32 h-[200px] overflow-hidden rounded-lg"
           >
-            <WebpImage
-              src={img}
-              alt="reference"
-              className="w-full h-full object-cover"
-            />
+            {media.type === "video" ? (
+              <video src={media.url} controls preload="metadata" className="h-full w-full bg-black object-contain" />
+            ) : (
+              <WebpImage src={media.url} alt="reference" className="w-full h-full object-cover" />
+            )}
             <button
               type="button"
-              onClick={() => removeReferenceImage(img)}
+              onClick={() => removeReferenceImage(media.url)}
               className="absolute top-1 right-1 bg-black/70 text-white rounded-full w-7 h-7 flex items-center justify-center text-sm group-hover:opacity-100 transition-transform hover:scale-105"
               aria-label="Remove image"
             >
               ✕
             </button>
           </div>
-        ))}
+        )})}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
