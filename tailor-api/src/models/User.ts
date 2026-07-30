@@ -24,6 +24,8 @@ export interface IUser extends Document {
   otp?: string;
   otpExpires?: Date;
   otpPurpose?: "login" | "signup" | "password-reset";
+  passwordResetTokenHash?: string;
+  passwordResetTokenExpires?: Date;
   isEmailVerified: boolean;
   termsAcceptedAt?: Date;
   welcomeEmailSentAt?: Date;
@@ -85,6 +87,8 @@ const userSchema = new Schema<IUser>(
       type: String,
       enum: ["login", "signup", "password-reset"],
     },
+    passwordResetTokenHash: { type: String, select: false },
+    passwordResetTokenExpires: { type: Date, select: false },
 
     isEmailVerified: { type: Boolean, default: true },
     termsAcceptedAt: Date,

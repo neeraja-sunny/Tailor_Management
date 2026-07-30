@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ChevronLeft, Download, Mail, PackageCheck, Printer, Share2, UsersRound } from "lucide-react";
+import { BadgeCheck, ChevronLeft, Download, Mail, PackageCheck, Printer, Share2, Upload, UsersRound } from "lucide-react";
 import api from "@/lib/axios";
+import { uploadToCloudinary } from "@/lib/cloudinary";
 
 type AdditionalCharge = {
   reason: string;
@@ -21,6 +22,8 @@ type OrderItem = {
   additionalPrice?: number;
   trialDate?: string;
   deliveryDate?: string;
+  audioUrl?: string;
+  status?: "accepted" | "cutting" | "stitching" | "finishing" | "completed";
   workAssignments?: WorkAssignment[];
 };
 
@@ -34,6 +37,17 @@ type StaffOption = {
   monthlyAssigned: number;
   monthlyOrderLimit: number;
 };
+
+const normalizeStaff = (staff: Partial<StaffOption>): StaffOption => ({
+  _id: staff._id || "",
+  email: staff.email || "",
+  fullName: staff.fullName,
+  staffSkills: Array.isArray(staff.staffSkills) ? staff.staffSkills : [],
+  weeklyAssigned: Number(staff.weeklyAssigned) || 0,
+  weeklyOrderLimit: Number(staff.weeklyOrderLimit) || 10,
+  monthlyAssigned: Number(staff.monthlyAssigned) || 0,
+  monthlyOrderLimit: Number(staff.monthlyOrderLimit) || 40,
+});
 
 type WorkAssignment = {
   workType: string;
@@ -64,10 +78,18 @@ type Order = {
   discountType?: "fixed" | "percentage";
   discountValue?: number;
   discountAmount?: number;
+  discountReason?: string;
 };
 
 const money = (amount = 0) => `₹${amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const date = (value?: string) => value ? new Date(value).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—";
+const outfitStageStyle: Record<string, string> = {
+  accepted: "bg-gray-100 text-gray-700",
+  cutting: "bg-amber-50 text-amber-700",
+  stitching: "bg-blue-50 text-blue-700",
+  finishing: "bg-violet-50 text-violet-700",
+  completed: "bg-emerald-50 text-emerald-700",
+};
 
 export default function OrderDetails() {
   const params = useParams<{ id: string }>();
@@ -80,13 +102,20 @@ export default function OrderDetails() {
   const [extraReason, setExtraReason] = useState("");
   const [discountType, setDiscountType] = useState<"fixed" | "percentage">("fixed");
   const [discountValue, setDiscountValue] = useState("");
+  const [discountReason, setDiscountReason] = useState("");
+  const [paymentMode, setPaymentMode] = useState<"partial" | "full">("partial");
   const [saving, setSaving] = useState(false);
   const [sendingInvoice, setSendingInvoice] = useState<"email" | "share" | null>(null);
   const [actionError, setActionError] = useState("");
   const [actionMessage, setActionMessage] = useState("");
   const [staffList, setStaffList] = useState<StaffOption[]>([]);
   const [assigningKey, setAssigningKey] = useState("");
+  const [uploadingAudioId, setUploadingAudioId] = useState("");
   const [customWork, setCustomWork] = useState<Record<string, string>>({});
+
+  const updateStaffList = (staff: unknown) => {
+    setStaffList(Array.isArray(staff) ? staff.map(normalizeStaff) : []);
+  };
 
   const fetchOrder = async () => {
     if (!params?.id) return;
@@ -95,6 +124,7 @@ export default function OrderDetails() {
       setOrder(response.data.order);
       setDiscountType(response.data.order.discountType || "fixed");
       setDiscountValue(response.data.order.discountValue ? String(response.data.order.discountValue) : "");
+      setDiscountReason(response.data.order.discountReason || "");
     } catch (requestError: any) {
       setError(requestError.response?.data?.message || "Unable to load invoice.");
     } finally {
@@ -104,7 +134,7 @@ export default function OrderDetails() {
 
   useEffect(() => {
     fetchOrder();
-    api.get("/api/staff/get").then((response) => setStaffList(response.data.staff || [])).catch(() => setStaffList([]));
+    api.get("/api/staff/get").then((response) => updateStaffList(response.data.staff)).catch(() => setStaffList([]));
   }, [params?.id]);
 
   const assignWork = async (itemId: string, workType: string, staffId: string) => {
@@ -114,10 +144,25 @@ export default function OrderDetails() {
       setActionError("");
       await api.patch(`/api/orders/item/${itemId}/assign-work`, { workType, staffId });
       setActionMessage(staffId ? `${workType} work assigned.` : `${workType} assignment removed.`);
-      await Promise.all([fetchOrder(), api.get("/api/staff/get").then((response) => setStaffList(response.data.staff || []))]);
+      await Promise.all([fetchOrder(), api.get("/api/staff/get").then((response) => updateStaffList(response.data.staff))]);
     } catch (requestError: any) {
       setActionError(requestError.response?.data?.message || "Unable to assign work.");
     } finally { setAssigningKey(""); }
+  };
+
+  const updateItemAudio = async (itemId: string, file?: File) => {
+    try {
+      setUploadingAudioId(itemId);
+      setActionError("");
+      const audioUrl = file ? await uploadToCloudinary(file) : "";
+      await api.patch(`/api/orders/item/${itemId}`, { audioUrl });
+      setActionMessage(file ? "Audio instructions updated." : "Audio instructions removed.");
+      await fetchOrder();
+    } catch (requestError: any) {
+      setActionError(requestError.response?.data?.message || "Unable to update audio instructions.");
+    } finally {
+      setUploadingAudioId("");
+    }
   };
 
   const autoAssignItem = async (item: OrderItem) => {
@@ -145,19 +190,32 @@ export default function OrderDetails() {
         localLoad.set(selected._id, { week: load.week + 1, month: load.month + 1 });
       }
       setActionMessage("Unassigned work distributed by staff workload.");
-      await Promise.all([fetchOrder(), api.get("/api/staff/get").then((response) => setStaffList(response.data.staff || []))]);
+      await Promise.all([fetchOrder(), api.get("/api/staff/get").then((response) => updateStaffList(response.data.staff))]);
     } catch (requestError: any) {
       setActionError(requestError.response?.data?.message || "Unable to auto-assign work.");
     } finally { setAssigningKey(""); }
   };
 
   const handleReceivePayment = async () => {
-    if (!order || !amountReceived || Number(amountReceived) <= 0) return;
+    if (!order) return;
+    const amount = paymentMode === "full" ? Number(order.balanceDue || 0) : Number(amountReceived);
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setActionError("Enter a valid payment amount.");
+      return;
+    }
+    if (amount > Number(order.balanceDue || 0)) {
+      setActionError("Payment cannot exceed the outstanding balance.");
+      return;
+    }
     setSaving(true);
+    setActionError("");
     try {
-      await api.patch(`/api/orders/${order._id}/receive-payment`, { amount: Number(amountReceived) });
+      await api.patch(`/api/orders/${order._id}/receive-payment`, { amount });
       setAmountReceived("");
+      setPaymentMode("partial");
       await fetchOrder();
+    } catch (requestError: any) {
+      setActionError(requestError.response?.data?.message || "Unable to receive payment.");
     } finally {
       setSaving(false);
     }
@@ -186,11 +244,18 @@ export default function OrderDetails() {
       setActionError(discountType === "percentage" ? "Enter a percentage from 0 to 100." : "Enter a valid offer amount.");
       return;
     }
+    if (!remove && value > 0 && !discountReason.trim()) {
+      setActionError("Enter a reason for the offer.");
+      return;
+    }
     setSaving(true);
     setActionError("");
     try {
-      await api.patch(`/api/orders/${order._id}/discount`, { type: discountType, value });
-      if (remove) setDiscountValue("");
+      await api.patch(`/api/orders/${order._id}/discount`, { type: discountType, value, reason: remove ? "" : discountReason.trim() });
+      if (remove) {
+        setDiscountValue("");
+        setDiscountReason("");
+      }
       await fetchOrder();
     } catch (requestError: any) {
       setActionError(requestError.response?.data?.message || "Unable to apply offer.");
@@ -470,44 +535,48 @@ export default function OrderDetails() {
   const extraChargesTotal = (order.additionalCharges || []).reduce((sum, charge) => sum + charge.amount, 0);
   const grossAmount = totalBeforeCharges + extraChargesTotal;
   const customerCredit = Math.max((order.advanceGiven || 0) - (order.totalAmount || 0), 0);
-  const offerLabel = order.discountType === "percentage" ? `Offer (${order.discountValue || 0}%)` : "Offer discount";
+  const offerLabel = `${order.discountType === "percentage" ? `Offer (${order.discountValue || 0}%)` : "Offer discount"}${order.discountReason ? ` · ${order.discountReason}` : ""}`;
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6 lg:p-8">
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
-        <Link href="/tailor/dashboard/orders" className="inline-flex items-center gap-1 text-sm font-semibold text-gray-600 hover:text-emerald-700">
+        <Link href="/tailor/dashboard/orders" className="inline-flex items-center gap-1 text-sm font-semibold text-gray-600 hover:text-brand-color">
           <ChevronLeft size={20} /> Back to orders
         </Link>
-        <div className="flex flex-wrap gap-3">
+        <div className="invoice-actions flex flex-wrap gap-3">
           {order.status !== "delivered" && order.status !== "cancelled" && (
             <button type="button" disabled={saving} onClick={handleMarkDelivered} className="inline-flex items-center gap-2 bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60">
               <PackageCheck size={17} /> Mark Delivered
             </button>
           )}
-          <button type="button" disabled={Boolean(sendingInvoice) || !order.customer?.email} onClick={handleEmailInvoice} title={order.customer?.email ? `Email to ${order.customer.email}` : "Customer email is missing"} className="inline-flex items-center gap-2 border border-emerald-700 px-4 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50">
+          <button type="button" disabled={Boolean(sendingInvoice) || !order.customer?.email} onClick={handleEmailInvoice} title={order.customer?.email ? `Email to ${order.customer.email}` : "Customer email is missing"} className="inline-flex items-center gap-2 border border-brand-color bg-brand-color text-white hover:bg-brand-color/0 hober:border hover:text-brand-color px-4 py-2 text-sm font-semibold  disabled:cursor-not-allowed disabled:opacity-50">
             <Mail size={17} /> {sendingInvoice === "email" ? "Sending..." : "Email Invoice"}
           </button>
-          <button type="button" disabled={Boolean(sendingInvoice)} onClick={handleShareInvoice} className="inline-flex items-center gap-2 border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50">
+          <button type="button" disabled={Boolean(sendingInvoice)} onClick={handleShareInvoice} className="inline-flex items-center gap-2 border border-brand-color bg-brand-color text-white hover:bg-brand-color/0 hover:border hover:text-brand-color px-4 py-2 text-sm font-semibold  disabled:cursor-not-allowed disabled:opacity-50">
             <Share2 size={17} /> {sendingInvoice === "share" ? "Preparing..." : "Share Invoice"}
           </button>
-          <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50"><Printer size={17} /> Print</button>
-          <button type="button" onClick={handleDownloadPDF} className="inline-flex items-center gap-2 bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"><Download size={17} /> Download PDF</button>
+          <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2  border border-brand-color bg-brand-color text-white hover:bg-brand-color/0 hover:border hover:text-brand-color px-4 py-2 text-sm font-semibold   disabled:cursor-not-allowed disabled:opacity-50">
+            <Printer size={17} /> Print
+          </button>
+          <button type="button" onClick={handleDownloadPDF} className="inline-flex items-center gap-2  px-4 py-2 text-sm font-semibold border border-brand-color bg-brand-color text-white hover:bg-brand-color/0 hober:border hover:text-brand-color disabled:cursor-not-allowed disabled:opacity-50">
+            <Download size={17} /> Download PDF
+          </button>
         </div>
       </div>
 
       <section id="assign-work" className="no-print scroll-mt-24 border border-gray-200 bg-white p-5 sm:p-6">
         <div className="flex flex-col gap-3 border-b border-gray-200 pb-5 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Invoice details</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-brand-color">Invoice details</p>
             <h1 className="mt-1 text-2xl font-bold text-gray-900">Order #{order.orderNumber}</h1>
             <p className="mt-1 text-sm text-gray-500">Ordered {date(order.createdAt)}</p>
           </div>
           <div className="flex flex-wrap justify-end gap-2">
-            <span className={`w-fit px-3 py-1.5 text-xs font-bold uppercase ${order.status === "delivered" ? "bg-emerald-50 text-emerald-700" : "bg-blue-50 text-blue-700"}`}>
+            <span className={`w-fit px-3 py-1.5 text-xs font-bold uppercase ${order.status === "delivered" ? "bg-emerald-100 text-emerald-700" : "bg-blue-50 text-blue-700"}`}>
               {order.status === "delivered" ? `Delivered${order.deliveredAt ? ` · ${date(order.deliveredAt)}` : ""}` : "Not delivered"}
             </span>
-            <span className={`w-fit px-3 py-1.5 text-xs font-bold uppercase ${Number(order.balanceDue || 0) === 0 ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
-              {Number(order.balanceDue || 0) === 0 ? "Paid" : `${money(order.balanceDue)} due`}
+            <span className={`inline-flex w-fit items-center gap-1.5 px-3 py-1.5 text-xs font-bold uppercase ${Number(order.balanceDue || 0) === 0 ? "bg-emerald-100 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
+              {Number(order.balanceDue || 0) === 0 ? <><BadgeCheck size={15} /> Paid</> : `${money(order.balanceDue)} due`}
             </span>
           </div>
         </div>
@@ -538,20 +607,20 @@ export default function OrderDetails() {
           {(order.discountAmount || 0) > 0 && <SummaryLine label={offerLabel} value={`− ${money(order.discountAmount)}`} offer />}
           <div className="flex justify-between border-t border-gray-200 pt-2 font-bold text-gray-900"><span>Final total</span><span>{money(order.totalAmount)}</span></div>
           <SummaryLine label="Paid" value={money(order.advanceGiven)} />
-          <div className="flex justify-between font-bold text-emerald-700"><span>Balance due</span><span>{money(order.balanceDue)}</span></div>
+          <div className="flex justify-between font-bold text-red-600"><span>Balance due</span><span>{money(order.balanceDue)}</span></div>
         </div>
       </section>
 
       <section className="no-print border border-gray-200 bg-white p-5 sm:p-6">
         <div className="flex items-start gap-3">
-          <UsersRound className="mt-0.5 text-emerald-700" size={22} />
+          <UsersRound className="mt-0.5 text-brand-color" size={22} />
           <div><h2 className="text-xl font-bold text-gray-900">Assign work</h2><p className="mt-1 text-sm text-gray-500">Each list is ordered by the lightest weekly workload to help distribute work equally.</p></div>
         </div>
         {staffList.length === 0 ? <p className="mt-5 border border-dashed border-gray-300 p-5 text-sm text-gray-500">Add staff and their roles on the Staff page before assigning work.</p> : <div className="mt-5 space-y-5">{(order.items || []).map((item) => {
           const existingTypes = (item.workAssignments || []).map((assignment) => assignment.workType);
           const workTypes = Array.from(new Set(["cutting", "stitching", "embroidery", "finishing", ...existingTypes]));
           return <article key={item._id} className="border border-gray-200 p-4">
-            <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-bold text-gray-900">{item.name || "Tailoring service"}</h3><p className="mt-1 text-xs capitalize text-gray-500">{item.category || item.type || "Custom outfit"}</p></div><div className="flex items-center gap-2"><span className="bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-600">{(item.workAssignments || []).length} assigned</span><button type="button" disabled={assigningKey === `${item._id}-auto`} onClick={() => autoAssignItem(item)} className="border border-emerald-700 px-3 py-1.5 text-xs font-bold text-emerald-700 disabled:opacity-50">{assigningKey === `${item._id}-auto` ? "Assigning..." : "Auto distribute"}</button></div></div>
+            <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-bold text-gray-900">{item.name || "Tailoring service"}</h3><p className="mt-1 text-xs capitalize text-gray-500">{item.category || item.type || "Custom outfit"}</p></div><div className="flex items-center gap-2"><span className="bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-600">{(item.workAssignments || []).length} assigned</span><button type="button" disabled={assigningKey === `${item._id}-auto`} onClick={() => autoAssignItem(item)} className="border border-brand-color px-3 py-1.5 text-xs font-bold text-brand-color disabled:opacity-50">{assigningKey === `${item._id}-auto` ? "Assigning..." : "Auto distribute"}</button></div></div>
             <div className="mt-4 grid gap-3 md:grid-cols-2">{workTypes.map((workType) => {
               const assignment = (item.workAssignments || []).find((entry) => entry.workType === workType);
               const eligible = [...staffList].filter((staff) => staff.staffSkills.length === 0 || staff.staffSkills.includes(workType)).sort((a, b) => (a.weeklyAssigned / a.weeklyOrderLimit) - (b.weeklyAssigned / b.weeklyOrderLimit));
@@ -563,9 +632,9 @@ export default function OrderDetails() {
       </section>
 
       <div ref={invoiceRef} aria-hidden="true" className="print-area pointer-events-none fixed left-[-10000px] top-0 z-0 w-[794px] bg-white p-10 text-gray-900">
-        <header className="flex items-start justify-between gap-6 border-b-2 border-emerald-700 pb-6">
+        <header className="flex items-start justify-between gap-6 border-b-2 border-brand-color pb-6">
           <div>
-            <p className="text-2xl font-extrabold tracking-tight text-emerald-800">TailorPro</p>
+            <p className="text-2xl font-extrabold tracking-tight text-brand-color">TailorPro</p>
             <p className="mt-1 text-xs text-gray-500">Tailoring and boutique services</p>
           </div>
           <div className="text-right">
@@ -608,11 +677,32 @@ export default function OrderDetails() {
                 return (
                   <tr key={item._id} className="invoice-row border-b border-gray-100 align-top">
                     <td className="py-4 pr-3">
-                      <p className="text-sm font-bold text-gray-900">{item.name || "Tailoring service"}</p>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="text-sm font-bold text-gray-900">{item.name || "Tailoring service"}</p>
+                        <span className={`rounded-[2px] px-2 py-1 text-[10px] font-bold uppercase tracking-wide ${outfitStageStyle[item.status || "accepted"] || outfitStageStyle.accepted}`}>
+                          {item.status || "accepted"}
+                        </span>
+                      </div>
                       <p className="mt-1 text-xs capitalize text-gray-500">{[item.type, item.category].filter(Boolean).join(" · ") || "Custom tailoring"}</p>
                       <p className="mt-2 text-[11px] text-gray-500">
                         Trial date: {date(item.trialDate)} · {order.status === "delivered" ? `Delivered: ${date(order.deliveredAt || item.deliveryDate)}` : `Expected delivery: ${date(item.deliveryDate)}`}
                       </p>
+                      <div className="no-print mt-3 rounded-[2px] border border-brand-color/30 bg-brand-color/5 p-3">
+                        <p className="text-[11px] font-bold uppercase tracking-wide text-brand-color">Audio instructions</p>
+                        {item.audioUrl ? <audio controls className="mt-2 h-9 w-full max-w-sm"><source src={item.audioUrl} /></audio> : <p className="mt-1 text-xs text-gray-500">No audio added.</p>}
+                        <div className="mt-2 flex flex-wrap gap-2">
+                          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border border-brand-color bg-brand-color px-3 py-1.5 text-xs font-semibold text-white hover:bg-transparent hover:text-brand-color">
+                            <Upload size={14} /> {item.audioUrl ? "Replace audio" : "Upload audio"}
+                            <input type="file" accept="audio/*" className="hidden" disabled={uploadingAudioId === item._id} onChange={(event) => {
+                              const file = event.target.files?.[0];
+                              if (file) updateItemAudio(item._id, file);
+                              event.target.value = "";
+                            }} />
+                          </label>
+                          {item.audioUrl && <button type="button" disabled={uploadingAudioId === item._id} onClick={() => window.confirm("Remove this audio note?") && updateItemAudio(item._id)} className="rounded-[2px] border border-red-600 bg-white px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-600 hover:text-white disabled:opacity-50">Remove</button>}
+                          {uploadingAudioId === item._id && <span className="self-center text-xs text-gray-500">Uploading...</span>}
+                        </div>
+                      </div>
                     </td>
                     <td className="px-2 py-4 text-center text-sm text-gray-700">{quantity}</td>
                     <td className="px-2 py-4 text-right text-sm text-gray-700">{money(rate)}</td>
@@ -630,7 +720,7 @@ export default function OrderDetails() {
           {(order.discountAmount || 0) > 0 && <SummaryLine label={offerLabel} value={`− ${money(order.discountAmount)}`} offer />}
           <div className="mt-3 flex justify-between border-t border-gray-300 pt-3 text-base font-extrabold"><span>Final total</span><span>{money(order.totalAmount)}</span></div>
           <SummaryLine label="Advance received" value={`− ${money(order.advanceGiven)}`} />
-          <div className="flex justify-between bg-emerald-50 px-3 py-3 text-base font-extrabold text-emerald-800"><span>Balance due</span><span>{money(order.balanceDue)}</span></div>
+          <div className="flex justify-between bg-amber-50 px-3 py-3 text-base font-extrabold text-amber-700"><span>Balance due</span><span>{money(order.balanceDue)}</span></div>
           {customerCredit > 0 && <div className="flex justify-between bg-blue-50 px-3 py-3 font-bold text-blue-700"><span>Customer credit</span><span>{money(customerCredit)}</span></div>}
         </section>
 
@@ -647,17 +737,12 @@ export default function OrderDetails() {
         <div className="border border-gray-200 bg-white p-5">
           <h2 className="font-bold text-gray-900">Add extra charge</h2>
           <p className="mt-1 text-sm text-gray-500">Add alterations, urgent-delivery fees, or other charges.</p>
-          <input type="text" placeholder="Reason" className="mt-4 h-11 w-full border border-gray-300 px-3 outline-none focus:border-emerald-600" value={extraReason} onChange={(event) => setExtraReason(event.target.value)} />
-          <input type="number" min="0" placeholder="Amount" className="mt-3 h-11 w-full border border-gray-300 px-3 outline-none focus:border-emerald-600" value={extraAmount} onChange={(event) => setExtraAmount(event.target.value)} />
+          <input type="text" placeholder="Reason" className="mt-4 h-11 w-full border border-gray-300 px-3 outline-none focus:border-brand-color" value={extraReason} onChange={(event) => setExtraReason(event.target.value)} />
+          <input type="number" min="0" placeholder="Amount" className="mt-3 h-11 w-full border border-gray-300 px-3 outline-none focus:border-brand-color" value={extraAmount} onChange={(event) => setExtraAmount(event.target.value)} />
           <button type="button" disabled={saving} onClick={handleAddExtraCharge} className="mt-4 bg-gray-800 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-900 disabled:opacity-60">Add charge</button>
         </div>
 
-        <div className="border border-gray-200 bg-white p-5">
-          <h2 className="font-bold text-gray-900">Receive payment</h2>
-          <p className="mt-1 text-sm text-gray-500">Current balance: <strong>{money(order.balanceDue)}</strong></p>
-          <input type="number" min="0" max={order.balanceDue} placeholder="Amount received" className="mt-4 h-11 w-full border border-gray-300 px-3 outline-none focus:border-emerald-600" value={amountReceived} onChange={(event) => setAmountReceived(event.target.value)} />
-          <button type="button" disabled={saving} onClick={handleReceivePayment} className="mt-4 bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60">Confirm payment</button>
-        </div>
+        
 
         <div className="border border-amber-200 bg-amber-50/40 p-5">
           <h2 className="font-bold text-gray-900">Offer / discount</h2>
@@ -669,11 +754,25 @@ export default function OrderDetails() {
             </select>
             <input type="number" min="0" max={discountType === "percentage" ? 100 : undefined} placeholder={discountType === "percentage" ? "e.g. 10" : "e.g. 200"} className="h-11 w-full border border-gray-300 bg-white px-3 outline-none focus:border-amber-600" value={discountValue} onChange={(event) => setDiscountValue(event.target.value)} />
           </div>
+          <input type="text" value={discountReason} onChange={(event) => setDiscountReason(event.target.value)} placeholder="Reason, e.g. loyal customer" className="mt-3 h-11 w-full border border-gray-300 bg-white px-3 text-sm outline-none focus:border-amber-600" />
           <div className="mt-4 flex flex-wrap gap-3">
             <button type="button" disabled={saving} onClick={() => handleApplyOffer()} className="bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-60">Apply offer</button>
             {(order.discountAmount || 0) > 0 && <button type="button" disabled={saving} onClick={() => handleApplyOffer(true)} className="border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60">Remove</button>}
           </div>
         </div>
+
+        <div className="border border-emerald-200 bg-emerald-10 p-5">
+          <h2 className="font-bold text-gray-900">Receive payment</h2>
+          <p className="mt-1 text-sm text-gray-500">Current balance: <strong>{money(order.balanceDue)}</strong></p>
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <button type="button" aria-label="Select partial payment" aria-pressed={paymentMode === "partial"} onClick={() => setPaymentMode("partial")} className={`rounded-[2px] border px-3 py-2 text-sm font-semibold ${paymentMode === "partial" ? "border-brand-color bg-brand-color text-white" : "border-gray-300 bg-white text-gray-600 hover:border-brand-color"}`}>Partial payment</button>
+            <button type="button" aria-label="Select full payment" aria-pressed={paymentMode === "full"} onClick={() => { setPaymentMode("full"); setAmountReceived(String(order.balanceDue || "")); }} className={`rounded-[2px] border px-3 py-2 text-sm font-semibold ${paymentMode === "full" ? "border-brand-color bg-brand-color text-white" : "border-gray-300 bg-white text-gray-600 hover:border-brand-color"}`}>Pay full balance</button>
+          </div>
+          <input type="number" min="0" max={order.balanceDue} disabled={paymentMode === "full"} placeholder="Amount received" className="mt-3 h-11 w-full border border-gray-300 px-3 outline-none focus:border-brand-color disabled:bg-gray-100" value={paymentMode === "full" ? String(order.balanceDue || "") : amountReceived} onChange={(event) => setAmountReceived(event.target.value)} />
+          <p className="mt-2 text-xs font-medium text-gray-500">{paymentMode === "full" ? `Full payment: ${money(order.balanceDue)}` : amountReceived && Number(amountReceived) > 0 ? `Partial payment: ${money(Number(amountReceived))} · Remaining: ${money(Math.max((order.balanceDue || 0) - Number(amountReceived), 0))}` : "Enter the amount received from the customer."}</p>
+          <button type="button" disabled={saving || !order.balanceDue} onClick={handleReceivePayment} className="mt-4 bg-brand-color border px-4 py-2 text-sm font-semibold text-white hover:bg-brand-color/0 hover:text-brand-color disabled:cursor-not-allowed disabled:opacity-50">Confirm {paymentMode === "full" ? "full" : "partial"} payment</button>
+        </div>
+        
       </section>
     </main>
   );

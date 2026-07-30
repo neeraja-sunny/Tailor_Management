@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import api from "@/lib/axios";
-import { BadgeCheck, CircleDollarSign, CircleX, LayoutGrid, List, Search, Trash2, TriangleAlert, UsersRound, WalletCards, X } from "lucide-react";
+import { BadgeCheck, CircleDollarSign, CircleX, Search, Trash2, TriangleAlert, UsersRound, WalletCards, X } from "lucide-react";
 
 const allowedFilters = new Set([
   "all", "active", "pending", "draft", "past_due", "upcoming", "pending_payment",
@@ -11,12 +11,19 @@ const allowedFilters = new Set([
   "payment_due", "paid",
 ]);
 
+const outfitStageStyle: Record<string, string> = {
+  accepted: "bg-gray-100 text-gray-700",
+  cutting: "bg-amber-50 text-amber-700",
+  stitching: "bg-blue-50 text-blue-700",
+  finishing: "bg-violet-50 text-violet-700",
+  completed: "bg-emerald-50 text-emerald-700",
+};
+
 export default function OrdersPage() {
   const [orders, setOrders] = useState<any[]>([]);
   const [filter, setFilter] = useState("active");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
-  const [view, setView] = useState<"table" | "cards">("table");
 
   const [deleteOrderId, setDeleteOrderId] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -36,6 +43,16 @@ export default function OrdersPage() {
     const nextFilter = new URLSearchParams(window.location.search).get("filter");
     if (nextFilter && allowedFilters.has(nextFilter)) setFilter(nextFilter);
   }, []);
+
+  useEffect(() => {
+    const refreshOrders = () => fetchOrders(search);
+    window.addEventListener("pageshow", refreshOrders);
+    window.addEventListener("focus", refreshOrders);
+    return () => {
+      window.removeEventListener("pageshow", refreshOrders);
+      window.removeEventListener("focus", refreshOrders);
+    };
+  }, [search]);
 
   const handleDeleteOrder = async () => {
   if (!deleteOrderId) return;
@@ -75,15 +92,15 @@ export default function OrdersPage() {
 
 
 const filterColors: any = {
-  all: "text-gray-900 border-gray-900",
-  active: "text-emerald-700 border-emerald-700",
-  pending: "text-amber-700 border-amber-700",
-  draft: "text-blue-600 border-blue-600",
-  past_due: "text-red-600 border-red-600",
-  upcoming: "text-purple-600 border-purple-600",
-  pending_payment: "text-orange-600 border-orange-600",
-  delivered: "text-yellow-600 border-yellow-600",
-  cancelled: "text-gray-700 border-gray-700",
+  all: "text-brand-color border-brand-color",
+  active: "text-brand-color border-brand-color",
+  pending: "text-brand-color border-brand-color",
+  draft: "text-brand-color border-brand-color",
+  past_due: "text-brand-color border-brand-color",
+  upcoming: "text-brand-color border-brand-color",
+  pending_payment: "text-brand-color border-brand-color",
+  delivered: "text-brand-color border-brand-color",
+  cancelled: "text-brand-color border-brand-color",
 };
 
 const statusBadge: any = {
@@ -97,10 +114,10 @@ const statusBadge: any = {
 }
 
 const paymentFilters = [
-  { key: "no_advance", label: "No Advance", icon: WalletCards, tone: "text-red-700 bg-red-50" },
-  { key: "partial_payment", label: "Partial Payment", icon: CircleDollarSign, tone: "text-amber-700 bg-amber-50" },
-  { key: "payment_overdue", label: "Overdue After Delivery", icon: TriangleAlert, tone: "text-red-700 bg-red-50" },
-  { key: "paid", label: "Paid in Full", icon: BadgeCheck, tone: "text-emerald-700 bg-emerald-50" },
+  { key: "no_advance", label: "No Advance", icon: WalletCards, tone: "text-red-700 " },
+  { key: "partial_payment", label: "Partial Payment", icon: CircleDollarSign, tone: "text-amber-700 " },
+  { key: "payment_overdue", label: "Overdue After Delivery", icon: TriangleAlert, tone: "text-red-700 " },
+  { key: "paid", label: "Paid in Full", icon: BadgeCheck, tone: "text-emerald-700 " },
 ];
 
 
@@ -180,14 +197,14 @@ const hasUpcomingItem = (order: any, today: Date) =>
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-8">
+    <div className="orders-list-page p-4 sm:p-6 lg:p-8 space-y-8">
 
       <div className="flex justify-center sm:justify-end">
         <Link
           href="/tailor/dashboard/customers"
-          className="px-5 sm:px-6 py-3 sm:py-4 bg-blue-400 text-black font-semibold rounded-full border border-blue-700 hover:bg-blue-500 transition text-sm sm:text-base"
+          className="px-5 sm:px-6 py-3 sm:py-4 bg-brand-color text-white font-semibold rounded-[4px] border border-brand-color hover:bg-brand-color/0 hover:text-brand-color transition text-sm sm:text-base"
         >
-          Create New Order
+         Create New Order
         </Link>
       </div>
 
@@ -198,19 +215,19 @@ const hasUpcomingItem = (order: any, today: Date) =>
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           placeholder="Search order number or customer name"
-          className="h-11 w-full rounded-lg border border-gray-300 bg-white pl-10 pr-3 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+          className="h-11 w-full rounded-[4px] border border-gray-300 bg-white pl-10 pr-3 text-sm outline-none focus:border-brand-color focus:ring-2 focus:ring-brand-color/0"
         />
       </label>
 
-      <section className="grid grid-cols-2 border border-gray-200 bg-white lg:grid-cols-4">
+      <section className="grid grid-cols-2 border rounded-[4px] border-gray-200 bg-white lg:grid-cols-4">
         {paymentFilters.map(({ key, label, icon: Icon, tone }) => (
           <button
             type="button"
             key={key}
             onClick={() => setFilter(key)}
-            className={`flex min-h-20 items-center gap-3 border-b border-r border-gray-200 p-4 text-left hover:bg-gray-50 lg:border-b-0 ${filter === key ? "ring-2 ring-inset ring-gray-900" : ""}`}
+            className={`flex min-h-20 items-center gap-3  border-b border-r border-gray-200 p-4 text-left hover:bg-gray-50 lg:border-b-0 ${filter === key ? "ring-2 ring-inset ring-gray-900" : ""}`}
           >
-            <span className={`grid h-10 w-10 shrink-0 place-items-center ${tone}`}><Icon size={19} /></span>
+            <span className={`grid h-10 w-10 shrink-0 place-items-center ${tone}`}><Icon size={25} /></span>
             <span>
               <strong className="block text-xl text-gray-900">{paymentCounts[key as keyof typeof paymentCounts]}</strong>
               <span className="text-xs font-medium text-gray-500">{label}</span>
@@ -232,11 +249,15 @@ const hasUpcomingItem = (order: any, today: Date) =>
         ))}
       </div>
 
-      <div className="flex items-center justify-between"><p className="text-sm font-semibold text-gray-500">{filteredOrders.length} orders</p><div className="flex border border-gray-300 bg-white p-1"><button onClick={() => setView("table")} className={`grid h-9 w-10 place-items-center ${view === "table" ? "bg-emerald-700 text-white" : "text-gray-500"}`} aria-label="Table view"><List size={18} /></button><button onClick={() => setView("cards")} className={`grid h-9 w-10 place-items-center ${view === "cards" ? "bg-emerald-700 text-white" : "text-gray-500"}`} aria-label="Card view"><LayoutGrid size={18} /></button></div></div>
+      <div className="flex items-center">
+        <p className="text-sm font-semibold text-gray-500">{filteredOrders.length} orders</p>
+      </div>
 
-      {view === "table" && !loading && <div className="overflow-x-auto border border-gray-200 bg-white"><table className="min-w-[950px] w-full text-left text-sm"><thead className="bg-gray-50 text-xs uppercase tracking-wide text-gray-500"><tr><th className="px-4 py-3">Order</th><th className="px-4 py-3">Customer</th><th className="px-4 py-3">Outfits</th><th className="px-4 py-3">Total</th><th className="px-4 py-3">Paid</th><th className="px-4 py-3">Balance</th><th className="px-4 py-3">Status</th><th className="px-4 py-3 text-right">Actions</th></tr></thead><tbody className="divide-y divide-gray-100">{filteredOrders.map((order) => <tr key={order._id} className="hover:bg-gray-50"><td className="px-4 py-4 font-bold text-gray-900">#{order.orderNumber}</td><td className="px-4 py-4 font-medium">{order.customer?.name || "—"}</td><td className="px-4 py-4">{order.items?.length || 0}</td><td className="px-4 py-4">₹{order.totalAmount || 0}</td><td className="px-4 py-4 text-emerald-700">₹{order.advanceGiven || 0}</td><td className="px-4 py-4 font-semibold text-amber-700">₹{order.balanceDue || 0}</td><td className="px-4 py-4"><span className={`px-2 py-1 text-xs font-semibold capitalize ${statusBadge[order.status] || "bg-gray-100 text-gray-700"}`}>{order.status?.replace("_", " ")}</span></td><td className="px-4 py-4"><div className="flex justify-end gap-2"><Link href={`/tailor/dashboard/orders/${order._id}`} className="border border-gray-300 px-3 py-2 font-semibold text-gray-700">View</Link><Link href={`/tailor/dashboard/orders/${order._id}#assign-work`} className="inline-flex items-center gap-1.5 bg-emerald-700 px-3 py-2 font-semibold text-white"><UsersRound size={15} />Assign staff</Link></div></td></tr>)}</tbody></table></div>}
+      {/* <div className="flex  items-center justify-between"><p className="text-sm rounded-[2px] font-semibold text-gray-500">{filteredOrders.length} orders</p><div className="flex border border-gray-300 bg-white p-1"><button onClick={() => setView("table")} className={`grid h-9 w-10 place-items-center rounded-[2px] transition-colors ${view === "table" ? "bg-brand-color text-white" : "text-gray-500 hover:bg-gray-100 hover:text-brand-color"}`} aria-label="Table view"><List size={18} /></button><button onClick={() => setView("cards")} className={`grid h-9 w-10 place-items-center rounded-[2px] transition-colors ${view === "cards" ? "bg-brand-color text-white" : "text-gray-500 hover:bg-gray-100 hover:text-brand-color"}`} aria-label="Card view"><LayoutGrid size={18} /></button></div></div> */}
 
-      {view === "cards" && <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-6">
+      {/* {view === "table" && !loading && <div className="overflow-x-auto border rounded-[2px] border-gray-200 bg-white"><table className="min-w-[950px] w-full text-left text-sm"><thead className="bg-gray-50 text-xs uppercase tracking-wide text-gray-500"><tr><th className="px-4 py-3">Order</th><th className="px-4 py-3">Customer</th><th className="px-4 py-3">Outfits</th><th className="px-4 py-3">Total</th><th className="px-4 py-3">Paid</th><th className="px-4 py-3">Balance</th><th className="px-4 py-3">Status</th><th className="px-4 py-3 text-right">Actions</th></tr></thead><tbody className="divide-y divide-gray-100">{filteredOrders.map((order) => <tr key={order._id} className="hover:bg-gray-50"><td className="px-4 py-4 font-bold text-gray-900">#{order.orderNumber}</td><td className="px-4 py-4 font-medium">{order.customer?.name || "—"}</td><td className="px-4 py-4">{order.items?.length || 0}</td><td className="px-4 py-4">₹{order.totalAmount || 0}</td><td className="px-4 py-4 text-emerald-700">₹{order.advanceGiven || 0}</td><td className="px-4 py-4 font-semibold text-amber-700">₹{order.balanceDue || 0}</td><td className="px-4 py-4"><span className={`px-2 py-1 text-xs font-semibold capitalize ${statusBadge[order.status] || "bg-gray-100 text-gray-700"}`}>{order.status?.replace("_", " ")}</span></td><td className="px-4 py-4"><div className="flex justify-end gap-2"><Link href={`/tailor/dashboard/orders/${order._id}`} className="border hover:bg-brand-color/0 text-white rounded-[2px] text-brand-color bg-brand-color border-brand-color hover:text-brand-color px-3 py-2 font-semibold">View</Link><Link href={`/tailor/dashboard/orders/${order._id}#assign-work`} className="inline-flex items-center rounded-[2px] gap-1.5 bg-brand-color hover:bg-brand-color/0 border border-brand-color hover:text-brand-color px-3 py-2 font-semibold text-white"><UsersRound size={15} />Assign staff</Link></div></td></tr>)}</tbody></table></div>} */}
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3 2xl:grid-cols-4">
 
         {loading && <p className="text-gray-500">Loading orders...</p>}
 
@@ -244,7 +265,7 @@ const hasUpcomingItem = (order: any, today: Date) =>
           filteredOrders.map((order) => (
             <div
               key={order._id}
-              className="relative bg-white border rounded-xl p-4 sm:p-5 shadow hover:shadow-lg transition"
+              className="relative bg-white border rounded-[2px]  p-4 sm:p-5 shadow hover:shadow-lg transition"
             >
               <button
                 onClick={() => setDeleteOrderId(order._id)}
@@ -254,19 +275,27 @@ const hasUpcomingItem = (order: any, today: Date) =>
               </button>
 
               <span
-                className={`absolute top-3 left-3 px-3 py-1 text-xs font-semibold rounded-full capitalize
+                className={`absolute top-3 left-3 px-3 py-1 text-xs font-semibold rounded-[2px] capitalize
                 ${statusBadge[order.status]}`}
               >
                 {order.status.replace("_", " ")}
               </span>
 
-              <p className="text-center text-xs sm:text-sm text-gray-500 mb-1">
+              <p className="text-center mt-5 text-xs sm:text-sm text-gray-500 mb-1">
                 Order No: {order.orderNumber}
               </p>
 
               <h3 className="text-center font-semibold text-base sm:text-lg text-gray-800">
                 {order.customer?.name || "—"}
               </h3>
+
+              <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+                {(order.items || []).map((item: any) => (
+                  <span key={item._id} title={`${item.name || "Outfit"}: ${item.status || "accepted"}`} className={`rounded-[2px] px-2 py-1 text-[10px] font-bold capitalize ${outfitStageStyle[item.status || "accepted"] || outfitStageStyle.accepted}`}>
+                    {item.name || "Outfit"} · {(item.status || "accepted").replace("_", " ")}
+                  </span>
+                ))}
+              </div>
 
               <div className="mt-4 space-y-2 text-sm text-gray-700">
                 <div className="flex justify-between">
@@ -291,16 +320,16 @@ const hasUpcomingItem = (order: any, today: Date) =>
               <div className="mt-5 flex flex-col gap-2">
                 <Link
                   href={`/tailor/dashboard/orders/${order._id}`}
-                  className="w-full text-center py-2 rounded-full bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700"
+                  className="w-full text-center py-2 rounded-[4px] bg-brand-color text-white text-sm font-medium hover:bg-brand-color/0 hover:text-brand-color border border-brand-color transition"
                 >
                   View Order Details
                 </Link>
 
-                <Link href={`/tailor/dashboard/orders/${order._id}#assign-work`} className="flex w-full items-center justify-center gap-2 border border-emerald-700 py-2 text-sm font-semibold text-emerald-700"><UsersRound size={16} />Assign Staff</Link>
+                <Link href={`/tailor/dashboard/orders/${order._id}#assign-work`} className="flex w-full items-center justify-center gap-2 border rounded-[4px] border-brand-color hover:bg-brand-color/10  py-2 text-sm font-semibold text-brand-color"><UsersRound size={16} />Assign Staff</Link>
 
                 <Link
                   href={`/tailor/dashboard/orders/${order._id}/item/${order.items?.[0]?._id}`}
-                  className="w-full text-center py-2 rounded-full border border-emerald-600 text-emerald-600 text-sm font-medium hover:bg-emerald-50"
+                  className="w-full text-center py-2 rounded-[4px] border border-brand-color text-brand-color  text-sm font-medium hover:bg-brand-color/10"
                 >
                   View Outfit Details
                 </Link>
@@ -309,7 +338,7 @@ const hasUpcomingItem = (order: any, today: Date) =>
                   <button
                     type="button"
                     onClick={() => setCancelOrderId(order._id)}
-                    className="flex w-full items-center justify-center gap-2 border border-gray-300 py-2 text-sm font-medium text-gray-700 hover:border-red-300 hover:bg-red-50 hover:text-red-700"
+                    className="flex w-full items-center justify-center gap-2 border rounded-[4px] border-gray-300 py-2 text-sm font-medium text-gray-700 hover:border-red-300 hover:bg-red-50 hover:text-red-700"
                   >
                     <CircleX size={16} />
                     Cancel Order
@@ -322,7 +351,7 @@ const hasUpcomingItem = (order: any, today: Date) =>
         {!loading && filteredOrders.length === 0 && (
           <p className="text-gray-600 font-semibold">No orders found.</p>
         )}
-      </div>}
+      </div>
 
       {deleteOrderId && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center">

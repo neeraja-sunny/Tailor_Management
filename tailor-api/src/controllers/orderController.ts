@@ -72,7 +72,36 @@ for (const date of uniqueDeliveryDates) {
 
 
 
+    const requestedStaffIds = [...new Set(
+      outfits.flatMap((item: any) =>
+        (Array.isArray(item.workAssignments) ? item.workAssignments : [])
+          .map((assignment: any) => String(assignment.staffId || "").trim())
+          .filter(Boolean)
+      )
+    )];
+
+    const validStaff = requestedStaffIds.length
+      ? await User.find({
+          _id: { $in: requestedStaffIds },
+          role: "staff",
+          boutique: boutiqueId,
+          isActive: true,
+        }).select("_id staffSkills")
+      : [];
+    const validStaffIds = new Set(validStaff.map((staff) => String(staff._id)));
+
+    if (validStaffIds.size !== requestedStaffIds.length) {
+      return res.status(400).json({ message: "One or more selected staff members are unavailable for this boutique" });
+    }
+
     for (const item of outfits) {
+      const workAssignments = (Array.isArray(item.workAssignments) ? item.workAssignments : [])
+        .map((assignment: any) => ({
+          workType: String(assignment.workType || "").trim().toLowerCase(),
+          staff: String(assignment.staffId || "").trim(),
+          assignedAt: new Date(),
+        }))
+        .filter((assignment: any) => assignment.workType && validStaffIds.has(assignment.staff));
 
       // Create OrderItem
       const orderItem = await OrderItem.create({
@@ -91,6 +120,8 @@ for (const date of uniqueDeliveryDates) {
         additionalPrice: item.additionalPrice || 0,
         trialDate: item.trialDate ? new Date(item.trialDate) : null,
         deliveryDate: item.deliveryDate ? new Date(item.deliveryDate) : null,
+        workAssignments,
+        assignedStaff: workAssignments[0]?.staff || undefined,
       });
 
       createdItemIds.push(orderItem._id);
@@ -247,15 +278,19 @@ export const receivePayment = async (req: Request, res: Response) => {
   try {
     const boutiqueId = (req as any).boutiqueId;
     const { id } = req.params;
-    const { amount, method = "cash", note = "" } = req.body;
+    const { method = "cash", note = "" } = req.body;
+    const amount = Number(req.body.amount);
 
-    if (!amount || amount <= 0) {
-      return res.status(400).json({ error: "Invalid amount" });
+    if (!Number.isFinite(amount) || amount <= 0) {
+      return res.status(400).json({ message: "Enter a valid payment amount" });
     }
 
     const order = await Order.findOne({ boutique: boutiqueId, _id: id });
     if (!order) {
-      return res.status(404).json({ error: "Order not found" });
+      return res.status(404).json({ message: "Order not found" });
+    }
+    if (amount > (order.balanceDue || 0)) {
+      return res.status(400).json({ message: "Payment cannot exceed the outstanding balance" });
     }
 
     const currentAdvance = order.advanceGiven || 0;
@@ -351,12 +386,16 @@ export const applyOrderDiscount = async (req: Request, res: Response) => {
     const boutiqueId = (req as any).boutiqueId;
     const type = req.body.type?.toString();
     const value = Number(req.body.value);
+    const reason = req.body.reason?.toString().trim() || "";
 
     if (!["fixed", "percentage"].includes(type) || !Number.isFinite(value) || value < 0) {
       return res.status(400).json({ message: "Enter a valid offer" });
     }
     if (type === "percentage" && value > 100) {
       return res.status(400).json({ message: "Percentage cannot exceed 100" });
+    }
+    if (value > 0 && !reason) {
+      return res.status(400).json({ message: "Enter a reason for the offer" });
     }
 
     const order = await Order.findOne({ boutique: boutiqueId, _id: req.params.id });
@@ -365,6 +404,7 @@ export const applyOrderDiscount = async (req: Request, res: Response) => {
     const grossAmount = (order.totalAmount || 0) + (order.discountAmount || 0);
     order.discountType = type as "fixed" | "percentage";
     order.discountValue = value;
+    order.discountReason = value === 0 ? "" : reason;
     recalculateDiscountedTotal(order, grossAmount);
     await order.save();
 
@@ -466,7 +506,7 @@ export const updateOutfitDetails = async (req: Request, res: Response) => {
 
     const allowedFields = [
       "name", "category", "type", "quantity", "inspirationLink",
-      "specialInstructions", "stitchingPrice", "additionalPrice",
+      "specialInstructions", "audioUrl", "stitchingPrice", "additionalPrice",
       "trialDate", "deliveryDate",
     ] as const;
 

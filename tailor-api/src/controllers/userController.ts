@@ -33,16 +33,16 @@ export const updateProfile = async (req: Request, res: Response) => {
   try {
     const userId = (req as any).user.userId;
 
-    const { fullName, phone, userPhoto } = req.body;
+    const { fullName, phone, userPhoto, businessName, country } = req.body;
 
     const updateData: any = {
-      fullName,
-      phone,
+      fullName: fullName?.trim(),
+      phone: phone?.trim(),
     };
 
-    if (userPhoto) {
-      updateData.userPhoto = userPhoto;
-    }
+    if (typeof userPhoto === "string") updateData.userPhoto = userPhoto;
+    if (typeof businessName === "string") updateData.businessName = businessName.trim();
+    if (typeof country === "string") updateData.country = country.trim();
 
     const user = await User.findByIdAndUpdate(
       userId,

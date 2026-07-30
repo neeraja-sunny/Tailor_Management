@@ -97,7 +97,7 @@ export default function OtpClient() {
   };
 
 return (
-<div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+<div className="auth-page min-h-screen flex items-center justify-center bg-gray-50 px-4">
   <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-6 sm:p-8 text-center">
 
     {/* Heading */}
@@ -122,7 +122,7 @@ return (
             w-11 h-11 sm:w-12 sm:h-12
             text-center text-lg font-semibold
             border rounded-lg
-            focus:outline-none focus:ring-2 focus:ring-emerald-500
+            focus:outline-none focus:ring-2 focus:ring-brand-color
             transition
           "
           onChange={(e) => handleChange(e.target.value, i)}
@@ -135,9 +135,9 @@ return (
     <button
       onClick={verifyOtp}
       className="
-        w-full bg-emerald-600 text-white
+        w-full bg-brand-color text-white
         py-2.5 rounded-lg font-medium
-        hover:bg-emerald-700 transition
+        hover:bg-brand-color transition
       "
     >
       Verify OTP

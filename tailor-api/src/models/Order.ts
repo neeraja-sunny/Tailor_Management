@@ -24,6 +24,8 @@ export interface IOrder extends Document {
 
     discountAmount?: number;
 
+    discountReason?: string;
+
     status?: "draft" | "active" | "past_due" | "upcoming" | "pending_payment" | "delivered" | "cancelled";
 
     additionalCharges?: {
@@ -71,6 +73,8 @@ const orderSchema = new Schema<IOrder>(
   discountValue: { type: Number, default: 0, min: 0 },
 
   discountAmount: { type: Number, default: 0, min: 0 },
+
+  discountReason: { type: String, trim: true, default: "" },
 
   status: { 
     type: String, 

@@ -35,7 +35,7 @@ export default function MeasurementsModal({ close, save }: any) {
               save(form);
               close();
             }}
-            className="px-4 py-1 bg-emerald-600 text-white rounded"
+            className="px-4 py-1 bg-brand-color text-white rounded"
           >
             Save
           </button>

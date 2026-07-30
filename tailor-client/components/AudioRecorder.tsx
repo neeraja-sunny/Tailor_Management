@@ -46,17 +46,21 @@ export default function AudioRecorder({ onRecorded }: AudioRecorderProps) {
     <div className="space-y-2">
       {!recording ? (
         <button
+          type="button"
           onClick={startRecording}
-          className="px-4 py-2 border border-emerald-600 text-emerald-600 font-semibold rounded-lg"
+          className="rounded-[2px] border border-emerald-600 px-4 py-2 font-semibold text-emerald-600 transition hover:bg-emerald-600 hover:text-white"
         >
-            <AudioLinesIcon />Record Audio
+          <AudioLinesIcon />
+          Record Audio
         </button>
       ) : (
         <button
+          type="button"
           onClick={stopRecording}
-          className="px-4 py-2 border border-red-600 font-semibold text-red-600 rounded"
+          className="rounded border border-red-600 px-4 py-2 font-semibold text-red-600"
         >
-            <StopCircleIcon />Stop Recording
+          <StopCircleIcon />
+          Stop Recording
         </button>
       )}
     </div>

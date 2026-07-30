@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import bcrypt from "bcryptjs";
+import crypto from "crypto";
 import User from "../models/User";
 import Boutique from "../models/Boutique";
 import { generateOTP } from "../utils/otpGenerator";
@@ -238,25 +239,58 @@ export const forgotPassword = async (req: Request, res: Response) => {
   }
 };
 
-export const resetPassword = async (req: Request, res: Response) => {
+export const verifyResetCode = async (req: Request, res: Response) => {
   try {
     const email = normalizeEmail(req.body.email);
     const otp = req.body.otp?.toString().trim();
+    if (!email || !otp) return res.status(400).json({ message: "Email and reset code are required" });
+
+    const user = await User.findOne({ email }).select("+passwordResetTokenHash +passwordResetTokenExpires");
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    const otpError = validateOtp(user, otp, "password-reset");
+    if (otpError) return res.status(400).json({ message: otpError });
+
+    const resetToken = crypto.randomBytes(32).toString("hex");
+    user.passwordResetTokenHash = crypto.createHash("sha256").update(resetToken).digest("hex");
+    user.passwordResetTokenExpires = new Date(Date.now() + 10 * 60 * 1000);
+    user.otp = undefined;
+    user.otpExpires = undefined;
+    user.otpPurpose = undefined;
+    await user.save();
+
+    return res.json({ message: "Reset code verified", resetToken });
+  } catch (error) {
+    console.error("verifyResetCode error:", error);
+    return res.status(500).json({ message: "Unable to verify reset code" });
+  }
+};
+
+export const resetPassword = async (req: Request, res: Response) => {
+  try {
+    const email = normalizeEmail(req.body.email);
+    const resetToken = req.body.resetToken?.toString().trim();
     const { password, confirmPassword } = req.body;
-    if (!email || !otp) return res.status(400).json({ message: "Email and OTP are required" });
+    if (!email || !resetToken) return res.status(400).json({ message: "Verify your reset code first" });
     if (password !== confirmPassword) return res.status(400).json({ message: "Passwords do not match" });
     if (!isStrongPassword(password || "")) {
       return res.status(400).json({ message: "Password must be 8+ characters with uppercase, lowercase, and a number" });
     }
-    const user = await User.findOne({ email }).select("+password");
+    const user = await User.findOne({ email }).select("+password +passwordResetTokenHash +passwordResetTokenExpires");
     if (!user) return res.status(404).json({ message: "User not found" });
-    const otpError = validateOtp(user, otp, "password-reset");
-    if (otpError) return res.status(400).json({ message: otpError });
+
+    const submittedHash = crypto.createHash("sha256").update(resetToken).digest("hex");
+    const storedHash = user.passwordResetTokenHash || "";
+    const tokenMatches =
+      storedHash.length === submittedHash.length &&
+      crypto.timingSafeEqual(Buffer.from(storedHash), Buffer.from(submittedHash));
+    if (!tokenMatches || !user.passwordResetTokenExpires || user.passwordResetTokenExpires < new Date()) {
+      return res.status(400).json({ message: "Reset verification expired. Request a new code." });
+    }
 
     user.password = await bcrypt.hash(password, 12);
-    user.otp = undefined;
-    user.otpExpires = undefined;
-    user.otpPurpose = undefined;
+    user.passwordResetTokenHash = undefined;
+    user.passwordResetTokenExpires = undefined;
     await user.save();
     return res.json({ message: "Password reset successfully" });
   } catch (error) {

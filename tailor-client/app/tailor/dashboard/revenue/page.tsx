@@ -149,10 +149,10 @@ export default function RevenuePage() {
   const selectedPeriodLabel = periodOptions.find((option) => option.value === period)?.label;
 
   return (
-    <div className="p-8 max-w-5xl mx-auto space-y-8">
+    <div className="revenue-overview-page p-8 max-w-5xl mx-auto space-y-8">
       {/* HEADER */}
       <div>
-        <h1 className="text-3xl font-bold text-emerald-700">
+        <h1 className="text-3xl font-bold text-brand-color">
           Revenue Overview
         </h1>
         <p className="text-gray-600 mt-2 font-semibold">
@@ -160,7 +160,7 @@ export default function RevenuePage() {
         </p>
       </div>
 
-      <div className="bg-white rounded-lg shadow border p-5 space-y-5">
+      <div className="bg-white rounded-[4px] shadow border p-5 space-y-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-sm font-semibold text-gray-500">Revenue filter</p>
@@ -173,9 +173,9 @@ export default function RevenuePage() {
                     setPeriod(option.value);
                     setShowAllBreakdown(false);
                   }}
-                  className={`rounded-md px-4 py-2 text-sm font-semibold transition ${
+                  className={`rounded-[4px] px-4 py-2 text-sm font-semibold transition ${
                     period === option.value
-                      ? "bg-emerald-600 text-white"
+                      ? "bg-brand-color text-white"
                       : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                   }`}
                 >
@@ -195,14 +195,14 @@ export default function RevenuePage() {
               min={period === "yearly" ? "2000" : undefined}
               max={period === "yearly" ? "2100" : undefined}
               onChange={(event) => handleFilterChange(event.target.value)}
-              className="mt-2 w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+              className="mt-2 w-full rounded-[4px] border border-gray-300 px-3 py-2 text-gray-900 outline-none accent-[#046C4E] focus:border-brand-color focus:ring-2 focus:ring-brand-color/50"
             />
           </label>
         </div>
       </div>
 
       {/* TOTAL REVENUE CARD */}
-      <div className="rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 p-6 text-white shadow">
+      <div className="rounded-[4px] bg-gradient-to-r from-brand-color to-[#333] p-6 text-white shadow">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="opacity-90 mb-1 font-semibold text-md">
@@ -230,7 +230,7 @@ export default function RevenuePage() {
           type="button"
           onClick={downloadStatement}
           disabled={downloading || summaryLoading}
-          className="mt-5 inline-flex items-center gap-2 rounded-md bg-white px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-70"
+          className="mt-5 inline-flex items-center gap-2 rounded-[2px] bg-white border border-white px-4 py-2 text-sm font-semibold text-brand-color transition hover:bg-brand-color/0 hover:text-white disabled:cursor-not-allowed disabled:opacity-70"
         >
           <Download className="h-4 w-4" />
           {downloading ? "Downloading..." : "Download statement"}
@@ -238,7 +238,7 @@ export default function RevenuePage() {
       </div>
 
       {/* DAILY REVENUE */}
-      <div className="bg-white rounded-lg shadow border">
+      <div className="bg-white rounded-[4px] shadow border">
         <div className="p-6 border-b">
           <h2 className="text-xl font-semibold">
             {selectedPeriodLabel} Revenue Breakdown
@@ -281,7 +281,7 @@ export default function RevenuePage() {
 
                 <Link
                   href={`/tailor/dashboard/revenue/${d._id.date}`}
-                  className="flex items-center gap-1 text-sm text-emerald-600 hover:text-emerald-700 font-medium"
+                  className="flex items-center gap-1 text-sm text-brand-color hover:text-brand-color font-medium"
                 >
                   View details
                   <ArrowRight className="w-4 h-4" />
@@ -296,7 +296,7 @@ export default function RevenuePage() {
             <button
               type="button"
               onClick={() => setShowAllBreakdown((current) => !current)}
-              className="rounded-md border border-emerald-200 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50"
+              className="rounded-[4px] border border-brand-color px-4 py-2 text-sm font-semibold text-brand-color transition hover:bg-brand-color hover:text-white"
             >
               {showAllBreakdown ? "Show first 5" : `View all ${dailyRevenue.length} days`}
             </button>

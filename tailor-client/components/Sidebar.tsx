@@ -55,7 +55,7 @@ export default function Sidebar() {
       {/* Mobile Menu Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="md:hidden fixed top-32 left-4 z-50 p-2 rounded-lg bg-white shadow"
+        className="md:hidden fixed top-28 left-4 z-50 p-2 rounded-[2px] bg-white shadow"
       >
         <Menu size={22} />
       </button>
@@ -70,14 +70,17 @@ export default function Sidebar() {
 
       {/* Sidebar */}
       <aside
-        className={`
-          fixed md:static z-50 top-0 left-0
-          h-screen w-64 bg-white shadow-lg p-6
-          transform transition-transform duration-300
-          ${isOpen ? "translate-x-0" : "-translate-x-full"}
-          md:translate-x-0
-        `}
-      >
+  className={`
+    fixed left-0 top-0  z-50 h-screen w-64
+    border-r border-black/10 bg-white p-6
+    transform overflow-y-auto transition-transform duration-300
+
+    md:sticky md:top-20 md:h-[calc(100vh-5rem)] md:self-start
+    md:translate-x-0
+
+    ${isOpen ? "translate-x-0" : "-translate-x-full"}
+  `}
+>
         {/* Close button (mobile) */}
         <div className="flex justify-between items-center mb-6 md:hidden">
           <span className="font-bold text-lg">Menu</span>
@@ -87,7 +90,7 @@ export default function Sidebar() {
         </div>
 
         {/* Active Boutique */}
-        <div className="mb-8 px-2">
+        <div className="mb-8 mt-8 px-2">
           <div className="flex items-center gap-3">
             <span className="relative flex h-3 w-3">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -115,9 +118,9 @@ export default function Sidebar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className={`px-4 py-3 rounded-lg font-medium transition-all ${
+                className={`px-4 py-3 rounded-[4px] font-medium transition-all ${
                   isActive
-                    ? "bg-emerald-500 text-white shadow-md"
+                    ? "bg-brand-color text-white shadow-md"
                     : "text-gray-700 hover:bg-gray-100"
                 }`}
               >

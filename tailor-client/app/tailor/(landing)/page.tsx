@@ -40,9 +40,9 @@ const features = [
 const galleryStories = [
   { src: "/landing/pop-1.png", eyebrow: "Materials", title: "Every fabric, remembered.", copy: "Keep preferences and details close to every customer order.", tone: "text-white", shade: "from-black/75 via-black/10 to-transparent" },
   { src: "/landing/pop-2.png", eyebrow: "Craft", title: "Detail deserves clarity.", copy: "Assign specialised work and keep every hand-finished step visible.", tone: "text-white", shade: "from-black/75 via-black/10 to-transparent" },
-  { src: "/landing/pop-3.png", eyebrow: "Workshop", title: "One calm place to work.", copy: "Orders, schedules and responsibilities stay organised together.", tone: "text-white", shade: "from-black/80 via-black/15 to-transparent" },
-  { src: "/landing/pop-4.png", eyebrow: "Workflow", title: "Know what happens next.", copy: "Track measurements, progress and delivery without the paper chase.", tone: "text-[#1d1d1f]", shade: "from-white/95 via-white/35 to-transparent" },
-  { src: "/landing/pop-5.png", eyebrow: "Customers", title: "A personal fit, every time.", copy: "Measurements and preferences return whenever your customer does.", tone: "text-[#1d1d1f]", shade: "from-white/95 via-white/40 to-transparent" },
+  { src: "/landing/pop-3.png", eyebrow: "Workshop", title: "One calm place to work.", copy: "Orders, schedules and responsibilities stay organised together.", tone: "text-white", shade: "from-black/75 via-black/10 to-transparent" },
+  { src: "/landing/pop-4.png", eyebrow: "Workflow", title: "Know what happens next.", copy: "Track measurements, progress and delivery without the paper chase.", tone: "text-white", shade: "from-black/75 via-black/10 to-transparent" },
+  { src: "/landing/pop-5.png", eyebrow: "Customers", title: "A personal fit, every time.", copy: "Measurements and preferences return whenever your customer does.", tone: "text-white", shade: "from-black/75 via-black/10 to-transparent" },
 ];
 
 const editorialHeroSlides = [
@@ -127,7 +127,20 @@ export default function TailorLandingPage() {
         </div>
       </section>
 
-      <section aria-label="Fashion brands" className="py-9 md:py-11">
+      
+
+      <section aria-label="Trusted by boutiques" className="bg-[#f7f6f2] px-6 py-20 md:py-28">
+        <div className="reveal-on-scroll mx-auto max-w-[1180px]">
+          {/* <div className="mx-auto h-px w-12 bg-emerald-700" aria-hidden="true" /> */}
+          <p className="mt-7 text-center text-xl font-light uppercase tracking-[0.24em] text-[#555557] md:text-2xl">Trusted by boutiques</p>
+          <div className="mt-12 grid divide-y divide-black/10 text-center md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div className="px-5 py-9 md:py-5"><AnimatedCount value={360} suffix="+" /><span className="mt-4 block text-sm font-light tracking-[0.08em] text-[#6e6e73] md:text-base">Boutiques</span></div>
+            <div className="px-5 py-9 md:py-5"><AnimatedCount value={1200} suffix="+" /><span className="mt-4 block text-sm font-light tracking-[0.08em] text-[#6e6e73] md:text-base">Orders organised</span></div>
+            <div className="px-5 py-9 md:py-5"><AnimatedCount value={98} suffix="%" /><span className="mt-4 block text-sm font-light tracking-[0.08em] text-[#6e6e73] md:text-base">Customer satisfaction</span></div>
+          </div>
+        </div>
+      </section>
+      <section aria-label="Fashion brands" className="py-9 md:py-11 bg-[#f7f6f2]">
         <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
           <div className="tailor-logo-marquee flex w-max items-center gap-16">
             {movingLogos.map((src, index) => (
@@ -138,18 +151,6 @@ export default function TailorLandingPage() {
                 className="h-8 w-24 shrink-0 object-contain brightness-0"
               />
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section aria-label="Trusted by boutiques" className="bg-[#f7f6f2] px-6 py-20 md:py-28">
-        <div className="reveal-on-scroll mx-auto max-w-[1180px]">
-          {/* <div className="mx-auto h-px w-12 bg-emerald-700" aria-hidden="true" /> */}
-          <p className="mt-7 text-center text-xl font-light uppercase tracking-[0.24em] text-[#555557] md:text-2xl">Trusted by boutiques</p>
-          <div className="mt-12 grid divide-y divide-black/10 text-center md:grid-cols-3 md:divide-x md:divide-y-0">
-            <div className="px-5 py-9 md:py-5"><AnimatedCount value={360} suffix="+" /><span className="mt-4 block text-sm font-light tracking-[0.08em] text-[#6e6e73] md:text-base">Boutiques</span></div>
-            <div className="px-5 py-9 md:py-5"><AnimatedCount value={1200} suffix="+" /><span className="mt-4 block text-sm font-light tracking-[0.08em] text-[#6e6e73] md:text-base">Orders organised</span></div>
-            <div className="px-5 py-9 md:py-5"><AnimatedCount value={98} suffix="%" /><span className="mt-4 block text-sm font-light tracking-[0.08em] text-[#6e6e73] md:text-base">Customer satisfaction</span></div>
           </div>
         </div>
       </section>

@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import { AuthProvider } from "../context/AuthContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import MainFooter from "@/components/MainFooter";
+// import MainFooter from "@/components/MainFooter";
 
 export const metadata = {
   title: 'Tailor Pro - Tailor Management',
@@ -17,7 +17,7 @@ export default function TailorLayout({ children }: { children: ReactNode }) {
       <main className="min-h-screen">
         {children}
       </main>
-      <MainFooter />
+      <Footer />
     </AuthProvider>
   )
 }

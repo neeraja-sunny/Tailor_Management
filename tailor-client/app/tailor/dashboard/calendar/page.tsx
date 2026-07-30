@@ -205,7 +205,7 @@ export default function CalendarPage() {
   })}`;
 
   return (
-    <div className="mx-auto max-w-[1500px] space-y-5 p-4 sm:p-6 lg:p-8">
+    <div className="smart-calendar-page mx-auto max-w-[1500px] space-y-5 p-4 sm:p-6 lg:p-8">
       <header className="flex flex-col gap-4 border-b border-gray-200 pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Smart Calendar</h1>
@@ -213,7 +213,7 @@ export default function CalendarPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={goToToday} className="h-10 border border-gray-300 bg-white px-4 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+          <button type="button" onClick={goToToday} className="h-10  px-4 text-sm font-semibold bg-brand-color text-white rounded-[2px] hover:bg-brand-color/0 border border-brand-color hover:text-brand-color">
             Today
           </button>
           <button type="button" onClick={() => moveWeek(-1)} aria-label="Previous week" title="Previous week" className="grid h-10 w-10 place-items-center border border-gray-300 bg-white hover:bg-gray-50">
@@ -229,10 +229,10 @@ export default function CalendarPage() {
       </header>
 
       <section className="grid grid-cols-2 border border-gray-200 bg-white lg:grid-cols-4">
-        <Summary icon={<PackageCheck size={20} />} value={weekDeliveries.length} label="Deliveries" color="emerald" />
-        <Summary icon={<Scissors size={20} />} value={weekTrials.length} label="Trials" color="violet" />
-        <Summary icon={<Clock3 size={20} />} value={overdueCount} label="Overdue" color="red" />
-        <Summary icon={<CalendarDays size={20} />} value={dailyLimit} label="Daily capacity" color="amber" />
+        <Summary icon={<PackageCheck size={25} />} value={weekDeliveries.length} label="Deliveries" color="emerald" />
+        <Summary icon={<Scissors size={25} />} value={weekTrials.length} label="Trials" color="violet" />
+        <Summary icon={<Clock3 size={25} />} value={overdueCount} label="Overdue" color="red" />
+        <Summary icon={<CalendarDays size={25} />} value={dailyLimit} label="Daily capacity" color="amber" />
       </section>
 
       {loading && <p className="text-sm text-gray-500">Loading calendar...</p>}
@@ -258,7 +258,7 @@ export default function CalendarPage() {
                 <span className="block text-xs font-semibold uppercase text-gray-500">
                   {day.toLocaleDateString("en-IN", { weekday: "short" })}
                 </span>
-                <span className={`mt-1 inline-grid h-8 w-8 place-items-center text-sm font-bold ${sameDay(day, new Date()) ? "bg-amber-600 text-white" : "text-gray-900"}`}>
+                <span className={`mt-1 inline-grid h-8 w-8 place-items-center text-sm font-bold ${sameDay(day, new Date()) ? "bg-amber-600 rounded-[2px] text-white" : "text-gray-900"}`}>
                   {day.getDate()}
                 </span>
               </button>
@@ -278,7 +278,7 @@ export default function CalendarPage() {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 border-t border-gray-200 px-4 py-3 text-xs text-gray-600">
+          <div className="flex flex-wrap items-center gap-5  border-t border-gray-200 px-4 py-3 text-xs text-gray-600">
             <Legend icon={<PackageCheck size={16} />} label="Delivery" color="text-emerald-700" />
             <Legend icon={<Scissors size={16} />} label="Trial" color="text-violet-700" />
             <Legend icon={<Clock3 size={16} />} label="Overdue" color="text-red-600" />
@@ -412,7 +412,7 @@ function FilterButton({ active, count, label, icon, onClick, color = "gray" }: {
 }
 
 function Summary({ icon, value, label, color }: { icon: React.ReactNode; value: number; label: string; color: "emerald" | "violet" | "red" | "amber" }) {
-  const colors = { emerald: "bg-emerald-50 text-emerald-700", violet: "bg-violet-50 text-violet-700", red: "bg-red-50 text-red-600", amber: "bg-amber-50 text-amber-700" };
+  const colors = { emerald: " text-emerald-700", violet: " text-violet-700", red: " text-red-600", amber: " text-amber-700" };
   return (
     <div className="flex items-center gap-3 border-b border-r border-gray-200 p-4 last:border-r-0 lg:border-b-0">
       <span className={`grid h-10 w-10 place-items-center ${colors[color]}`}>{icon}</span>

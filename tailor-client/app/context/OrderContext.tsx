@@ -1,6 +1,6 @@
 // app/context/OrderContext.tsx
 "use client";
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 
 export interface OutfitItem {
   name: string;
@@ -97,16 +97,38 @@ const defaultValue: OrderData = {
   forceDeliveryDate: false,
 };
 
+const ORDER_DRAFT_KEY = "tailorpro-order-draft";
+
 const OrderContext = createContext<{
   orderData: OrderData;
   setOrderData: React.Dispatch<React.SetStateAction<OrderData>>;
+  hydrated: boolean;
 } | null>(null);
 
 export const OrderProvider = ({ children }: { children: React.ReactNode }) => {
-  
   const [orderData, setOrderData] = useState<OrderData>(defaultValue);
+  const [hydrated, setHydrated] = useState(false);
 
-  return <OrderContext.Provider value={{ orderData, setOrderData }}>{children}</OrderContext.Provider>;
+  useEffect(() => {
+    try {
+      const savedDraft = sessionStorage.getItem(ORDER_DRAFT_KEY);
+      if (savedDraft) {
+        const parsed = JSON.parse(savedDraft) as Partial<OrderData>;
+        setOrderData({ ...defaultValue, ...parsed, outfits: Array.isArray(parsed.outfits) ? parsed.outfits : [] });
+      }
+    } catch {
+      sessionStorage.removeItem(ORDER_DRAFT_KEY);
+    } finally {
+      setHydrated(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    sessionStorage.setItem(ORDER_DRAFT_KEY, JSON.stringify(orderData));
+  }, [hydrated, orderData]);
+
+  return <OrderContext.Provider value={{ orderData, setOrderData, hydrated }}>{children}</OrderContext.Provider>;
 };
 
 export const useOrder = () => {

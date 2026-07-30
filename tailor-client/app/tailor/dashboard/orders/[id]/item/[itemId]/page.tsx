@@ -65,7 +65,7 @@ export const DEFAULT_MEASUREMENT_CONFIG: Record<
   underBust: { label: "Under Bust", image: "/measurements/chest.jpg" },
   thigh: { label: "Thigh", image: "/measurements/hip_circumference.jpg" },
   calf: { label: "Calf", image: "/measurements/knee_circumference.jpg" },
-  crotchDepth: { label: "Crotch Depth", image: "/measurements/measure.jpg" },
+  crotchDepth: { label: "Crotch Depth", image: "/measurements/Crotch Depth.png" },
   inseam: { label: "Inseam", image: "/measurements/Bottomlength.jpg" },
   frontNeckDepth: { label: "Front Neck Depth", image: "/measurements/neck.jpg" },
   backNeckDepth: { label: "Back Neck Depth", image: "/measurements/neck.jpg" },
@@ -168,15 +168,15 @@ const orderId = params.id as string;
         <ChevronLeft size={20} />
         Back to Orders
       </Link>
-      <h1 className="text-2xl font-bold text-emerald-700">Outfit Details</h1>
-      {message && <p className="border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700">{message}</p>}
+      <h1 className="text-2xl font-bold text-brand-color">Outfit Details</h1>
+      {message && <p className="border border-brand-color bg-brand-color/10 p-3 text-sm text-brand-color">{message}</p>}
       {/* Header */}
       <h1 className="text-lg font-bold text-gray-700">
         Order Number: {order.orderNumber}
       </h1>
 
       {/* Order Info */}
-      <div className="bg-white p-5 rounded-lg shadow border grid md:grid-cols-1 gap-4 text-lg">
+      <div className="bg-white p-5 rounded-[2px] shadow border grid md:grid-cols-1 gap-4 text-lg">
         <p><strong>Customer Name:</strong> {order.customer?.name}</p>
         <p><strong className="">Total Amount:</strong> ₹{order.totalAmount}</p>
         <p><strong>Advance Given:</strong> ₹{order.advanceGiven}</p>
@@ -188,7 +188,7 @@ const orderId = params.id as string;
 
           <div
             key={item._id}
-            className="bg-white p-5 rounded-lg shadow border space-y-4"
+            className="bg-white p-5 rounded-[2px] shadow border space-y-4"
           >
             {/* Outfit Header */}
             <div className="flex flex-wrap justify-between items-center gap-3">
@@ -197,11 +197,11 @@ const orderId = params.id as string;
               </h2>
 
               <div className="flex items-center gap-2">
-                <button type="button" onClick={() => startEditing(item)} className="border border-emerald-700 px-4 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50">Edit Details</button>
+                <button type="button" onClick={() => startEditing(item)} className="border border-brand-color px-4 py-2 text-sm font-semibold text-brand-color hover:bg-brand-color/10">Edit Details</button>
                 <select
                   value={item.status}
                   onChange={(e) => updateOutfitStatus(item._id, e.target.value)}
-                  className="border border-emerald-700 p-2 rounded-full"
+                  className="border border-brand-color p-2 rounded-[2px] text-sm font-semibold text-brand-color hover:bg-brand-color/10"
                 >
                   <option value="accepted">Accepted</option>
                   <option value="cutting">Cutting</option>
@@ -213,7 +213,7 @@ const orderId = params.id as string;
             </div>
 
             {editingItemId === item._id && (
-              <div className="border border-emerald-200 bg-emerald-50/40 p-4">
+              <div className="border border-brand-color bg-brand-color/10 p-4">
                 <h3 className="mb-4 font-semibold text-gray-900">Edit outfit details</h3>
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                   <EditField label="Outfit name" value={editForm.name} onChange={(value) => setEditForm({ ...editForm, name: value })} />
@@ -228,7 +228,7 @@ const orderId = params.id as string;
                 </div>
                 <label className="mt-4 block text-sm font-medium text-gray-700">Special instructions<textarea value={editForm.specialInstructions} onChange={(event) => setEditForm({ ...editForm, specialInstructions: event.target.value })} className="mt-1 min-h-24 w-full border border-gray-300 bg-white p-3" /></label>
                 <div className="mt-4 flex gap-3">
-                  <button type="button" disabled={saving} onClick={saveOutfitDetails} className="bg-emerald-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">{saving ? "Saving..." : "Save changes"}</button>
+                  <button type="button" disabled={saving} onClick={saveOutfitDetails} className="bg-brand-color px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">{saving ? "Saving..." : "Save changes"}</button>
                   <button type="button" disabled={saving} onClick={() => setEditingItemId(null)} className="border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700">Cancel</button>
                 </div>
               </div>
@@ -273,7 +273,7 @@ const orderId = params.id as string;
                     <img
                       key={idx}
                       src={img.url}
-                      className="w-full h-32 object-cover rounded shadow"
+                      className="w-full h-32 object-cover rounded-[2px] shadow"
                     />
                   ))}
                 </div>
@@ -302,7 +302,7 @@ const orderId = params.id as string;
           {item.measurements.custom.map((m: any, idx: number) => (
             <div
               key={idx}
-              className="border rounded-lg p-3 shadow-sm space-y-2"
+              className="border rounded-[2px] p-3 shadow-sm space-y-2"
             >
             <p>
               <strong>{m.name}</strong>: {m.size}
@@ -334,7 +334,7 @@ const orderId = params.id as string;
             return (
               <div
                 key={key}
-                className="border rounded-lg p-3 shadow-sm space-y-2"
+                className="border rounded-[2px] p-3 shadow-sm space-y-2"
               >
               <p>
                 <strong>{config?.label ?? key}</strong>:{" "}
@@ -345,7 +345,7 @@ const orderId = params.id as string;
                   <img
                     src={config.image}
                     alt={config.label}
-                    className="w-full h-32 object-cover rounded"
+                    className="w-full h- object-cover rounded"
                   />
               )}
             </div>

@@ -9,11 +9,11 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex min-h-screen bg-gray-50 pt-20">
       <Sidebar />
 
-      <div className="flex flex-col flex-1">
-        <main className="p-6">
+      <div className="flex flex-col w-screen flex-1">
+        <main className="p-6 ">
           <OrderProvider>{children}</OrderProvider>
         </main>
       </div>

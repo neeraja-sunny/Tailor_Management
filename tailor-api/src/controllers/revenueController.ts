@@ -1,5 +1,5 @@
-import Order from "../models/Order";
 import { Request, Response } from "express";
+import Payment from "../models/Payment";
 import { getRevenueDateRange } from "../utils/revenueDateRange";
 
 export const getRevenueSummary = async (req: Request, res: Response) => {
@@ -7,26 +7,29 @@ export const getRevenueSummary = async (req: Request, res: Response) => {
     const boutiqueId = (req as any).boutiqueId;
     const { period, selectedValue, start, end } = getRevenueDateRange(req.query.period, req.query);
 
-    const match: any = {
-      boutique: boutiqueId,
-      status: { $ne: "cancelled" },
-      isArchived: false,
-      advanceGiven: { $gt: 0 },
-      updatedAt: { $gte: start, $lt: end },
-    };
-
-    const result = await Order.aggregate([
-      { $match: match },
+    const result = await Payment.aggregate([
+      { $match: { boutique: boutiqueId, amount: { $gt: 0 }, date: { $gte: start, $lt: end } } },
       {
         $group: {
           _id: null,
-          totalRevenue: { $sum: "$advanceGiven" },
-          orderCount: { $sum: 1 },
+          totalRevenue: { $sum: "$amount" },
+          orders: { $addToSet: "$order" },
+        },
+      },
+      {
+        $project: {
+          _id: 0,
+          totalRevenue: 1,
+          orderCount: {
+            $size: {
+              $filter: { input: "$orders", as: "orderId", cond: { $ne: ["$$orderId", null] } },
+            },
+          },
         },
       },
     ]);
 
-    res.json({
+    return res.json({
       totalRevenue: result[0]?.totalRevenue || 0,
       orderCount: result[0]?.orderCount || 0,
       period,
@@ -34,54 +37,42 @@ export const getRevenueSummary = async (req: Request, res: Response) => {
       startDate: start,
       endDate: end,
     });
-  } catch (err) {
-    res.status(500).json({ message: "Failed to fetch revenue data" });
+  } catch {
+    return res.status(500).json({ message: "Failed to fetch revenue data" });
   }
 };
-
 
 export const getDailyRevenue = async (req: Request, res: Response) => {
   try {
     const boutiqueId = (req as any).boutiqueId;
     const { start, end } = getRevenueDateRange(req.query.period, req.query);
 
-    const match: any = {
-      boutique: boutiqueId,
-      status: { $ne: "cancelled" },
-      isArchived: false,
-      advanceGiven: { $gt: 0 },
-      updatedAt: { $gte: start, $lt: end },
-    };
-
-    const revenue = await Order.aggregate([
-      { $match: match },
+    const revenue = await Payment.aggregate([
+      { $match: { boutique: boutiqueId, amount: { $gt: 0 }, date: { $gte: start, $lt: end } } },
       {
         $group: {
           _id: {
             date: {
               $dateToString: {
                 format: "%Y-%m-%d",
-                date: "$updatedAt",
+                date: "$date",
+                timezone: "Asia/Kolkata",
               },
             },
           },
-          total: { $sum: "$advanceGiven" },
+          total: { $sum: "$amount" },
         },
       },
       { $sort: { "_id.date": 1 } },
     ]);
 
-    res.json(revenue);
-  } catch (err) {
-    res.status(500).json({ message: "Failed to fetch daily revenue" });
+    return res.json(revenue);
+  } catch {
+    return res.status(500).json({ message: "Failed to fetch daily revenue" });
   }
 };
 
-
-export const getRevenueBreakdownByDate = async (
-  req: Request,
-  res: Response
-) => {
+export const getRevenueBreakdownByDate = async (req: Request, res: Response) => {
   try {
     const boutiqueId = (req as any).boutiqueId;
     const dateParam = req.params.date;
@@ -90,28 +81,35 @@ export const getRevenueBreakdownByDate = async (
       return res.status(400).json({ message: "Date must use YYYY-MM-DD format" });
     }
 
-    const start = new Date(date);
-    const end = new Date(date);
-    end.setDate(end.getDate() + 1);
-
-    const orders = await Order.find({
+    const { start, end } = getRevenueDateRange("daily", { date } as Request["query"]);
+    const payments = await Payment.find({
       boutique: boutiqueId,
-      status: { $ne: "cancelled" },
-      isArchived: false,
-      advanceGiven: { $gt: 0 },
-      updatedAt: { $gte: start, $lt: end },
-    }).select("orderNumber advanceGiven items updatedAt");
+      amount: { $gt: 0 },
+      date: { $gte: start, $lt: end },
+    })
+      .populate({ path: "order", select: "orderNumber items" })
+      .sort({ date: 1 })
+      .lean();
 
-    res.json(
-      orders.map((o) => ({
-        orderNumber: o.orderNumber,
-        totalAmount: o.advanceGiven,
-        outfits: o.items.length,
-        date: o.updatedAt,
-      }))
-    );
-  } catch (err) {
-    res.status(500).json({ message: "Failed to fetch breakdown" });
+    const grouped = new Map<string, { orderNumber: string; totalAmount: number; outfits: number; date: Date }>();
+    for (const payment of payments as any[]) {
+      const order = payment.order;
+      const key = order?._id ? String(order._id) : String(payment._id);
+      const current = grouped.get(key);
+      if (current) {
+        current.totalAmount += Number(payment.amount) || 0;
+      } else {
+        grouped.set(key, {
+          orderNumber: order?.orderNumber || "Direct payment",
+          totalAmount: Number(payment.amount) || 0,
+          outfits: Array.isArray(order?.items) ? order.items.length : 0,
+          date: payment.date,
+        });
+      }
+    }
+
+    return res.json([...grouped.values()]);
+  } catch {
+    return res.status(500).json({ message: "Failed to fetch breakdown" });
   }
 };
-

@@ -14,9 +14,22 @@ const isValidMonthString = (value: unknown): value is string =>
 const isValidYearString = (value: unknown): value is string =>
   typeof value === "string" && /^\d{4}$/.test(value);
 
+const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+
+const indiaDateString = (date = new Date()) =>
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
+
+const indiaMidnight = (year: number, month: number, day: number) =>
+  new Date(Date.UTC(year, month - 1, day) - IST_OFFSET_MS);
+
 const startOfToday = () => {
-  const today = new Date();
-  return new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const [year, month, day] = indiaDateString().split("-").map(Number);
+  return indiaMidnight(year, month, day);
 };
 
 const getISOWeekValue = (date: Date) => {
@@ -34,44 +47,42 @@ export const getRevenueDateRange = (period: unknown, query: Request["query"]) =>
   if (selectedPeriod === "daily") {
     const selectedDate = isValidDateString(query.date)
       ? query.date
-      : startOfToday().toISOString().slice(0, 10);
-    const start = new Date(`${selectedDate}T00:00:00.000`);
-    const end = new Date(start);
-    end.setDate(end.getDate() + 1);
+      : indiaDateString();
+    const [year, month, day] = selectedDate.split("-").map(Number);
+    const start = indiaMidnight(year, month, day);
+    const end = new Date(start.getTime() + 86400000);
     return { period: selectedPeriod, selectedValue: selectedDate, start, end };
   }
 
   if (selectedPeriod === "weekly") {
     const selectedWeek = isValidWeekString(query.week)
       ? query.week
-      : getISOWeekValue(startOfToday());
+      : getISOWeekValue(new Date(`${indiaDateString()}T12:00:00.000Z`));
     const [year, week] = selectedWeek.split("-W").map(Number);
-    const firstThursday = new Date(year, 0, 4);
+    const firstThursday = new Date(Date.UTC(year, 0, 4));
     const firstMonday = new Date(firstThursday);
-    firstMonday.setDate(firstThursday.getDate() - ((firstThursday.getDay() || 7) - 1));
-    const start = new Date(firstMonday);
-    start.setDate(firstMonday.getDate() + (week - 1) * 7);
-    const end = new Date(start);
-    end.setDate(end.getDate() + 7);
+    firstMonday.setUTCDate(firstThursday.getUTCDate() - ((firstThursday.getUTCDay() || 7) - 1));
+    firstMonday.setUTCDate(firstMonday.getUTCDate() + (week - 1) * 7);
+    const start = indiaMidnight(firstMonday.getUTCFullYear(), firstMonday.getUTCMonth() + 1, firstMonday.getUTCDate());
+    const end = new Date(start.getTime() + 7 * 86400000);
     return { period: selectedPeriod, selectedValue: selectedWeek, start, end };
   }
 
   if (selectedPeriod === "monthly") {
-    const today = startOfToday();
     const selectedMonth = isValidMonthString(query.month)
       ? query.month
-      : `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`;
+      : indiaDateString().slice(0, 7);
     const [year, month] = selectedMonth.split("-").map(Number);
-    const start = new Date(year, month - 1, 1);
-    const end = new Date(year, month, 1);
+    const start = indiaMidnight(year, month, 1);
+    const end = month === 12 ? indiaMidnight(year + 1, 1, 1) : indiaMidnight(year, month + 1, 1);
     return { period: selectedPeriod, selectedValue: selectedMonth, start, end };
   }
 
   const selectedYear = isValidYearString(query.year)
     ? query.year
-    : String(startOfToday().getFullYear());
+    : indiaDateString().slice(0, 4);
   const year = Number(selectedYear);
-  const start = new Date(year, 0, 1);
-  const end = new Date(year + 1, 0, 1);
+  const start = indiaMidnight(year, 1, 1);
+  const end = indiaMidnight(year + 1, 1, 1);
   return { period: selectedPeriod, selectedValue: selectedYear, start, end };
 };

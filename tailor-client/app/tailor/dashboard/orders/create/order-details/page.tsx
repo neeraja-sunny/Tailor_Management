@@ -6,7 +6,7 @@ import { uploadToCloudinary } from "@/lib/cloudinary";
 import AudioRecorder from "@/components/AudioRecorder";
 import api from "@/lib/axios";
 import Link from "next/link";
-import { ChevronLeft, Trash2 } from "lucide-react";
+import { ChevronLeft, Trash2, Upload } from "lucide-react";
 import { useRef } from "react";
 import WebpImage from "@/components/WebpImage";
 
@@ -91,7 +91,7 @@ const DEFAULT_MEASUREMENT_CONFIG = {
   underBust: { label: "Under Bust", image: "/measurements/chest.jpg", position: { top: "27%", left: "55%" } },
   thigh: { label: "Thigh", image: "/measurements/hip_circumference.jpg", position: { top: "49%", left: "55%" } },
   calf: { label: "Calf", image: "/measurements/knee_circumference.jpg", position: { top: "69%", left: "55%" } },
-  crotchDepth: { label: "Crotch Depth", image: "/measurements/measure.jpg", position: { top: "44%", left: "30%" } },
+  crotchDepth: { label: "Crotch Depth", image: "/measurements/Crotch%20Depth.png", position: { top: "44%", left: "30%" } },
   inseam: { label: "Inseam", image: "/measurements/Bottomlength.jpg", position: { top: "65%", left: "30%" } },
   frontNeckDepth: { label: "Front Neck Depth", image: "/measurements/neck.jpg", position: { top: "13%", left: "55%" } },
   backNeckDepth: { label: "Back Neck Depth", image: "/measurements/neck.jpg", position: { top: "13%", left: "30%" } },
@@ -118,7 +118,7 @@ const MEASUREMENT_TEMPLATES: Record<string, MeasurementKey[]> = {
 
 export default function OrderDetailsPage() {
   const router = useRouter();
-  const { orderData, setOrderData } = useOrder();
+  const { orderData, setOrderData, hydrated } = useOrder();
 
   const customImageInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -175,8 +175,38 @@ export default function OrderDetailsPage() {
   const [dailyOrderCount, setDailyOrderCount] = useState<number | null>(null);
   const [showLimitModal, setShowLimitModal] = useState(false);
   const [orderLimit, setOrderLimit] = useState<number | null>(null);
+  const [customerGender, setCustomerGender] = useState<"male" | "female" | "other">("other");
 
   const ORDER_LIMIT = 15;
+
+  useEffect(() => {
+    if (!orderData.customerId) {
+      setCustomerGender("other");
+      return;
+    }
+
+    let cancelled = false;
+    api.get(`/api/customers/${orderData.customerId}`)
+      .then(({ data }) => {
+        if (cancelled) return;
+        const gender = String(data?.gender || "other").toLowerCase();
+        setCustomerGender(gender === "male" || gender === "female" ? gender : "other");
+      })
+      .catch(() => {
+        if (!cancelled) setCustomerGender("other");
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [orderData.customerId]);
+
+  const measurementDemoImage =
+    customerGender === "female"
+      ? "/measurements/f-measure.png"
+      : customerGender === "male"
+        ? "/measurements/m-measure.png"
+        : "/measurements/measuree.jpg";
 
   useEffect(() => {
     if (prevOutfitIndex !== activeOutfitIndex) {
@@ -358,7 +388,23 @@ const handleAudioRecorded = async (file: File) => {
   }
   };
 
-  if (!activeOutfit) return null;
+  if (!hydrated) {
+    return <div className="p-8 text-sm text-gray-500">Loading order draft...</div>;
+  }
+
+  if (!activeOutfit) {
+    return (
+      <div className="mx-auto max-w-xl p-8">
+        <div className="border border-gray-200 bg-white p-8 text-center">
+          <h1 className="text-2xl font-bold text-gray-900">No outfit selected</h1>
+          <p className="mt-2 text-sm text-gray-500">Choose at least one outfit before entering the order details.</p>
+          <Link href="/tailor/dashboard/orders/create/select-outfits" className="mt-6 inline-flex rounded-[2px] border border-brand-color bg-brand-color px-5 py-2.5 text-sm font-semibold text-white hover:bg-transparent hover:text-brand-color">
+            Select outfits
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   const updateOutfit = (key: string, value: any) => {
     setOrderData((prev: any) => {
@@ -439,7 +485,8 @@ const handleAudioRecorded = async (file: File) => {
     const files = e.target.files;
     if (!files || files.length === 0) return;
 
-    setUploading(true);
+    if (field === "audioUrl") setUploadingAudio(true);
+    else setUploading(true);
     try {
       const uploadedUrls: string[] = [];
       for (const file of Array.from(files)) {
@@ -464,7 +511,8 @@ const handleAudioRecorded = async (file: File) => {
     } catch (err) {
       console.error("Upload failed:", err);
     } finally {
-      setUploading(false);
+      if (field === "audioUrl") setUploadingAudio(false);
+      else setUploading(false);
       e.target.value = "";
     }
   };
@@ -539,7 +587,7 @@ const handleAudioRecorded = async (file: File) => {
     <div className="p-6 max-w-7xl mx-auto">
       <Link
         href="/tailor/dashboard/orders/create"
-        className="flex items-center gap-2 text-emerald-600 mb-4 font-semibold"
+        className="flex items-center gap-2 text-brand-color mb-4 font-semibold"
       >
         <ChevronLeft className="w-5 h-5" />
         Back to Outfits
@@ -553,9 +601,9 @@ const handleAudioRecorded = async (file: File) => {
           <button
             key={i}
             onClick={() => setActiveOutfitIndex(i)}
-            className={`px-6 py-2 rounded-full border font-semibold mb-4 ${
+            className={`px-6 py-2 rounded-[2px] border font-semibold mb-4 ${
               i === activeOutfitIndex
-                ? "bg-emerald-600 text-white"
+                ? "bg-brand-color text-white"
                 : "bg-white"
             }`}
           >
@@ -572,7 +620,7 @@ const handleAudioRecorded = async (file: File) => {
           <select
             value={activeOutfit.type || ""}
             onChange={(e) => updateOutfit("type", e.target.value)}
-            className="border p-2 mt-3 rounded-xl w-full hover:border-emerald-500 transition"
+            className="border p-2 mt-3 rounded-[2px] w-full hover:border-brand-color transition"
           >
             <option value="">Select Type</option>
             <option value="stitching">Stitching</option>
@@ -586,7 +634,7 @@ const handleAudioRecorded = async (file: File) => {
           </label>
           <input
             type="url"
-            className="border p-2 rounded-xl hover:border-emerald-500 w-full mt-3"
+            className="border p-2 rounded-[2px] hover:border-brand-color w-full mt-3"
             value={activeOutfit.inspirationLink || ""}
             onChange={(e) => updateOutfit("inspirationLink", e.target.value)}
           />
@@ -597,7 +645,7 @@ const handleAudioRecorded = async (file: File) => {
             Special Instructions
           </label>
           <textarea
-            className="border p-2 rounded-xl hover:border-emerald-500 w-full mt-3"
+            className="border p-2 rounded-[2px] hover:border-brand-color w-full mt-3"
             rows={4}
             value={activeOutfit.specialInstructions || ""}
             onChange={(e) =>
@@ -606,26 +654,35 @@ const handleAudioRecorded = async (file: File) => {
           />
         </div>
 
-        <AudioRecorder onRecorded={handleAudioRecorded} />
+        <div className="md:col-span-2 rounded-[2px] border border-brand-color bg-brand-color/5 p-4">
+          <div className="mb-3">
+            <h3 className="font-semibold text-gray-900">Audio instructions</h3>
+            <p className="text-xs text-gray-500">Record a new note or upload an existing audio file.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <AudioRecorder onRecorded={handleAudioRecorded} />
+            <label className="cursor-pointer rounded-[2px] border border-brand-color px-4 py-2 font-semibold text-brand-color transition hover:bg-brand-color hover:text-white">
+              <Upload />
+              Upload Audio
+              <input type="file" accept="audio/*" className="hidden" onChange={(event) => handleFileUpload(event, "audioUrl")} />
+            </label>
+          </div>
 
-{uploadingaudio && ( <p className="text-sm text-gray-500">Uploading audio...</p> )}
+          {uploadingaudio && <p className="mt-3 text-sm text-gray-500">Uploading audio...</p>}
 
-{activeOutfit.audioUrl && (
-  <audio controls className="mt-2 w-full">
-    <source src={activeOutfit.audioUrl} />
-  </audio>
-  
-)}
-{activeOutfit.audioUrl && (
-  <button
-    onClick={() =>
-      window.confirm("Remove this audio note?") && updateOutfit("audioUrl", undefined)
-    }
-    className="text-red-600 text-sm mt-1"
-  >
-    Remove audio
-  </button>
-)}
+          {activeOutfit.audioUrl && (
+            <div className="mt-4 border-t border-brand-color/20 pt-4">
+              <audio controls className="w-full"><source src={activeOutfit.audioUrl} /></audio>
+              <button
+                type="button"
+                onClick={() => window.confirm("Remove this audio note?") && updateOutfit("audioUrl", undefined)}
+                className="mt-2 rounded-[2px] border border-red-600 bg-white px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-600 hover:text-white"
+              >
+                Remove audio
+              </button>
+            </div>
+          )}
+        </div>
 
       </div>
 
@@ -633,7 +690,7 @@ const handleAudioRecorded = async (file: File) => {
         Reference Images
       </h3>
       <label className="inline-block cursor-pointer">
-        <div className="px-4 py-2 border border-emerald-600 rounded-xl bg-gray-50 hover:bg-gray-100 text-sm font-medium">
+        <div className="px-4 py-2 border border-brand-color rounded-[2px] bg-gray-50 hover:bg-gray-100 text-sm font-medium">
           + Add Reference Image
         </div>
         <input
@@ -675,7 +732,7 @@ const handleAudioRecorded = async (file: File) => {
           </label>
           <input
             type="number"
-            className="border p-2 rounded-xl hover:border-emerald-500 w-full mt-3"
+            className="border p-2 rounded-[2px] hover:border-brand-color w-full mt-3"
             value={activeOutfit.stitchingPrice || ""}
             onChange={(e) =>
               updateOutfit("stitchingPrice", Number(e.target.value))
@@ -689,7 +746,7 @@ const handleAudioRecorded = async (file: File) => {
           </label>
           <input
             type="number"
-            className="border p-2 rounded-xl hover:border-emerald-500 w-full mt-3"
+            className="border p-2 rounded-[2px] hover:border-brand-color w-full mt-3"
             value={activeOutfit.additionalPrice || ""}
             onChange={(e) =>
               updateOutfit("additionalPrice", Number(e.target.value))
@@ -704,7 +761,7 @@ const handleAudioRecorded = async (file: File) => {
           <input
             type="datetime-local"
             step="900"
-            className="border p-2 rounded-xl hover:border-emerald-500 w-full mt-3"
+            className="border p-2 rounded-[2px] hover:border-brand-color w-full mt-3"
             value={activeOutfit.trialDate ?? ""}
             onChange={(e) => updateOutfit("trialDate", e.target.value)}
           />
@@ -717,7 +774,7 @@ const handleAudioRecorded = async (file: File) => {
           <input
             type="datetime-local"
             step="900"
-            className="border p-2 rounded-xl hover:border-emerald-500 w-full mt-3"
+            className="border p-2 rounded-[2px] hover:border-brand-color w-full mt-3"
             value={activeOutfit.deliveryDate ?? ""}
             onChange={(e) => handleDeliveryDateChange(e.target.value)}
           />
@@ -738,7 +795,7 @@ const handleAudioRecorded = async (file: File) => {
 
       {showLimitModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-xl p-6 w-[400px] space-y-4">
+          <div className="bg-white rounded-[2px] p-6 w-[400px] space-y-4">
             <h3 className="text-xl font-bold text-red-600 items-center justify-center flex">
               Delivery Limit Reached
             </h3>
@@ -753,13 +810,13 @@ const handleAudioRecorded = async (file: File) => {
                   setShowLimitModal(false);
                   updateOutfit("deliveryDate", "");
                 }}
-                className="px-3 py-2 border border-emerald-600 text-md font-semibold rounded-xl"
+                className="px-3 py-2 border border-brand-color text-md font-semibold rounded-[2px]"
               >
                 Choose Another Date
               </button>
               <button
                 onClick={acceptOverLimit}
-                className="px-3 py-2 bg-emerald-600 text-white text-md font-semibold rounded-xl"
+                className="px-3 py-2 bg-brand-color text-white text-md font-semibold rounded-[2px]"
               >
                 Continue Anyway
               </button>
@@ -768,7 +825,7 @@ const handleAudioRecorded = async (file: File) => {
         </div>
       )}
 
-      <div className="p-6 rounded-lg space-y-6">
+      <div className="p-6 rounded-[2px] space-y-6">
         <h2 className="font-semibold text-xl">Measurements</h2>
         <p className="text-sm text-gray-500">
           {outfitTemplateName
@@ -782,7 +839,7 @@ const handleAudioRecorded = async (file: File) => {
             return (
               <div
                 key={key}
-                className="flex items-center gap-4 border border-gray-300 p-3 rounded-xl"
+                className="flex items-center gap-4 border border-gray-300 p-3 rounded-[2px]"
               >
                 <WebpImage
                   src={config.image}
@@ -804,7 +861,7 @@ const handleAudioRecorded = async (file: File) => {
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, [key]: e.target.value }))
                     }
-                    className="w-full border p-2 rounded-xl"
+                    className="w-full border p-2 rounded-[2px]"
                   />
                 </div>
               </div>
@@ -821,7 +878,7 @@ const handleAudioRecorded = async (file: File) => {
             onChange={(e) =>
               setNewMeasurement({ ...newMeasurement, name: e.target.value })
             }
-            className="border p-2 rounded-xl"
+            className="border p-2 rounded-[2px]"
           />
           <input
             placeholder="Size (cm)"
@@ -829,9 +886,9 @@ const handleAudioRecorded = async (file: File) => {
             onChange={(e) =>
               setNewMeasurement({ ...newMeasurement, size: e.target.value })
             }
-            className="border p-2 rounded-xl"
+            className="border p-2 rounded-[2px]"
           />
-          <label className="border border-emerald-500 rounded-xl font-medium text-md p-2 flex items-center justify-center cursor-pointer bg-gray-50 hover:bg-gray-100">
+          <label className="border border-brand-color rounded-[2px] font-medium text-md p-2 flex items-center justify-center cursor-pointer bg-gray-50 hover:bg-gray-100">
             <input
             ref={customImageInputRef}
               type="file"
@@ -865,7 +922,7 @@ const handleAudioRecorded = async (file: File) => {
 
         <button
           onClick={addCustomMeasurement}
-          className="bg-emerald-600 text-white px-4 py-2 rounded-xl font-semibold mt-3"
+          className="bg-brand-color text-white px-4 py-2 rounded-[2px] font-semibold mt-3"
         >
           Add Measurement
         </button>
@@ -873,11 +930,11 @@ const handleAudioRecorded = async (file: File) => {
         {customMeasurements.length > 0 && (
           <div className="space-y-2">
             {customMeasurements.map((m, i) => (
-              <div key={i} className="flex items-center gap-3 p-2 rounded-xl">
+              <div key={i} className="flex items-center gap-3 p-2 rounded-[2px]">
                 
                   <WebpImage
                     src={m.imageUrl as string}
-                    className="w-24 h-24 rounded-xl object-cover"
+                    className="w-24 h-24 rounded-[2px] object-cover"
                     alt={m.name}
                   />
               
@@ -899,12 +956,17 @@ const handleAudioRecorded = async (file: File) => {
         <h2 className="font-semibold text-xl text-center">
           Preview on Demo Image
         </h2>
+        <p className="text-center text-sm text-gray-500">
+          {customerGender === "other"
+            ? "Neutral preview shown because the customer gender is not specified."
+            : `${customerGender === "female" ? "Female" : "Male"} measurement preview selected from the customer profile.`}
+        </p>
 
-        <div className="relative w-[380px] h-[580px] border rounded mx-auto">
+        <div className="relative mx-auto h-[620px] w-full max-w-[680px] overflow-hidden rounded-[2px] border border-gray-200 bg-white sm:h-[720px]">
           <WebpImage
-            src="/measurements/measure.jpg"
+            src={measurementDemoImage}
             alt="Demo Body"
-            className="w-full h-full object-cover"
+            className="h-full w-full object-contain"
           />
 
           {measurementKeys.map((key) => {
@@ -943,7 +1005,7 @@ const handleAudioRecorded = async (file: File) => {
 
       <button
         onClick={next}
-        className="px-4 py-2 bg-emerald-600 text-md font-medium text-white rounded-full"
+        className="px-4 py-2 bg-brand-color text-md font-medium text-white rounded-[2px]"
       >
         Continue to Summary
       </button>

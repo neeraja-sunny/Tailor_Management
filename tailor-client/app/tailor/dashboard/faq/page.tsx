@@ -46,7 +46,7 @@ export default function FAQPage() {
 
   return (
     <div className="p-8 max-w-4xl mx-auto">
-      <h1 className="text-3xl font-bold text-emerald-700 mb-2">
+      <h1 className="text-3xl font-bold text-brand-color mb-2">
         Frequently Asked Questions
       </h1>
 
@@ -58,11 +58,11 @@ export default function FAQPage() {
         {faqs.map((faq, index) => (
           <details
             key={index}
-            className="bg-white border rounded-lg p-4 group shadow-sm"
+            className="bg-white border rounded-[2px] p-4 group shadow-sm"
           >
             <summary className="cursor-pointer font-semibold text-gray-800 flex justify-between items-center">
               {faq.q}
-              <span className="text-emerald-600 group-open:rotate-180 transition-transform">
+              <span className="text-brand-color group-open:rotate-180 transition-transform">
                 ▼
               </span>
             </summary>

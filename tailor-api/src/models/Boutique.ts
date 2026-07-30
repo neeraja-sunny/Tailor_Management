@@ -10,6 +10,7 @@ export interface IBoutique extends Document {
   taxRate?: number;
   address?: string;
   phone?: string;
+  outfitTemplatesInitialized?: boolean;
   createdAt: Date;
 }
 
@@ -30,6 +31,7 @@ const boutiqueSchema = new Schema<IBoutique>(
     taxRate: { type: Number, default: 0, min: 0, max: 100 },
     address: String,
     phone: String,
+    outfitTemplatesInitialized: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

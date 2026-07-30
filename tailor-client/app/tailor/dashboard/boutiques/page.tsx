@@ -67,7 +67,7 @@ const switchBoutique = async () => {
     <div className="mx-auto max-w-2xl space-y-8 px-4 pb-4 pt-8 sm:px-6 sm:pb-6 sm:pt-10 lg:px-8 lg:pb-8 lg:pt-12">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-emerald-700">
+        <h1 className="text-3xl font-bold text-brand-color">
           Boutique Settings
         </h1>
         <p className="text-gray-600 mt-3 font-semibold text-lg">
@@ -76,7 +76,7 @@ const switchBoutique = async () => {
       </div>
 
       {/* Daily Order Limit Card */}
-      <div className="border border-amber-500 rounded-xl p-6 bg-white text-center">
+      <div className="border rounded-[4px] p-6 bg-white text-center">
         <h2 className="text-xl font-semibold text-gray-800 mb-2">
           Daily Order Limit
         </h2>
@@ -87,7 +87,7 @@ const switchBoutique = async () => {
 
         <div className="flex items-center gap-4">
           {dailyOrderLimit === null ? (
-  <div className="w-32 h-10 bg-gray-200 animate-pulse rounded-lg" />
+  <div className="w-32 h-10 bg-gray-200 animate-pulse rounded-[4px]" />
 ) : (
   <input
     type="number"
@@ -95,7 +95,7 @@ const switchBoutique = async () => {
     disabled={!isEditingLimit}
     value={dailyOrderLimit}
     onChange={(e) => setDailyOrderLimit(Number(e.target.value))}
-    className={`w-32 border rounded-lg px-3 py-2 text-lg
+    className={`w-32 border rounded-[2px] px-3 py-2 text-lg
       ${!isEditingLimit ? "bg-gray-100 cursor-not-allowed" : ""}`}
   />
 )}
@@ -105,14 +105,14 @@ const switchBoutique = async () => {
             <button
               onClick={saveLimit}
               disabled={isSaving}
-              className="bg-emerald-600 text-white px-5 py-2 rounded-lg font-semibold hover:bg-emerald-700 disabled:opacity-50"
+              className="bg-brand-color text-white px-5 py-2 rounded-[2px] font-semibold hover:bg-brand-color/80 disabled:opacity-50"
             >
               {isSaving ? "Saving..." : "Save"}
             </button>
           ) : (
             <button
               onClick={() => setIsEditingLimit(true)}
-              className="border border-emerald-600 text-emerald-700 px-5 py-2 rounded-lg font-semibold hover:bg-emerald-50"
+              className="border border-brand-color text-white transition duration-100 px-5 py-2 rounded-[2px] font-semibold hover:bg-brand-color/0 bg-brand-color hover:text-brand-color border-brand-color"
             >
               Edit
             </button>
@@ -120,13 +120,13 @@ const switchBoutique = async () => {
         </div>
 
         {statusMessage && (
-          <p className="text-sm text-emerald-600 mt-3">{statusMessage}</p>
+          <p className="text-sm text-brand-color mt-3">{statusMessage}</p>
         )}
       </div>
 
       {/* Boutiques Section */}
       <div>
-        <h2 className="text-2xl font-bold text-emerald-700 mb-4">
+        <h2 className="text-2xl font-bold text-brand-color mb-4">
           My Boutiques
         </h2>
 
@@ -137,8 +137,8 @@ const switchBoutique = async () => {
             return (
               <div
                 key={b._id}
-                className={`flex justify-between items-center p-5 rounded-xl border
-                ${isActive ? "border-emerald-600 bg-emerald-50" : "border-gray-200 bg-white"}`}
+                className={`flex justify-between items-center p-5 rounded-[4px] border
+                ${isActive ? " bg-brand-color/10" : "border-gray-200 bg-white"}`}
               >
                 <div>
                   <p className="text-lg font-semibold text-gray-900">
@@ -152,7 +152,7 @@ const switchBoutique = async () => {
                 </div>
 
                 {isActive ? (
-                  <span className="text-sm font-semibold bg-emerald-600 text-white px-4 py-2 rounded-full">
+                  <span className="text-sm font-semibold bg-emerald-600 border  text-white px-4 py-2 rounded-[2px]">
                     Active
                   </span>
                 ) : (
@@ -162,7 +162,7 @@ const switchBoutique = async () => {
                       setShowSwitchModal(true);
                     }}
 
-                    className="bg-blue-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-blue-700"
+                    className="bg-brand-color text-white font-semibold px-4 py-2 rounded-lg hover:bg-brand-color/80"
                   >
                     Switch
                   </button>

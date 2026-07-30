@@ -109,33 +109,33 @@ export default function StaffPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 px-4 pb-4 pt-8 sm:px-6 sm:pb-6 sm:pt-10 lg:px-8 lg:pb-8 lg:pt-12">
+    <div className="staff-management-page mx-auto max-w-5xl space-y-8 px-4 pb-4 pt-8 sm:px-6 sm:pb-6 sm:pt-10 lg:px-8 lg:pb-8 lg:pt-12">
       <header>
-        <p className="text-sm font-bold uppercase tracking-[0.16em] text-emerald-700">Team workload</p>
-        <h1 className="mt-2 text-3xl font-bold text-gray-900">Staff management</h1>
+        {/* <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-color/90">Team workload</p> */}
+        <h1 className=" text-3xl font-bold text-gray-900">Staff management</h1>
         <p className="mt-2 text-gray-600">Set each person&apos;s skills and capacity, then distribute every outfit fairly.</p>
       </header>
 
       <section className="border border-gray-200 bg-white p-5 sm:p-6">
-        <div className="flex items-center gap-3"><UserRoundPlus className="text-emerald-700" /><h2 className="text-xl font-bold">Add staff member</h2></div>
-        <div className="mt-5 grid gap-4 sm:grid-cols-3">
-          <label className="text-sm font-semibold text-gray-700">Name<input value={name} onChange={(e) => setName(e.target.value)} className="mt-2 h-11 w-full border border-gray-300 px-3 font-normal" placeholder="Staff name" /></label>
-          <label className="text-sm font-semibold text-gray-700">Email<input value={email} onChange={(e) => setEmail(e.target.value)} className="mt-2 h-11 w-full border border-gray-300 px-3 font-normal" placeholder="name@example.com" /></label>
-          <label className="text-sm font-semibold text-gray-700">Phone<input value={phone} onChange={(e) => setPhone(e.target.value)} className="mt-2 h-11 w-full border border-gray-300 px-3 font-normal" placeholder="Phone number" /></label>
+        <div className="flex rounded-[2px] items-center gap-3"><UserRoundPlus className="text-brand-color/90" /><h2 className="text-xl font-bold">Add staff member</h2></div>
+        <div className="mt-5 rounded-[2px] grid gap-4 sm:grid-cols-3">
+          <label className="text-sm rounded-[2px] font-semibold text-gray-700">Name<input value={name} onChange={(e) => setName(e.target.value)} className="mt-2 h-11 w-full border border-gray-300 px-3 font-normal" placeholder="Staff name" /></label>
+          <label className="text-sm rounded-[2px] font-semibold text-gray-700">Email<input value={email} onChange={(e) => setEmail(e.target.value)} className="mt-2 h-11 w-full border border-gray-300 px-3 font-normal" placeholder="name@example.com" /></label>
+          <label className="text-sm rounded-[2px] font-semibold text-gray-700">Phone<input value={phone} onChange={(e) => setPhone(e.target.value)} className="mt-2 h-11 w-full border border-gray-300 px-3 font-normal" placeholder="Phone number" /></label>
         </div>
         <div className="mt-5">
           <p className="text-sm font-semibold text-gray-700">Roles and skills</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {commonSkills.map((skill) => <button type="button" key={skill} onClick={() => toggleSkill(skill)} className={`border px-3 py-2 text-sm font-semibold capitalize ${skills.includes(skill) ? "border-emerald-700 bg-emerald-700 text-white" : "border-gray-300 text-gray-600"}`}>{skill}</button>)}
+          <div className="mt-2 rounded-[2px] flex flex-wrap gap-2">
+            {commonSkills.map((skill) => <button type="button" key={skill} onClick={() => toggleSkill(skill)} className={`rounded-[2px] border px-3 py-2 text-sm font-semibold capitalize transition-colors ${skills.includes(skill) ? "border-brand-color bg-brand-color text-white" : "border-gray-300 bg-white text-gray-600 hover:border-brand-color hover:text-brand-color"}`}>{skill}</button>)}
           </div>
-          <div className="mt-3 flex max-w-md"><input value={customSkill} onChange={(e) => setCustomSkill(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addCustomSkill(); } }} className="h-10 flex-1 border border-gray-300 px-3" placeholder="Type another role" /><button type="button" onClick={addCustomSkill} className="bg-gray-900 px-4 text-sm font-semibold text-white">Add</button></div>
-          <div className="mt-3 flex flex-wrap gap-2">{skills.filter((skill) => !commonSkills.includes(skill)).map((skill) => <button type="button" key={skill} onClick={() => toggleSkill(skill)} className="bg-emerald-50 px-3 py-1.5 text-sm font-semibold capitalize text-emerald-800">{skill} ×</button>)}</div>
+          <div className="mt-3 flex rounded-[2px] max-w-md"><input value={customSkill} onChange={(e) => setCustomSkill(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addCustomSkill(); } }} className="h-10 flex-1 border border-gray-300 px-3" placeholder="Type another role" /><button type="button" onClick={addCustomSkill} className="bg-brand-color rounded-[2px] px-4 text-sm font-semibold text-white">Add</button></div>
+          {skills.length > 0 && <div className="mt-3"><p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-400">Selected roles</p><div className="flex flex-wrap gap-2">{skills.map((skill) => <button type="button" key={skill} onClick={() => toggleSkill(skill)} aria-label={`Remove ${skill}`} className="rounded-[2px] border border-brand-color/20 bg-brand-color/10 px-3 py-1.5 text-sm font-semibold capitalize text-brand-color hover:border-brand-color">{skill} ×</button>)}</div></div>}
         </div>
-        <div className="mt-5 grid max-w-md grid-cols-2 gap-4">
-          <label className="text-sm font-semibold text-gray-700">Weekly capacity<input type="number" min="1" value={weeklyLimit} onChange={(e) => setWeeklyLimit(Number(e.target.value))} className="mt-2 h-11 w-full border border-gray-300 px-3 font-normal" /></label>
-          <label className="text-sm font-semibold text-gray-700">Monthly capacity<input type="number" min="1" value={monthlyLimit} onChange={(e) => setMonthlyLimit(Number(e.target.value))} className="mt-2 h-11 w-full border border-gray-300 px-3 font-normal" /></label>
+        <div className="mt-5 grid max-w-md rounded-[2px] grid-cols-2 gap-4">
+          <label className="text-sm font-semibold text-gray-700">Weekly capacity<input type="number" min="1" value={weeklyLimit} onChange={(e) => setWeeklyLimit(Number(e.target.value))} className="mt-2 h-11 rounded-[2px] w-full border border-gray-300 px-3 font-normal" /></label>
+          <label className="text-sm font-semibold text-gray-700">Monthly capacity<input type="number" min="1" value={monthlyLimit} onChange={(e) => setMonthlyLimit(Number(e.target.value))} className="mt-2 h-11 rounded-[2px] w-full border border-gray-300 px-3 font-normal" /></label>
         </div>
-        <button onClick={handleAddStaff} disabled={loading} className="mt-5 bg-emerald-700 px-5 py-3 font-semibold text-white disabled:opacity-50">{loading ? "Adding..." : "Add staff"}</button>
+        <button onClick={handleAddStaff} disabled={loading} className="mt-5 bg-brand-color rounded-[2px] hover:bg-brand-color/0 border border-brand-color hover:text-brand-color px-5 py-3 font-semibold text-white disabled:opacity-50">{loading ? "Adding..." : "Add staff"}</button>
       </section>
 
       <section>
@@ -146,16 +146,16 @@ export default function StaffPage() {
           const monthlyPercent = Math.min((staff.monthlyAssigned / staff.monthlyOrderLimit) * 100, 100);
           const editing = editingId === staff._id;
           return <article id={`staff-${staff._id}`} key={staff._id} className="scroll-mt-24 border border-gray-200 bg-white p-5">
-            <div className="flex items-start justify-between gap-4"><div className="min-w-0 flex-1"><input disabled={!editing} value={staff.fullName || ""} onChange={(e) => updateLocal(staff._id, { fullName: e.target.value })} className={`w-full p-0 text-lg font-bold text-gray-900 outline-none ${editing ? "border-b border-emerald-600" : "border-0 bg-transparent"}`} placeholder="Staff name" /><p className="mt-1 truncate text-sm text-gray-500">{staff.email}</p></div><div className="flex gap-2">{editing ? <button onClick={() => { setEditingId(""); fetchStaff(); }} className="text-gray-500" aria-label="Cancel editing"><X size={19} /></button> : <button onClick={() => setEditingId(staff._id)} className="text-emerald-700" aria-label={`Edit ${staff.email}`}><Pencil size={19} /></button>}<button onClick={() => setStaffToDelete(staff)} className="text-red-600" aria-label={`Remove ${staff.email}`}><Trash2 size={19} /></button></div></div>
-            <div className="mt-4 grid grid-cols-2 gap-3 text-sm"><div><p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Email</p><p className="mt-1 truncate font-medium text-gray-700">{staff.email}</p></div><label><span className="text-xs font-semibold uppercase tracking-wide text-gray-400">Phone</span><input disabled={!editing} value={staff.phone || ""} onChange={(e) => updateLocal(staff._id, { phone: e.target.value })} className={`mt-1 w-full font-medium text-gray-700 outline-none ${editing ? "border-b border-emerald-600" : "border-0 bg-transparent"}`} placeholder="Not added" /></label></div>
+            <div className="flex items-start justify-between gap-4"><div className="min-w-0 flex-1"><input disabled={!editing} value={staff.fullName || ""} onChange={(e) => updateLocal(staff._id, { fullName: e.target.value })} className={`w-full p-0 text-lg font-bold text-gray-900 outline-none ${editing ? "border-b border-brand-color" : "border-0 bg-transparent"}`} placeholder="Staff name" /><p className="mt-1 truncate text-sm text-gray-500">{staff.email}</p></div><div className="flex gap-2">{editing ? <button onClick={() => { setEditingId(""); fetchStaff(); }} className="text-gray-500" aria-label="Cancel editing"><X size={19} /></button> : <button onClick={() => setEditingId(staff._id)} className="text-emerald-700" aria-label={`Edit ${staff.email}`}><Pencil size={19} /></button>}<button onClick={() => setStaffToDelete(staff)} className="text-red-600" aria-label={`Remove ${staff.email}`}><Trash2 size={19} /></button></div></div>
+            <div className="mt-4 grid grid-cols-2 gap-3 text-sm"><div><p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Email</p><p className="mt-1 truncate font-medium text-gray-700">{staff.email}</p></div><label><span className="text-xs font-semibold uppercase tracking-wide text-gray-400">Phone</span><input disabled={!editing} value={staff.phone || ""} onChange={(e) => updateLocal(staff._id, { phone: e.target.value })} className={`mt-1 w-full font-medium text-gray-700 outline-none ${editing ? "border-b border-brand-cloor" : "border-0 bg-transparent"}`} placeholder="Not added" /></label></div>
             <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-gray-400">Roles and skills</p>
-            <div className="mt-2 flex flex-wrap gap-2">{commonSkills.map((skill) => { const active = staff.staffSkills.includes(skill); return <button disabled={!editing} type="button" key={skill} onClick={() => updateLocal(staff._id, { staffSkills: active ? staff.staffSkills.filter((value) => value !== skill) : [...staff.staffSkills, skill] })} className={`border px-2.5 py-1.5 text-xs font-semibold capitalize disabled:cursor-default ${active ? "border-emerald-700 bg-emerald-50 text-emerald-800" : "border-gray-200 text-gray-400"}`}>{skill}</button>; })}</div>
+            <div className="mt-2 flex flex-wrap gap-2">{commonSkills.map((skill) => { const active = staff.staffSkills.includes(skill); return <button disabled={!editing} type="button" key={skill} onClick={() => updateLocal(staff._id, { staffSkills: active ? staff.staffSkills.filter((value) => value !== skill) : [...staff.staffSkills, skill] })} className={`border px-2.5 py-1.5 text-xs font-semibold capitalize disabled:cursor-default ${active ? "border-brand-color/700 bg-brand-color/10 text-brand-color" : "border-gray-200 text-gray-400"}`}>{skill}</button>; })}</div>
             <input disabled={!editing} value={staff.staffSkills.filter((skill) => !commonSkills.includes(skill)).join(", ")} onChange={(e) => updateLocal(staff._id, { staffSkills: [...staff.staffSkills.filter((skill) => commonSkills.includes(skill)), ...e.target.value.split(",").map((value) => value.trim().toLowerCase()).filter(Boolean)] })} className="mt-3 h-9 w-full border border-gray-200 px-3 text-sm disabled:bg-gray-50" placeholder="Custom roles, separated by commas" />
             <div className="mt-5 grid grid-cols-2 gap-4">
               <Capacity disabled={!editing} label="This week" assigned={staff.weeklyAssigned} limit={staff.weeklyOrderLimit} percent={weeklyPercent} onLimit={(value) => updateLocal(staff._id, { weeklyOrderLimit: value })} />
               <Capacity disabled={!editing} label="This month" assigned={staff.monthlyAssigned} limit={staff.monthlyOrderLimit} percent={monthlyPercent} onLimit={(value) => updateLocal(staff._id, { monthlyOrderLimit: value })} />
             </div>
-            {editing && <button onClick={async () => { await saveStaff(staff); setEditingId(""); }} disabled={savingId === staff._id} className="mt-5 inline-flex items-center gap-2 bg-emerald-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"><Save size={16} />{savingId === staff._id ? "Saving..." : "Save changes"}</button>}
+            {editing && <button onClick={async () => { await saveStaff(staff); setEditingId(""); }} disabled={savingId === staff._id} className="mt-5 inline-flex items-center gap-2 bg-brand-color px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"><Save size={16} />{savingId === staff._id ? "Saving..." : "Save changes"}</button>}
           </article>;
         })}</div>}
       </section>

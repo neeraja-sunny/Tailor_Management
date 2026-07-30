@@ -61,12 +61,12 @@ export default function RevenueBreakdownPage() {
       </div>
 
       {/* Summary Card */}
-      <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex items-center justify-between">
+      <div className="bg-brand-color/10 border border-brand-color/20 rounded-[4px] p-5 flex items-center justify-between">
         <div>
-          <p className="text-sm text-emerald-700 font-semibold mb-1">
+          <p className="text-sm text-brand-color font-semibold mb-1">
             Total Revenue
           </p>
-          <p className="text-3xl font-bold text-emerald-800">
+          <p className="text-3xl font-bold text-gray-800">
             ₹{total.toLocaleString()}
           </p>
         </div>
@@ -77,7 +77,7 @@ export default function RevenueBreakdownPage() {
 
       {/* Table Card */}
                 
-      <div className="bg-white rounded-2xl shadow-sm border overflow-hidden">
+      <div className="bg-white rounded-[4px] shadow-sm border overflow-hidden">
 
         {loading ? (
           <div className="p-6 text-center text-gray-500">

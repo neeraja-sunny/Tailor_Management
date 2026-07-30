@@ -3,83 +3,33 @@
 import { useEffect, useState } from "react";
 import api, { setAccessToken } from "@/lib/axios";
 import { useAuth } from "@/app/context/AuthContext";
-import { uploadToCloudinary } from "@/lib/cloudinary";
 import Link from "next/link";
-import { ChevronLeft, Trash2, X } from "lucide-react";
+import { BadgeCheck, Building2, ChevronLeft, Globe2, Mail, Pencil, Phone, ShieldCheck, Trash2, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 export default function ProfilePage() {
   const router = useRouter();
   const { user, setUser } = useAuth();
 
-  const [form, setForm] = useState({
-    fullName: "",
-    phone: "",
-    userPhoto: "",
-  });
-
-  const [photoFile, setPhotoFile] = useState<File | null>(null);
-  const [preview, setPreview] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
   const [boutiques, setBoutiques] = useState<any[]>([]);
-
-  const [isEditing, setIsEditing] = useState(false);
+  const [profileDetails, setProfileDetails] = useState<any>(null);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deletePassword, setDeletePassword] = useState("");
   const [deleteConfirmation, setDeleteConfirmation] = useState("");
   const [deleteError, setDeleteError] = useState("");
   const [deletingAccount, setDeletingAccount] = useState(false);
 
-
-  useEffect(() => {
-    if (user) {
-      setForm({
-        fullName: user.fullName || "",
-        phone: user.phone || "",
-        userPhoto: user.userPhoto || "",
-      });
-    }
-  }, [user]);
   useEffect(() => {
       if (user?.role !== "owner") return;
       api.get("/api/boutique/my-boutiques").then(res => {
         setBoutiques(res.data);
       }).catch(() => setBoutiques([]));
+      api.get("/api/user/get-profile").then(res => {
+        setProfileDetails(res.data.user);
+      }).catch(() => setProfileDetails(null));
     }, [user?.role]);
 
-    const profileImage = preview || user?.userPhoto || "/default.png";
-
-
-  const handleSubmit = async () => {
-    setLoading(true);
-    try {
-      let photoUrl = form.userPhoto;
-
-      if (photoFile) {
-        photoUrl = await uploadToCloudinary(photoFile);
-      }
-
-      const res = await api.put("/api/user/profile", {
-        fullName: form.fullName,
-        phone: form.phone,
-        userPhoto: photoUrl,
-      });
-
-      setUser(res.data.user);
-      setForm({
-        fullName: res.data.user.fullName,
-        phone: res.data.user.phone,
-        userPhoto: res.data.user.userPhoto || "",
-    });
-      setIsEditing(false);
-      setPreview(null);
-      setPhotoFile(null);
-    } catch {
-      alert("Profile update failed");
-    } finally {
-      setLoading(false);
-    }
-  };
+    const profileImage = user?.userPhoto || profileDetails?.userPhoto || "/default.png";
 
   const handleDeleteAccount = async () => {
     setDeletingAccount(true);
@@ -102,7 +52,7 @@ export default function ProfilePage() {
   };
 
 return (
-<div className="max-w-3xl mx-auto mt-12 space-y-8">
+<div className="profile-page mx-auto mt-12 max-w-4xl space-y-8 px-4">
   <Link
     href="/tailor/dashboard"
     className="text-gray-500 hover:text-gray-700 flex items-center gap-1 text-sm"
@@ -111,143 +61,68 @@ return (
   Back to Dashboard
   </Link>
 
-  <div className="bg-white rounded-2xl shadow-sm p-8">
+  <div className="relative overflow-hidden rounded-[4px] border border-gray-200 bg-white p-8 shadow-sm">
+    <div className="absolute inset-x-0 top-0 h-1 bg-brand-color" />
+      <Link href="/tailor/profile/edit" className="absolute right-5 top-5 z-10 inline-flex items-center gap-2 rounded-[2px] border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition hover:border-brand-color hover:text-brand-color">
+        <Pencil size={15} /> Edit profile
+      </Link>
 
-    <div className="flex items-center gap-6 mb-8">
+    <div className="mb-8 flex flex-col items-center gap-4 pt-5 text-center">
       <div className="relative">
         <img
         key={profileImage}
           src={profileImage}
           alt="Profile"
-          className="h-28 w-28 rounded-full object-cover border"
+          className="h-44 w-44 rounded-full border-4 border-white object-cover shadow-md ring-1 ring-gray-300 sm:h-52 sm:w-52"
         />
-        
-{isEditing && (
-  <label className="absolute bottom-1 right-1 bg-emerald-600 text-white text-xs px-3 py-1 rounded-full cursor-pointer">
-    Change
-    <input
-      type="file"
-      accept="image/*"
-      className="hidden"
-       onChange={(e) => {
-              const file = e.target.files?.[0];
-              setPhotoFile(file || null);
-              setPreview(file ? URL.createObjectURL(file) : null);
-            }}
-    />
-  </label>
-)}
 </div>
 
-      <div className="font-semibold">
-        <h1 className="text-2xl font-bold text-gray-800">
-          {form.fullName || "Your Name"}
+      <div className="text-center font-semibold">
+        <h1 className="text-3xl font-bold text-gray-900">
+          {user?.fullName || profileDetails?.fullName || "Your Name"}
         </h1>
-        <p className="text-gray-500 capitalize">
-          {user?.role}
+        <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold capitalize text-brand-color">
+          <BadgeCheck size={16} /> {user?.role} account
         </p>
       </div>
     </div>
 
-    {/* Form */}
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div className="font-semibold">
-        <label className="text-sm font-semibold text-gray-600 mb-1 block">
-          Full Name
-        </label>
-        <input
-          className="w-full p-3 border rounded-lg"
-          value={form.fullName}
-          onChange={(e) =>
-            setForm({ ...form, fullName: e.target.value })
-          }
-        />
-      </div>
-
-      <div className="font-semibold">
-        <label className="text-sm font-semibold text-gray-600 mb-1 block">
-          Phone Number
-        </label>
-        <input
-          className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
-          value={form.phone}
-          onChange={(e) =>
-            setForm({ ...form, phone: e.target.value })
-          }
-        />
-      </div>
-    </div>
-
-    {!isEditing ? (
-  <button
-    onClick={() => setIsEditing(true)}
-    className="mt-8 bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold"
-  >
-    Edit Profile
-  </button>
-) : (
-  <button
-    onClick={handleSubmit}
-    disabled={loading}
-    className="mt-8 bg-emerald-600 hover:bg-emerald-700 transition text-white px-6 py-3 rounded-xl font-semibold"
-  >
-    {loading ? "Saving changes..." : "Save Changes"}
-  </button>
-)}
   </div>
 
-  {/* ACCOUNT DETAILS */}
-  <div className="bg-white rounded-2xl shadow-sm p-8">
-    <h2 className="text-xl font-bold text-gray-800 mb-3">
-      Account Information
-    </h2>
+  <section className="rounded-[4px] border border-gray-200 bg-white p-8 shadow-sm">
+    <div className="mb-6 text-center">
+      {/* <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-color">Owner profile</p> */}
+      <h2 className="mt-2 text-2xl font-bold text-gray-900">Account information</h2>
+      <p className="mt-1 text-sm text-gray-500">Your identity and business access in TailorPro.</p>
+    </div>
 
-    <div className="space-y-2 text-gray-700 font-semibold">
-      <p>
-        <strong>Email:</strong> {user?.email}
-      </p>
-      <p>
-        <strong>Role:</strong> {user?.role}
-      </p>
+    <div className="grid gap-3 sm:grid-cols-2">
+      <ProfileDetail icon={<Mail size={18} />} label="Email address" value={user?.email || "Not added"} />
+      <ProfileDetail icon={<Phone size={18} />} label="Phone number" value={user?.phone || profileDetails?.phone || "Not added"} />
+      <ProfileDetail icon={<ShieldCheck size={18} />} label="Account role" value={`${user?.role || "User"} · ${user?.isProfileCompleted ? "Profile complete" : "Profile incomplete"}`} />
+      <ProfileDetail icon={<Building2 size={18} />} label="Boutiques owned" value={String(boutiques.length)} />
+      {profileDetails?.businessName && <ProfileDetail icon={<Building2 size={18} />} label="Business name" value={profileDetails.businessName} />}
+      {profileDetails?.country && <ProfileDetail icon={<Globe2 size={18} />} label="Country" value={profileDetails.country} />}
+    </div>
 
-{user?.role === "owner" && (
-  <>
-    <p>
-      <strong>Boutiques Owned:</strong>{" "}
-      {user?.boutiques?.length || 0}
-    </p>
-
-    {/* BOUTIQUES */}
-    <div className="bg-white rounded-2xl shadow-sm p-8">
-      <h2 className="text-xl font-bold text-gray-800 mb-4">
-        Boutiques
-      </h2>
-
-      {boutiques.length > 0 ? (
-        <ul className="space-y-2">
-          {boutiques.map((b) => (
-            <li
-              key={b._id}
-              className="px-4 py-3 rounded-lg border bg-gray-50 text-gray-800 font-medium"
-            >
-              <Link
-                className="text-gray-800 font-medium hover:underline"
-                href={`/tailor/dashboard/boutiques`}
-              >
-                {b.name}
+    {user?.role === "owner" && (
+      <div className="mt-8 border-t border-gray-200 pt-6">
+        <div className="flex items-end justify-between gap-4"><div>
+          {/* <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-color">Boutique directory</p> */}
+        <h3 className="mt-1 text-lg font-bold text-gray-900">Your boutiques</h3></div><Link href="/tailor/dashboard/boutiques" className="text-sm font-semibold text-brand-color hover:underline">Manage boutiques</Link></div>
+        {boutiques.length > 0 ? (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {boutiques.map((boutique) => (
+              <Link key={boutique._id} href="/tailor/dashboard/boutiques" className="flex items-center gap-3 rounded-[2px] border border-gray-200 bg-gray-50 p-4 transition hover:border-brand-color hover:bg-white">
+                <span className="grid h-10 w-10 place-items-center rounded-[2px] bg-brand-color/10 text-brand-color"><Building2 size={18} /></span>
+                <span><span className="block font-semibold text-gray-900">{boutique.name}</span><span className="mt-0.5 block text-xs text-gray-500">{String(boutique._id) === user?.activeBoutique ? "Active boutique" : "Owner access"}</span></span>
               </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="text-gray-500">No boutiques found.</p>
-      )}
-    </div>
-  </>
-)}
-
-    </div>
-  </div>
+            ))}
+          </div>
+        ) : <p className="mt-4 border border-dashed border-gray-300 p-5 text-center text-sm text-gray-500">No boutiques found.</p>}
+      </div>
+    )}
+  </section>
 
   <section className="border border-red-200 bg-white p-6">
     <h2 className="text-lg font-bold text-gray-900">Delete Account</h2>
@@ -294,4 +169,8 @@ return (
 </div>
 
   );
+}
+
+function ProfileDetail({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+  return <div className="flex items-center gap-3 rounded-[2px] border border-gray-200 bg-gray-50 p-4"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-[2px] bg-brand-color/10 text-brand-color">{icon}</span><div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-wide text-gray-400">{label}</p><p className="mt-1 truncate text-sm font-bold capitalize text-gray-800">{value}</p></div></div>;
 }

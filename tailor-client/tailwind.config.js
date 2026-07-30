@@ -6,7 +6,12 @@ module.exports = {
     "./components/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+     extend: {
+      colors: {
+        brand: "#0ea5a4",
+        "brand-color": "#1D1D1F",
+      },
+    },
   },
   plugins: [],
 }

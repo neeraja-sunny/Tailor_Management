@@ -65,10 +65,10 @@ const isDeliveredOrder = (order: any) =>
       <p className="text-gray-800 text-lg mb-8">View customer information and order history</p>
 
               <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mb-8">
-          <div className="bg-gradient-to-r from-emerald-500 to-emerald-600 p-6">
+          <div className="bg-gradient-to-r from-brand-color to-brand-color/80 p-6">
             <div className="flex items-center gap-4">
               <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center">
-                <User size={32} className="text-emerald-600" />
+                <User size={32} className="text-brand-color" />
               </div>
               <div className="text-white">
                 <h2 className="text-2xl font-bold">{customer.name}</h2>
@@ -82,8 +82,8 @@ const isDeliveredOrder = (order: any) =>
               <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-4">Contact Information</h3>
               
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Phone size={18} className="text-emerald-600" />
+                <div className="w-10 h-10  flex items-center justify-center flex-shrink-0">
+                  <Phone size={20} className="text-emerald-600" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-500 mb-1">Phone Number</p>
@@ -92,8 +92,8 @@ const isDeliveredOrder = (order: any) =>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Mail size={18} className="text-blue-600" />
+                <div className="w-10 h-10  flex items-center justify-center flex-shrink-0">
+                  <Mail size={20} className="text-blue-600" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-500 mb-1">Email Address</p>
@@ -102,8 +102,8 @@ const isDeliveredOrder = (order: any) =>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <User size={18} className="text-purple-600" />
+                <div className="w-10 h-10  flex items-center justify-center flex-shrink-0">
+                  <User size={20} className="text-purple-600" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-500 mb-1">Gender</p>
@@ -117,8 +117,8 @@ const isDeliveredOrder = (order: any) =>
               <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-4">Address</h3>
               
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 bg-orange-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <MapPin size={18} className="text-orange-600" />
+                <div className="w-10 h-10 flex items-center justify-center flex-shrink-0">
+                  <MapPin size={20} className="text-orange-600" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-500 mb-1">Location</p>
@@ -152,7 +152,7 @@ const isDeliveredOrder = (order: any) =>
 
       <Link
         href={`/tailor/dashboard/orders/${order._id}`}
-        className="text-emerald-600 text-sm font-medium"
+        className="text-brand-color text-sm font-medium"
       >
         View Order →
       </Link>
@@ -176,7 +176,7 @@ const isDeliveredOrder = (order: any) =>
 
       <Link
         href={`/tailor/dashboard/orders/${order._id}`}
-        className="text-emerald-600 text-sm font-medium"
+        className="text-brand-color text-sm font-medium"
       >
         View Order →
       </Link>

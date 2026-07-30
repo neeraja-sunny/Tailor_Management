@@ -212,7 +212,7 @@ const previousCustomers = (Array.isArray(customers) ? customers : []).filter((cu
   if (loading) return <div className="p-8 text-sm text-gray-500">Loading dashboard...</div>;
 
   return (
-    <div className="mx-auto max-w-[1500px] space-y-6 p-4 sm:p-6 lg:p-8">
+    <div className="dashboard-overview mx-auto max-w-[1500px] space-y-6 p-4 sm:p-6 lg:p-8">
       <header className="flex flex-col gap-4 border-b border-gray-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">
@@ -221,11 +221,6 @@ const previousCustomers = (Array.isArray(customers) ? customers : []).filter((cu
           <p className="mt-1 text-sm text-gray-500">{periodLabel(period)} boutique overview and growth.</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex border border-gray-300 bg-white p-1" aria-label="Dashboard period">
-            {(["day", "week", "month", "year"] as DashboardPeriod[]).map((option) => (
-              <button key={option} type="button" onClick={() => setPeriod(option)} className={`px-3 py-1.5 text-sm font-semibold ${period === option ? "bg-emerald-700 text-white" : "text-gray-600 hover:bg-emerald-50"}`}>{periodButtonLabel(option)}</button>
-            ))}
-          </div>
           <div className="flex h-10 items-center border border-gray-300 bg-white">
             <button type="button" onClick={() => movePeriod(-1)} className="grid h-full w-9 place-items-center text-gray-600 hover:bg-gray-50" aria-label={`Previous ${period}`}><ChevronLeft size={17} /></button>
             {period === "month" ? (
@@ -233,12 +228,18 @@ const previousCustomers = (Array.isArray(customers) ? customers : []).filter((cu
             ) : period === "year" ? (
               <input type="number" min="2000" max="2100" value={anchorDate.getFullYear()} onChange={(event) => { const year = Number(event.target.value); if (year >= 2000 && year <= 2100) setAnchorDate(new Date(year, 0, 1)); }} className="h-full w-24 border-x border-gray-200 px-2 text-center text-sm outline-none" aria-label="Select year" />
             ) : (
-              <input type="date" value={toDateInputValue(anchorDate)} onChange={(event) => { if (event.target.value) setAnchorDate(fromDateInputValue(event.target.value)); }} className="h-full border-x border-gray-200 px-2 text-sm outline-none" aria-label={period === "week" ? "Select any date in week" : "Select date"} />
+              <input type="date" value={toDateInputValue(anchorDate)} onChange={(event) => { if (event.target.value) setAnchorDate(fromDateInputValue(event.target.value)); }} className="h-full flex  justify-center border-x border-gray-200 px-2 text-sm outline-none" aria-label={period === "week" ? "Select any date in week" : "Select date"} />
             )}
             <button type="button" onClick={() => movePeriod(1)} className="grid h-full w-9 place-items-center text-gray-600 hover:bg-gray-50" aria-label={`Next ${period}`}><ChevronRight size={17} /></button>
           </div>
-          <button type="button" onClick={() => setAnchorDate(startOfToday())} className="h-10 border border-gray-300 bg-white px-3 text-sm font-semibold text-gray-600 hover:bg-gray-50">Today</button>
-          <Link href="/tailor/dashboard/customers" className="flex h-10 items-center justify-center gap-2 bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800">
+          <div className="flex border border-gray-300 bg-white p-1" aria-label="Dashboard period">
+            {(["day", "week", "month", "year"] as DashboardPeriod[]).map((option) => (
+              <button key={option} type="button" onClick={() => setPeriod(option)} className={`px-3 py-1.5 rounded-[4px] text-sm font-semibold ${period === option ? "bg-brand-color text-white" : "text-gray-600 hover:bg-brand-color/10"}`}>{periodButtonLabel(option)}</button>
+            ))}
+          </div>
+          
+          <button type="button" onClick={() => { setPeriod("day"); setAnchorDate(startOfToday()); }} className="h-10 bg-brand-color rounded-[2px] hover:bg-brand-color/0 border border-brand-color hover:text-brand-color px-3 text-sm font-semibold text-white">Today</button>
+          <Link href="/tailor/dashboard/customers" className="flex h-10 items-center justify-center gap-2 bg-brand-color px-4  text-sm font-semibold text-white bg-brand-color rounded-[2px] hover:bg-brand-color/0 border border-brand-color hover:text-brand-color">
             <Plus size={17} /> New Order
           </Link>
         </div>
@@ -247,13 +248,13 @@ const previousCustomers = (Array.isArray(customers) ? customers : []).filter((cu
       {error && <p role="alert" className="border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
 
       <section className="grid grid-cols-2 border border-gray-200 bg-white md:grid-cols-4 xl:grid-cols-7">
-        <Summary href="/tailor/dashboard/orders?filter=all" icon={<ClipboardList size={20} />} value={activeOrders.length} label="Total Orders" tone="blue" />
-        <Summary href="/tailor/dashboard/orders?filter=delivered" icon={<PackageCheck size={20} />} value={deliveredOrders} label="Delivered" tone="emerald" />
-        <Summary href="/tailor/dashboard/orders?filter=pending" icon={<Hourglass size={20} />} value={pendingOrders} label="Pending" tone="amber" />
-        <Summary href="/tailor/dashboard/orders?filter=past_due" icon={<CalendarClock size={20} />} value={dueOrders.length} label="Due Orders" tone="red" />
-        <Summary href="/tailor/dashboard/revenue" icon={<CircleDollarSign size={20} />} value={`₹${totalRevenue.toLocaleString("en-IN")}`} label="Total Revenue" tone="emerald" />
-        <Summary href="/tailor/dashboard/orders?filter=payment_due" icon={<CircleDollarSign size={20} />} value={`₹${outstanding.toLocaleString("en-IN")}`} label="Payment Due" tone="red" />
-        <Summary href="/tailor/dashboard/customers" icon={<Users size={20} />} value={periodCustomers.length} label="New Customers" tone="violet" />
+        <Summary href="/tailor/dashboard/orders?filter=all" icon={<ClipboardList size={25} />} value={activeOrders.length} label="Total Orders" tone="blue" />
+        <Summary href="/tailor/dashboard/orders?filter=delivered" icon={<PackageCheck size={25} />} value={deliveredOrders} label="Delivered" tone="emerald" />
+        <Summary href="/tailor/dashboard/orders?filter=pending" icon={<Hourglass size={25} />} value={pendingOrders} label="Pending" tone="amber" />
+        <Summary href="/tailor/dashboard/orders?filter=past_due" icon={<CalendarClock size={25} />} value={dueOrders.length} label="Due Orders" tone="red" />
+        <Summary href="/tailor/dashboard/revenue" icon={<CircleDollarSign size={25} />} value={`₹${totalRevenue.toLocaleString("en-IN")}`} label="Total Revenue" tone="emerald" />
+        <Summary href="/tailor/dashboard/orders?filter=payment_due" icon={<CircleDollarSign size={25} />} value={`₹${outstanding.toLocaleString("en-IN")}`} label="Payment Due" tone="red" />
+        <Summary href="/tailor/dashboard/customers" icon={<Users size={25} />} value={periodCustomers.length} label="New Customers" tone="violet" />
       </section>
 
       <section className="border border-gray-200 bg-white p-5">
@@ -288,14 +289,14 @@ const previousCustomers = (Array.isArray(customers) ? customers : []).filter((cu
             {activityTab === "enquiries" && periodEnquiries.slice(0, 6).map((enquiry) => (
               <div key={enquiry._id} className="flex min-h-20 items-center gap-3 px-4 py-3 hover:bg-gray-50">
                 <Link href={`/tailor/dashboard/enquiries/${enquiry._id}`} className="flex min-w-0 flex-1 items-center gap-3">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center bg-emerald-50 text-sm font-bold text-emerald-700">{enquiry.name.slice(0, 1).toUpperCase()}</span>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center  text-brand-color"><MessageSquareText size={17} /></span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold text-gray-900">{enquiry.name}</span>
                     <span className="block truncate text-xs text-gray-500">{enquiry.note || enquiry.phone || "No note"}</span>
                   </span>
                 </Link>
                 {enquiry.status === "new" ? (
-                  <button type="button" onClick={() => markContacted(enquiry._id)} title="Mark contacted" aria-label={`Mark ${enquiry.name} contacted`} className="grid h-9 w-9 place-items-center border border-gray-200 text-gray-500 hover:border-emerald-400 hover:text-emerald-700"><Check size={16} /></button>
+                  <button type="button" onClick={() => markContacted(enquiry._id)} title="Mark contacted" aria-label={`Mark ${enquiry.name} contacted`} className="grid h-9 w-9 place-items-center border border-gray-200 text-gray-500 hover:border-brand-color hover:text-brand-color"><Check size={16} /></button>
                 ) : (
                   <span className="text-xs font-semibold capitalize text-gray-500">{enquiry.status}</span>
                 )}
@@ -303,13 +304,13 @@ const previousCustomers = (Array.isArray(customers) ? customers : []).filter((cu
             ))}
 
             {activityTab === "appointments" && appointments.slice(0, 6).map((appointment) => (
-              <Link key={appointment.id} href={`/tailor/dashboard/appointments/${appointment.orderId}?item=${appointment.itemId}`} className="flex min-h-20 w-full items-center gap-3 px-4 py-3 text-left hover:bg-gray-50">
-                <span className="grid h-9 w-9 shrink-0 place-items-center bg-violet-50 text-violet-700"><CalendarClock size={17} /></span>
+              <Link key={appointment.id} href={`/tailor/dashboard/appointments/${appointment.orderId}?item=${appointment.itemId}`} className="flex min-h-20  items-center gap-3 px-4 py-3 text-left hover:bg-gray-50">
+                <span className="grid h-9 w-9 shrink-0 place-items-center bg-brand-color/10 text-brand-color"><CalendarClock size={17} /></span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-gray-900">{appointment.outfitName}</p>
                   <p className="truncate text-xs text-gray-500">{appointment.customerName}</p>
                 </div>
-                <span className="shrink-0 text-right text-xs font-semibold text-violet-700">{formatScheduleDate(appointment.date)}</span>
+                <span className="shrink-0 text-right text-xs font-semibold text-brand-color">{formatScheduleDate(appointment.date)}</span>
               </Link>
             ))}
 
@@ -347,7 +348,7 @@ const previousCustomers = (Array.isArray(customers) ? customers : []).filter((cu
             )}
           </div>
 
-          <Link href="/tailor/dashboard/orders" className="block border-t border-gray-200 px-4 py-3 text-center text-sm font-semibold text-emerald-700 hover:bg-gray-50">View all orders</Link>
+          <Link href="/tailor/dashboard/orders" className="block border-t border-gray-200 px-4 py-3 text-center text-sm font-semibold text-brand-color/90 hover:bg-gray-50">View all orders</Link>
         </section>
 
         <MiniCalendar orders={periodOrders} />
@@ -360,12 +361,12 @@ const previousCustomers = (Array.isArray(customers) ? customers : []).filter((cu
               <h2 className="text-lg font-bold text-gray-900">Add Enquiry</h2>
               <button type="button" onClick={() => setEnquiryOpen(false)} aria-label="Close enquiry form" title="Close"><X size={20} /></button>
             </div>
-            <label className="mt-5 block text-sm font-medium text-gray-700">Customer name<input required value={enquiryForm.name} onChange={(event) => setEnquiryForm({ ...enquiryForm, name: event.target.value })} className="mt-1.5 h-11 w-full border border-gray-300 px-3 outline-none focus:border-emerald-600" /></label>
-            <label className="mt-4 block text-sm font-medium text-gray-700">Phone<input type="tel" value={enquiryForm.phone} onChange={(event) => setEnquiryForm({ ...enquiryForm, phone: event.target.value })} className="mt-1.5 h-11 w-full border border-gray-300 px-3 outline-none focus:border-emerald-600" /></label>
-            <label className="mt-4 block text-sm font-medium text-gray-700">Note<textarea rows={3} value={enquiryForm.note} onChange={(event) => setEnquiryForm({ ...enquiryForm, note: event.target.value })} className="mt-1.5 w-full resize-none border border-gray-300 p-3 outline-none focus:border-emerald-600" /></label>
+            <label className="mt-5 block text-sm font-medium text-gray-700">Customer name<input required value={enquiryForm.name} onChange={(event) => setEnquiryForm({ ...enquiryForm, name: event.target.value })} className="mt-1.5 h-11 w-full border border-gray-300 px-3 outline-none focus:border-brand-color/90" /></label>
+            <label className="mt-4 block text-sm font-medium text-gray-700">Phone<input type="tel" value={enquiryForm.phone} onChange={(event) => setEnquiryForm({ ...enquiryForm, phone: event.target.value })} className="mt-1.5 h-11 w-full border border-gray-300 px-3 outline-none focus:border-brand-color/90" /></label>
+            <label className="mt-4 block text-sm font-medium text-gray-700">Note<textarea rows={3} value={enquiryForm.note} onChange={(event) => setEnquiryForm({ ...enquiryForm, note: event.target.value })} className="mt-1.5 w-full resize-none border border-gray-300 p-3 outline-none focus:border-brand-color/90" /></label>
             <div className="mt-6 flex justify-end gap-3">
               <button type="button" onClick={() => setEnquiryOpen(false)} className="border border-gray-300 px-4 py-2 text-sm font-semibold">Cancel</button>
-              <button disabled={savingEnquiry} className="bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60">{savingEnquiry ? "Saving..." : "Add Enquiry"}</button>
+              <button disabled={savingEnquiry} className="bg-brand-color px-4 py-2 text-sm font-semibold text-white hover:bg-brand-color/90 disabled:opacity-60">{savingEnquiry ? "Saving..." : "Add Enquiry"}</button>
             </div>
           </form>
         </div>
@@ -376,11 +377,11 @@ const previousCustomers = (Array.isArray(customers) ? customers : []).filter((cu
 }
 
 function Tab({ active, onClick, icon, label, count }: { active: boolean; onClick: () => void; icon: React.ReactNode; label: string; count: number }) {
-  return <button type="button" onClick={onClick} className={`flex items-center gap-2 border-b-2 pb-3 text-sm font-semibold ${active ? "border-emerald-600 text-emerald-700" : "border-transparent text-gray-500 hover:text-gray-800"}`}>{icon}{label}<span className="text-xs">{count}</span></button>;
+  return <button type="button" onClick={onClick} className={`flex items-center gap-2 border-b-2 pb-3 text-sm font-semibold ${active ? "border-brand-color/90 text-brand-color/90" : "border-transparent text-gray-500 hover:text-gray-800"}`}>{icon}{label}<span className="text-xs">{count}</span></button>;
 }
 
 function Summary({ href, icon, value, label, tone }: { href: string; icon: React.ReactNode; value: string | number; label: string; tone: "emerald" | "red" | "blue" | "violet" | "amber" }) {
-  const colors = { emerald: "bg-emerald-50 text-emerald-700", red: "bg-red-50 text-red-700", blue: "bg-blue-50 text-blue-700", violet: "bg-violet-50 text-violet-700", amber: "bg-amber-50 text-amber-700" };
+  const colors = { emerald: " text-emerald-600", red: " text-red-700", blue: " text-blue-700", violet: " text-violet-700", amber: " text-amber-700" };
   return <Link href={href} className="flex min-h-24 items-center gap-3 border-b border-r border-gray-200 p-4 hover:bg-gray-50 xl:border-b-0"><span className={`grid h-10 w-10 shrink-0 place-items-center ${colors[tone]}`}>{icon}</span><div className="min-w-0"><p className="truncate text-lg font-bold text-gray-900">{value}</p><p className="text-xs font-medium text-gray-500">{label}</p></div></Link>;
 }
 
@@ -391,7 +392,7 @@ function GrowthCard({ label, value, change }: { label: string; value: string | n
       <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">{label}</p>
       <div className="mt-2 flex items-end justify-between gap-3">
         <strong className="text-xl text-gray-900">{value}</strong>
-        <span className={`text-xs font-bold ${positive ? "text-emerald-700" : "text-red-600"}`}>
+        <span className={`text-xs font-bold ${positive ? "text-emerald-600" : "text-red-600"}`}>
           {positive ? "+" : ""}{change}%
         </span>
       </div>
@@ -513,7 +514,7 @@ function MiniCalendar({ orders }: { orders: Order[] }) {
     <section className="border border-gray-200 bg-white">
       <div className="flex items-center justify-between border-b border-gray-200 p-4">
         <div className="flex items-center gap-2">
-          <CalendarDays size={17} className="text-emerald-700" />
+          <CalendarDays size={17} className="text-brand-color/90" />
           <h2 className="text-sm font-bold text-gray-900">
             {month.toLocaleDateString("en-IN", { month: "long", year: "numeric" })}
           </h2>
@@ -539,8 +540,8 @@ function MiniCalendar({ orders }: { orders: Order[] }) {
                 type="button"
                 key={day.toISOString()}
                 onClick={() => setSelectedDate(day)}
-                className={`relative grid h-9 place-items-center text-xs font-medium ${
-                  isSameDay(day, selectedDate) ? "bg-emerald-700 text-white" : isSameDay(day, initialDate) ? "bg-emerald-50 text-emerald-800" : "text-gray-700 hover:bg-gray-50"
+                className={`relative grid h-9 place-items-center  text-xs font-medium rounded-[4px] ${
+                  isSameDay(day, selectedDate) ? "bg-brand-color/90 text-white" : isSameDay(day, initialDate) ? "bg-brand-color/10 text-brand-color/90" : "text-gray-700 hover:bg-gray-50"
                 }`}
               >
                 {day.getDate()}
@@ -563,7 +564,7 @@ function MiniCalendar({ orders }: { orders: Order[] }) {
         <div className="space-y-2">
           {selectedEntries.slice(0, 3).map((entry) => (
             <Link key={entry.id} href={`/tailor/dashboard/orders/${entry.orderId}`} className="flex items-center gap-2 py-1.5 hover:bg-gray-50">
-              <span className={entry.kind === "delivery" ? "text-emerald-700" : "text-violet-700"}>
+              <span className={entry.kind === "delivery" ? "text-emerald-600" : "text-violet-700"}>
                 {entry.kind === "delivery" ? <PackageCheck size={15} /> : <CalendarClock size={15} />}
               </span>
               <span className="min-w-0 flex-1">
@@ -577,7 +578,7 @@ function MiniCalendar({ orders }: { orders: Order[] }) {
         </div>
       </div>
 
-      <Link href="/tailor/dashboard/calendar" className="flex items-center justify-center gap-2 border-t border-gray-200 px-4 py-3 text-sm font-semibold text-emerald-700 hover:bg-gray-50">
+      <Link href="/tailor/dashboard/calendar" className="flex items-center justify-center gap-2 border-t border-gray-200 px-4 py-3 text-sm font-semibold text-brand-color/90 hover:bg-gray-50">
         View full calendar <ArrowRight size={16} />
       </Link>
     </section>

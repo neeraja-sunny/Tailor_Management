@@ -1,0 +1,1257 @@
+[33m[nodemon] 3.1.14[39m
+[33m[nodemon] to restart at any time, enter `rs`[39m
+[33m[nodemon] watching path(s): *.*[39m
+[33m[nodemon] watching extensions: ts,json[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+PATCH /api/orders/item/test-id/assign-work 401 - 3ms
+GET /api/user/get-user 304 - 122ms
+GET /api/staff/get 200 - 150ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 200 - 181ms
+GET /api/boutique/active 304 - 116ms
+GET / 200 - 2ms
+GET /favicon.ico 404 - 2ms
+GET /api/user/get-user 304 - 95ms
+GET /api/staff/get 304 - 147ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 161ms
+GET /api/boutique/active 304 - 100ms
+PATCH /api/orders/item/6a58b98d326883c0cdaea5ba/assign-work 200 - 275ms
+PATCH /api/orders/item/6a58b98d326883c0cdaea5ba/assign-work 200 - 239ms
+PATCH /api/orders/item/6a58b98d326883c0cdaea5ba/assign-work 200 - 239ms
+PATCH /api/orders/item/6a58b98d326883c0cdaea5ba/assign-work 200 - 238ms
+GET /api/staff/get 200 - 161ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 200 - 211ms
+PATCH /api/orders/item/6a58b98d326883c0cdaea5ba/assign-work 200 - 203ms
+GET /api/staff/get 304 - 148ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 200 - 208ms
+GET /api/user/get-user 304 - 105ms
+GET /api/orders/all?limit=50 304 - 214ms
+GET /api/user/get-user 304 - 94ms
+GET /api/staff/get 304 - 147ms
+GET /api/orders/6a4615baaa96ed36d09cd492 200 - 177ms
+GET /api/staff/get 304 - 153ms
+GET /api/orders/6a4615baaa96ed36d09cd492 304 - 149ms
+PATCH /api/orders/item/6a4615b9aa96ed36d09cd48f/assign-work 200 - 257ms
+PATCH /api/orders/item/6a4615b9aa96ed36d09cd48f/assign-work 200 - 265ms
+PATCH /api/orders/item/6a4615b9aa96ed36d09cd48f/assign-work 200 - 261ms
+PATCH /api/orders/item/6a4615b9aa96ed36d09cd48f/assign-work 200 - 263ms
+GET /api/staff/get 200 - 139ms
+GET /api/orders/6a4615baaa96ed36d09cd492 200 - 216ms
+GET /api/orders/6a4615baaa96ed36d09cd492 401 - 1ms
+GET /api/staff/get 401 - 1ms
+GET /api/user/get-user 401 - 1ms
+POST /api/token/refresh 200 - 3ms
+GET /api/user/get-user 304 - 109ms
+GET /api/staff/get 304 - 167ms
+GET /api/orders/6a4615baaa96ed36d09cd492 304 - 196ms
+GET /api/boutique/active 304 - 92ms
+GET /api/user/get-user 304 - 100ms
+GET /api/orders/all?limit=50 304 - 198ms
+GET /api/user/get-user 304 - 133ms
+GET /api/staff/get 304 - 191ms
+GET /api/orders/6a4615baaa96ed36d09cd492 304 - 229ms
+GET /api/staff/get 304 - 150ms
+GET /api/orders/6a4615baaa96ed36d09cd492 304 - 203ms
+PATCH /api/orders/item/6a4615b9aa96ed36d09cd48f/assign-work 200 - 210ms
+GET /api/staff/get 304 - 141ms
+GET /api/orders/6a4615baaa96ed36d09cd492 200 - 192ms
+PATCH /api/orders/item/6a4615b9aa96ed36d09cd48f/assign-work 200 - 194ms
+GET /api/staff/get 304 - 156ms
+GET /api/orders/6a4615baaa96ed36d09cd492 200 - 201ms
+PATCH /api/orders/item/6a4615b9aa96ed36d09cd48f/assign-work 200 - 197ms
+GET /api/staff/get 304 - 147ms
+GET /api/orders/6a4615baaa96ed36d09cd492 200 - 186ms
+PATCH /api/orders/item/6a4615b9aa96ed36d09cd48f/assign-work 200 - 163ms
+GET /api/staff/get 200 - 146ms
+GET /api/orders/6a4615baaa96ed36d09cd492 200 - 173ms
+GET /api/user/get-user 304 - 113ms
+GET /api/orders/all?limit=50 304 - 206ms
+GET /api/user/get-user 304 - 98ms
+GET /api/staff/get 304 - 149ms
+GET /api/orders/6a4615baaa96ed36d09cd492 304 - 155ms
+GET /api/staff/get 304 - 140ms
+GET /api/orders/6a4615baaa96ed36d09cd492 304 - 147ms
+GET /api/user/get-user 304 - 100ms
+GET /api/orders/all?limit=50 304 - 202ms
+GET /api/user/get-user 304 - 112ms
+GET /api/staff/get 304 - 164ms
+GET /api/orders/6a4247e5d513252eccda7894 200 - 177ms
+GET /api/orders/6a4247e5d513252eccda7894 304 - 145ms
+GET /api/staff/get 304 - 160ms
+GET /api/user/get-user 304 - 100ms
+GET /api/orders/all?limit=50 304 - 203ms
+GET /api/user/get-user 304 - 90ms
+GET /api/staff/get 304 - 145ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 196ms
+GET /api/staff/get 304 - 148ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 185ms
+GET /api/user/get-user 304 - 102ms
+GET /api/orders/all?limit=50 304 - 200ms
+GET /api/user/get-user 304 - 100ms
+GET /api/staff/get 304 - 137ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 192ms
+GET /api/staff/get 304 - 143ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 189ms
+GET /api/user/get-user 304 - 95ms
+GET /api/boutique/my-boutiques 304 - 94ms
+GET /api/boutique/my-boutiques 304 - 98ms
+GET /api/boutique/daily-limit 304 - 95ms
+GET /api/boutique/daily-limit 304 - 97ms
+GET /api/user/get-user 304 - 108ms
+GET /api/orders/all?limit=50 304 - 198ms
+GET /api/staff/get 401 - 1ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 401 - 0ms
+GET /api/user/get-user 401 - 0ms
+POST /api/token/refresh 200 - 0ms
+GET /api/staff/get 401 - 0ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 401 - 0ms
+POST /api/token/refresh 200 - 0ms
+GET /api/user/get-user 304 - 96ms
+GET /api/staff/get 304 - 149ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 183ms
+GET /api/staff/get 304 - 148ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 195ms
+GET /api/user/get-user 401 - 1ms
+POST /api/token/refresh 200 - 0ms
+GET /api/user/get-user 304 - 100ms
+GET /api/orders/all?limit=50 304 - 227ms
+GET /api/user/get-user 304 - 96ms
+GET /api/customers 304 - 156ms
+GET /api/customers 304 - 152ms
+GET /api/user/get-user 304 - 111ms
+GET /api/orders/all?limit=50 304 - 200ms
+GET /api/user/get-user 304 - 98ms
+GET /api/customers 304 - 148ms
+GET /api/customers 304 - 146ms
+GET /api/user/get-user 304 - 109ms
+GET /api/orders/all?limit=50 304 - 203ms
+GET /api/user/get-user 304 - 110ms
+GET /api/staff/get 304 - 160ms
+GET /api/staff/get 304 - 159ms
+GET /api/revenue/daily?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 99ms
+GET /api/revenue/summary?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 103ms
+GET /api/user/get-user 304 - 110ms
+GET /api/revenue/daily?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 99ms
+GET /api/revenue/summary?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 98ms
+GET /api/boutique/my-boutiques 304 - 93ms
+GET /api/user/get-user 304 - 104ms
+GET /api/boutique/my-boutiques 304 - 92ms
+GET /api/boutique/daily-limit 304 - 99ms
+GET /api/boutique/daily-limit 304 - 99ms
+GET /api/revenue/daily?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 101ms
+GET /api/user/get-user 304 - 95ms
+GET /api/revenue/summary?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 127ms
+GET /api/revenue/daily?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 100ms
+GET /api/revenue/summary?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 113ms
+GET /api/user/get-user 304 - 125ms
+GET /api/staff/get 304 - 162ms
+GET /api/staff/get 304 - 151ms
+GET /api/user/get-user 304 - 90ms
+GET /api/staff/get 304 - 149ms
+GET /api/boutique/active 304 - 89ms
+GET /api/revenue/daily?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 95ms
+GET /api/user/get-user 304 - 96ms
+GET /api/revenue/summary?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 100ms
+GET /api/revenue/daily?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 92ms
+GET /api/revenue/summary?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 99ms
+GET /api/user/get-user 304 - 95ms
+GET /api/staff/get 304 - 152ms
+GET /api/staff/get 304 - 153ms
+GET /api/revenue/daily?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 401 - 1ms
+GET /api/revenue/summary?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 401 - 3ms
+GET /api/user/get-user 401 - 1ms
+GET /api/revenue/daily?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 401 - 7ms
+GET /api/revenue/summary?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 401 - 1ms
+POST /api/token/refresh 200 - 1ms
+GET /api/revenue/summary?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 89ms
+GET /api/user/get-user 304 - 95ms
+GET /api/revenue/daily?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 98ms
+GET /api/revenue/summary?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 90ms
+GET /api/revenue/daily?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 110ms
+GET /api/user/get-user 304 - 99ms
+GET /api/boutique/my-boutiques 304 - 93ms
+GET /api/boutique/my-boutiques 304 - 91ms
+GET /api/boutique/daily-limit 304 - 98ms
+GET /api/boutique/daily-limit 304 - 102ms
+GET /api/user/get-user 304 - 99ms
+GET /api/revenue/summary?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 108ms
+GET /api/revenue/daily?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 92ms
+GET /api/revenue/daily?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 90ms
+GET /api/revenue/summary?period=daily&date=2026-07-27&week=2026-W31&month=2026-07&year=2026 304 - 96ms
+GET /api/user/get-user 304 - 99ms
+GET /api/staff/get 304 - 149ms
+GET /api/staff/get 304 - 152ms
+GET /api/user/get-user 304 - 93ms
+GET /api/customers 304 - 149ms
+GET /api/customers 304 - 154ms
+GET /api/user/get-user 304 - 126ms
+GET /api/boutique/my-boutiques 304 - 133ms
+GET /api/boutique/daily-limit 304 - 107ms
+GET /api/boutique/my-boutiques 304 - 121ms
+GET /api/boutique/daily-limit 304 - 106ms
+GET /api/user/get-user 304 - 99ms
+GET /api/orders/all?limit=50 304 - 211ms
+GET /api/user/get-user 304 - 93ms
+GET /api/customers 304 - 148ms
+GET /api/customers 304 - 151ms
+GET /api/user/get-user 304 - 96ms
+GET /api/boutique/daily-limit 304 - 107ms
+GET /api/orders/all 304 - 194ms
+GET /api/boutique/daily-limit 304 - 98ms
+GET /api/orders/all 304 - 190ms
+GET /api/user/get-user 304 - 151ms
+GET /api/user/get-user 304 - 99ms
+GET /api/user/get-user 304 - 93ms
+GET /api/enquiries 304 - 122ms
+GET /api/customers 304 - 154ms
+GET /api/orders/all 304 - 219ms
+GET /api/enquiries 304 - 107ms
+GET /api/customers 304 - 139ms
+GET /api/orders/all 304 - 378ms
+GET /api/user/get-user 304 - 95ms
+GET /api/customers 304 - 161ms
+GET /api/customers 304 - 155ms
+GET /api/user/get-user 304 - 98ms
+GET /api/boutique/daily-limit 304 - 104ms
+GET /api/orders/all 304 - 193ms
+GET /api/boutique/daily-limit 304 - 110ms
+GET /api/orders/all 304 - 207ms
+GET /api/user/get-user 304 - 115ms
+GET /api/customers 304 - 182ms
+GET /api/customers 304 - 170ms
+GET /api/user/get-user 304 - 116ms
+GET /api/orders/all?limit=50 304 - 222ms
+GET /api/user/get-user 304 - 115ms
+GET /api/boutique/my-boutiques 304 - 122ms
+GET /api/boutique/my-boutiques 304 - 102ms
+GET /api/boutique/daily-limit 304 - 106ms
+GET /api/boutique/daily-limit 304 - 110ms
+GET /api/user/get-user 304 - 103ms
+GET /api/boutique/daily-limit 304 - 108ms
+GET /api/orders/all 304 - 188ms
+GET /api/boutique/daily-limit 304 - 107ms
+GET /api/orders/all 304 - 204ms
+GET /api/user/get-user 401 - 28ms
+POST /api/token/refresh 200 - 4ms
+GET /api/user/get-user 304 - 615ms
+GET /api/orders/all?limit=50 304 - 534ms
+GET /api/boutique/my-boutiques 304 - 92ms
+GET /api/user/get-user 304 - 115ms
+GET /api/boutique/my-boutiques 304 - 85ms
+GET /api/boutique/daily-limit 304 - 354ms
+GET /api/boutique/daily-limit 304 - 96ms
+GET /api/user/get-user 304 - 86ms
+GET /api/customers 304 - 149ms
+GET /api/orders/all 304 - 226ms
+GET /api/customers 304 - 146ms
+GET /api/enquiries 304 - 335ms
+GET /api/enquiries 304 - 84ms
+GET /api/orders/all 304 - 220ms
+GET /api/user/get-user 304 - 101ms
+GET /api/staff/get 304 - 184ms
+GET /api/staff/get 304 - 167ms
+GET /api/revenue/summary?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 401 - 2ms
+GET /api/revenue/daily?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 401 - 0ms
+GET /api/revenue/summary?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 401 - 1ms
+GET /api/user/get-user 401 - 0ms
+GET /api/revenue/daily?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 401 - 1ms
+POST /api/token/refresh 200 - 2ms
+POST /api/token/refresh 200 - 1ms
+GET /api/user/get-user 304 - 95ms
+GET /api/revenue/daily?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 200 - 112ms
+GET /api/revenue/summary?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 200 - 121ms
+GET /api/revenue/daily?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 304 - 103ms
+GET /api/revenue/summary?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 304 - 109ms
+GET /api/revenue/daily?period=yearly&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 200 - 115ms
+GET /api/revenue/summary?period=yearly&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 200 - 131ms
+GET /api/revenue/summary?period=monthly&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 200 - 108ms
+GET /api/revenue/daily?period=monthly&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 200 - 116ms
+GET /api/revenue/summary?period=weekly&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 200 - 106ms
+GET /api/revenue/daily?period=weekly&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 200 - 113ms
+GET /api/revenue/summary?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 304 - 102ms
+GET /api/revenue/daily?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 304 - 110ms
+GET /api/user/get-user 304 - 110ms
+GET /api/boutique/daily-limit 304 - 122ms
+GET /api/boutique/daily-limit 304 - 105ms
+GET /api/orders/all 304 - 248ms
+GET /api/orders/all 304 - 220ms
+GET /api/user/get-user 304 - 105ms
+GET /api/enquiries 304 - 110ms
+GET /api/customers 304 - 159ms
+GET /api/enquiries 304 - 109ms
+GET /api/orders/all 304 - 230ms
+GET /api/customers 304 - 154ms
+GET /api/orders/all 304 - 236ms
+GET /api/user/get-user 304 - 146ms
+GET /api/enquiries 304 - 104ms
+GET /api/boutique/active 304 - 116ms
+GET /api/customers 304 - 150ms
+GET /api/orders/all 304 - 204ms
+GET /api/orders/all 401 - 21ms
+GET /api/user/get-user 401 - 0ms
+GET /api/boutique/daily-limit 401 - 1ms
+GET /api/orders/all 401 - 1ms
+GET /api/boutique/daily-limit 401 - 0ms
+POST /api/token/refresh 200 - 1ms
+GET /api/boutique/daily-limit 304 - 373ms
+GET /api/user/get-user 304 - 395ms
+GET /api/orders/all 304 - 458ms
+GET /api/boutique/daily-limit 304 - 75ms
+GET /api/orders/all 304 - 183ms
+GET /api/user/get-user 304 - 78ms
+GET /api/boutique/daily-limit 304 - 85ms
+GET /api/orders/all 304 - 179ms
+GET /api/boutique/active 304 - 86ms
+GET /api/orders/all 401 - 6ms
+GET /api/customers 401 - 1ms
+GET /api/enquiries 401 - 1ms
+GET /api/orders/all 401 - 1ms
+GET /api/enquiries 401 - 0ms
+GET /api/customers 401 - 0ms
+GET /api/user/get-user 401 - 1ms
+POST /api/token/refresh 200 - 1ms
+GET /api/enquiries 304 - 101ms
+GET /api/user/get-user 304 - 104ms
+GET /api/customers 304 - 148ms
+GET /api/enquiries 304 - 84ms
+GET /api/orders/all 304 - 195ms
+GET /api/customers 304 - 129ms
+GET /api/orders/all 304 - 175ms
+GET /api/user/get-user 304 - 116ms
+GET /api/user/get-user 304 - 93ms
+GET /api/customers 304 - 113ms
+GET /api/customers 304 - 108ms
+GET /api/user/get-user 304 - 79ms
+GET /api/orders/all?limit=50 304 - 156ms
+GET /api/boutique/daily-limit 304 - 86ms
+GET /api/user/get-user 304 - 94ms
+GET /api/boutique/daily-limit 304 - 77ms
+GET /api/orders/all 304 - 172ms
+GET /api/orders/all 304 - 439ms
+GET /api/user/get-user 304 - 77ms
+GET /api/customers 304 - 112ms
+GET /api/customers 304 - 111ms
+GET /api/customers 401 - 1ms
+GET /api/user/get-user 401 - 0ms
+POST /api/token/refresh 200 - 1ms
+GET /api/user/get-user 304 - 74ms
+GET /api/customers 304 - 111ms
+GET /api/boutique/active 304 - 85ms
+GET /api/user/get-user 304 - 72ms
+GET /api/customers 304 - 113ms
+GET /api/boutique/active 304 - 77ms
+GET /api/user/get-user 304 - 70ms
+GET /api/customers 304 - 105ms
+GET /api/boutique/active 304 - 72ms
+6a4e20a25f1163d326fbb845 id
+GET /api/user/get-user 304 - 69ms
+Fetched customer: {
+  _id: new ObjectId('6a4e20a25f1163d326fbb845'),
+  name: 'Neeraja Sunny',
+  phone: '123456789',
+  email: 'neerajasunny01@gmail.com',
+  address: 'Pathickal (H) , Rayamangalam P.O , Kuruppampady',
+  city: 'Ernakulam',
+  state: 'Kerala',
+  postalCode: '683545',
+  gender: 'female',
+  boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+  createdAt: 2026-07-08T10:04:18.263Z,
+  updatedAt: 2026-07-08T10:04:18.263Z,
+  __v: 0
+}
+GET /api/customers/6a4e20a25f1163d326fbb845 200 - 92ms
+Orders: [
+  {
+    _id: new ObjectId('6a58b98e326883c0cdaea5bc'),
+    orderNumber: 'T-566062-895',
+    customer: new ObjectId('6a4e20a25f1163d326fbb845'),
+    items: [ new ObjectId('6a58b98d326883c0cdaea5ba') ],
+    totalAmount: 500,
+    advanceGiven: 0,
+    balanceDue: 500,
+    discountValue: 0,
+    discountAmount: 0,
+    status: 'active',
+    notes: '',
+    isArchived: false,
+    boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+    additionalCharges: [],
+    createdAt: 2026-07-16T10:59:26.064Z,
+    updatedAt: 2026-07-16T10:59:26.064Z,
+    __v: 0
+  },
+  {
+    _id: new ObjectId('6a50e0053de15c542ad085ec'),
+    orderNumber: 'T-125834-507',
+    customer: new ObjectId('6a4e20a25f1163d326fbb845'),
+    items: [ new ObjectId('6a50e0053de15c542ad085ea') ],
+    totalAmount: 25555,
+    advanceGiven: 0,
+    balanceDue: 25555,
+    discountValue: 0,
+    discountAmount: 0,
+    status: 'active',
+    notes: '',
+    isArchived: false,
+    boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+    additionalCharges: [],
+    createdAt: 2026-07-10T12:05:25.834Z,
+    updatedAt: 2026-07-10T12:05:25.834Z,
+    __v: 0
+  }
+]
+GET /api/customers/6a4e20a25f1163d326fbb845/orders 200 - 102ms
+6a4e20a25f1163d326fbb845 id
+Fetched customer: {
+  _id: new ObjectId('6a4e20a25f1163d326fbb845'),
+  name: 'Neeraja Sunny',
+  phone: '123456789',
+  email: 'neerajasunny01@gmail.com',
+  address: 'Pathickal (H) , Rayamangalam P.O , Kuruppampady',
+  city: 'Ernakulam',
+  state: 'Kerala',
+  postalCode: '683545',
+  gender: 'female',
+  boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+  createdAt: 2026-07-08T10:04:18.263Z,
+  updatedAt: 2026-07-08T10:04:18.263Z,
+  __v: 0
+}
+GET /api/customers/6a4e20a25f1163d326fbb845 304 - 70ms
+Orders: [
+  {
+    _id: new ObjectId('6a58b98e326883c0cdaea5bc'),
+    orderNumber: 'T-566062-895',
+    customer: new ObjectId('6a4e20a25f1163d326fbb845'),
+    items: [ new ObjectId('6a58b98d326883c0cdaea5ba') ],
+    totalAmount: 500,
+    advanceGiven: 0,
+    balanceDue: 500,
+    discountValue: 0,
+    discountAmount: 0,
+    status: 'active',
+    notes: '',
+    isArchived: false,
+    boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+    additionalCharges: [],
+    createdAt: 2026-07-16T10:59:26.064Z,
+    updatedAt: 2026-07-16T10:59:26.064Z,
+    __v: 0
+  },
+  {
+    _id: new ObjectId('6a50e0053de15c542ad085ec'),
+    orderNumber: 'T-125834-507',
+    customer: new ObjectId('6a4e20a25f1163d326fbb845'),
+    items: [ new ObjectId('6a50e0053de15c542ad085ea') ],
+    totalAmount: 25555,
+    advanceGiven: 0,
+    balanceDue: 25555,
+    discountValue: 0,
+    discountAmount: 0,
+    status: 'active',
+    notes: '',
+    isArchived: false,
+    boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+    additionalCharges: [],
+    createdAt: 2026-07-10T12:05:25.834Z,
+    updatedAt: 2026-07-10T12:05:25.834Z,
+    __v: 0
+  }
+]
+GET /api/customers/6a4e20a25f1163d326fbb845/orders 304 - 72ms
+GET /api/user/get-user 304 - 70ms
+GET /api/customers 304 - 109ms
+GET /api/customers 304 - 109ms
+GET /api/user/get-user 304 - 71ms
+GET /api/orders/all?limit=50 304 - 179ms
+GET /api/customers 401 - 18ms
+GET /api/user/get-user 401 - 0ms
+GET /api/customers 401 - 0ms
+POST /api/token/refresh 200 - 5ms
+GET /api/user/get-user 304 - 79ms
+GET /api/customers 304 - 114ms
+GET /api/customers 304 - 108ms
+GET /api/user/get-user 304 - 78ms
+GET /api/orders/all?limit=50 304 - 147ms
+GET /api/user/get-user 304 - 79ms
+GET /api/customers 304 - 128ms
+GET /api/customers 304 - 105ms
+GET /api/user/get-user 304 - 70ms
+GET /api/orders/all?limit=50 304 - 146ms
+GET /api/user/get-user 401 - 2ms
+POST /api/token/refresh 200 - 1ms
+GET /api/user/get-user 304 - 75ms
+GET /api/boutique/active 304 - 79ms
+GET /api/orders/all?limit=50 304 - 174ms
+GET /api/user/get-user 304 - 71ms
+GET /api/staff/get 304 - 131ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 171ms
+GET /api/staff/get 304 - 109ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 138ms
+GET /api/user/get-user 304 - 74ms
+GET /api/orders/all?limit=50 304 - 141ms
+GET /api/user/get-user 401 - 0ms
+POST /api/token/refresh 200 - 1ms
+GET /api/user/get-user 304 - 69ms
+GET /api/boutique/active 304 - 73ms
+GET /api/orders/all?limit=50 304 - 151ms
+GET /api/user/get-user 304 - 70ms
+GET /api/boutique/active 304 - 71ms
+GET /api/orders/all?limit=50 304 - 153ms
+GET /api/user/get-user 304 - 74ms
+GET /api/staff/get 304 - 112ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 143ms
+GET /api/staff/get 304 - 102ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 132ms
+GET /api/user/get-user 304 - 109ms
+GET /api/orders/all?limit=50 304 - 158ms
+GET /api/user/get-user 304 - 178ms
+GET /api/staff/get 304 - 210ms
+GET /api/staff/get 304 - 105ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 561ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 147ms
+GET /api/user/get-user 304 - 81ms
+GET /api/staff/get 304 - 102ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 148ms
+GET /api/boutique/active 304 - 80ms
+GET /api/user/get-user 401 - 1ms
+POST /api/token/refresh 200 - 1ms
+GET /api/customers 401 - 1ms
+GET /api/customers 401 - 1ms
+POST /api/token/refresh 200 - 3ms
+GET /api/user/get-user 304 - 72ms
+GET /api/customers 304 - 100ms
+GET /api/customers 304 - 100ms
+6a4e20a25f1163d326fbb845 id
+Fetched customer: {
+  _id: new ObjectId('6a4e20a25f1163d326fbb845'),
+  name: 'Neeraja Sunny',
+  phone: '123456789',
+  email: 'neerajasunny01@gmail.com',
+  address: 'Pathickal (H) , Rayamangalam P.O , Kuruppampady',
+  city: 'Ernakulam',
+  state: 'Kerala',
+  postalCode: '683545',
+  gender: 'female',
+  boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+  createdAt: 2026-07-08T10:04:18.263Z,
+  updatedAt: 2026-07-08T10:04:18.263Z,
+  __v: 0
+}
+GET /api/customers/6a4e20a25f1163d326fbb845 304 - 67ms
+Orders: [
+  {
+    _id: new ObjectId('6a58b98e326883c0cdaea5bc'),
+    orderNumber: 'T-566062-895',
+    customer: new ObjectId('6a4e20a25f1163d326fbb845'),
+    items: [ new ObjectId('6a58b98d326883c0cdaea5ba') ],
+    totalAmount: 500,
+    advanceGiven: 0,
+    balanceDue: 500,
+    discountValue: 0,
+    discountAmount: 0,
+    status: 'active',
+    notes: '',
+    isArchived: false,
+    boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+    additionalCharges: [],
+    createdAt: 2026-07-16T10:59:26.064Z,
+    updatedAt: 2026-07-16T10:59:26.064Z,
+    __v: 0
+  },
+  {
+    _id: new ObjectId('6a50e0053de15c542ad085ec'),
+    orderNumber: 'T-125834-507',
+    customer: new ObjectId('6a4e20a25f1163d326fbb845'),
+    items: [ new ObjectId('6a50e0053de15c542ad085ea') ],
+    totalAmount: 25555,
+    advanceGiven: 0,
+    balanceDue: 25555,
+    discountValue: 0,
+    discountAmount: 0,
+    status: 'active',
+    notes: '',
+    isArchived: false,
+    boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+    additionalCharges: [],
+    createdAt: 2026-07-10T12:05:25.834Z,
+    updatedAt: 2026-07-10T12:05:25.834Z,
+    __v: 0
+  }
+]
+GET /api/customers/6a4e20a25f1163d326fbb845/orders 304 - 76ms
+GET /api/user/get-user 304 - 80ms
+6a4e20a25f1163d326fbb845 id
+Orders: [
+  {
+    _id: new ObjectId('6a58b98e326883c0cdaea5bc'),
+    orderNumber: 'T-566062-895',
+    customer: new ObjectId('6a4e20a25f1163d326fbb845'),
+    items: [ new ObjectId('6a58b98d326883c0cdaea5ba') ],
+    totalAmount: 500,
+    advanceGiven: 0,
+    balanceDue: 500,
+    discountValue: 0,
+    discountAmount: 0,
+    status: 'active',
+    notes: '',
+    isArchived: false,
+    boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+    additionalCharges: [],
+    createdAt: 2026-07-16T10:59:26.064Z,
+    updatedAt: 2026-07-16T10:59:26.064Z,
+    __v: 0
+  },
+  {
+    _id: new ObjectId('6a50e0053de15c542ad085ec'),
+    orderNumber: 'T-125834-507',
+    customer: new ObjectId('6a4e20a25f1163d326fbb845'),
+    items: [ new ObjectId('6a50e0053de15c542ad085ea') ],
+    totalAmount: 25555,
+    advanceGiven: 0,
+    balanceDue: 25555,
+    discountValue: 0,
+    discountAmount: 0,
+    status: 'active',
+    notes: '',
+    isArchived: false,
+    boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+    additionalCharges: [],
+    createdAt: 2026-07-10T12:05:25.834Z,
+    updatedAt: 2026-07-10T12:05:25.834Z,
+    __v: 0
+  }
+]
+GET /api/customers/6a4e20a25f1163d326fbb845/orders 304 - 78ms
+Fetched customer: {
+  _id: new ObjectId('6a4e20a25f1163d326fbb845'),
+  name: 'Neeraja Sunny',
+  phone: '123456789',
+  email: 'neerajasunny01@gmail.com',
+  address: 'Pathickal (H) , Rayamangalam P.O , Kuruppampady',
+  city: 'Ernakulam',
+  state: 'Kerala',
+  postalCode: '683545',
+  gender: 'female',
+  boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+  createdAt: 2026-07-08T10:04:18.263Z,
+  updatedAt: 2026-07-08T10:04:18.263Z,
+  __v: 0
+}
+GET /api/customers/6a4e20a25f1163d326fbb845 304 - 82ms
+GET /api/user/get-user 304 - 72ms
+GET /api/staff/get 304 - 138ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 148ms
+GET /api/staff/get 304 - 138ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 134ms
+PATCH /api/orders/6a58b98e326883c0cdaea5bc/discount 200 - 163ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 200 - 165ms
+GET /api/user/get-user 304 - 89ms
+GET /api/user/get-user 304 - 114ms
+GET /api/boutique/daily-limit 304 - 98ms
+GET /api/orders/all 304 - 212ms
+GET /api/boutique/daily-limit 304 - 97ms
+GET /api/orders/all 304 - 180ms
+GET /api/user/get-user 401 - 29ms
+POST /api/token/refresh 200 - 0ms
+GET /api/user/get-user 304 - 91ms
+GET /api/user/get-user 304 - 90ms
+GET /api/user/get-user 304 - 89ms
+GET /api/enquiries 304 - 90ms
+GET /api/customers 304 - 136ms
+GET /api/orders/all 304 - 154ms
+GET /api/enquiries 304 - 88ms
+GET /api/customers 304 - 134ms
+GET /api/orders/all 304 - 189ms
+GET /api/user/get-user 304 - 91ms
+GET /api/enquiries 304 - 72ms
+GET /api/boutique/active 304 - 91ms
+GET /api/customers 304 - 134ms
+GET /api/orders/all 304 - 182ms
+GET /api/user/get-user 304 - 96ms
+GET /api/user/get-user 304 - 96ms
+GET /api/user/get-user 304 - 95ms
+GET /api/orders/all?limit=50 304 - 186ms
+GET /api/user/get-user 304 - 94ms
+GET /api/boutique/my-boutiques 304 - 92ms
+GET /api/boutique/my-boutiques 304 - 92ms
+GET /api/boutique/daily-limit 304 - 90ms
+GET /api/boutique/daily-limit 304 - 92ms
+GET /api/user/get-user 304 - 96ms
+GET /api/orders/all?limit=50 304 - 194ms
+GET /api/user/get-user 304 - 94ms
+GET /api/customers 304 - 135ms
+GET /api/customers 304 - 402ms
+GET /api/customers 401 - 1ms
+GET /api/user/get-user 401 - 0ms
+POST /api/token/refresh 200 - 1ms
+GET /api/user/get-user 304 - 72ms
+GET /api/customers 304 - 113ms
+GET /api/boutique/active 304 - 78ms
+GET /api/user/get-user 304 - 91ms
+GET /api/boutique/daily-limit 304 - 92ms
+GET /api/orders/all 304 - 194ms
+GET /api/boutique/daily-limit 304 - 84ms
+GET /api/orders/all 304 - 170ms
+GET /api/user/get-user 304 - 92ms
+GET /api/user/get-user 304 - 90ms
+GET /api/orders/all?limit=50 304 - 214ms
+GET /api/user/get-user 304 - 85ms
+GET /api/revenue/daily?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 304 - 90ms
+GET /api/revenue/summary?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 304 - 96ms
+GET /api/revenue/daily?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 304 - 83ms
+GET /api/revenue/summary?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 304 - 84ms
+GET /api/user/get-user 304 - 70ms
+GET /api/enquiries 304 - 90ms
+GET /api/customers 304 - 148ms
+GET /api/orders/all 304 - 186ms
+GET /api/enquiries 304 - 104ms
+GET /api/customers 304 - 136ms
+GET /api/orders/all 304 - 183ms
+GET /api/user/get-user 401 - 3ms
+POST /api/token/refresh 200 - 2ms
+GET /api/user/get-user 304 - 86ms
+GET /api/orders/all?limit=50 304 - 208ms
+GET /api/user/get-user 304 - 87ms
+GET /api/customers 304 - 399ms
+GET /api/customers 304 - 127ms
+6a4e20a25f1163d326fbb845 id
+GET /api/user/get-user 304 - 86ms
+Orders: [
+  {
+    _id: new ObjectId('6a58b98e326883c0cdaea5bc'),
+    orderNumber: 'T-566062-895',
+    customer: new ObjectId('6a4e20a25f1163d326fbb845'),
+    items: [ new ObjectId('6a58b98d326883c0cdaea5ba') ],
+    totalAmount: 500,
+    advanceGiven: 0,
+    balanceDue: 500,
+    discountValue: 0,
+    discountAmount: 0,
+    status: 'active',
+    notes: '',
+    isArchived: false,
+    boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+    additionalCharges: [],
+    createdAt: 2026-07-16T10:59:26.064Z,
+    updatedAt: 2026-07-28T08:49:34.289Z,
+    __v: 0,
+    discountType: 'fixed'
+  },
+  {
+    _id: new ObjectId('6a50e0053de15c542ad085ec'),
+    orderNumber: 'T-125834-507',
+    customer: new ObjectId('6a4e20a25f1163d326fbb845'),
+    items: [ new ObjectId('6a50e0053de15c542ad085ea') ],
+    totalAmount: 25555,
+    advanceGiven: 0,
+    balanceDue: 25555,
+    discountValue: 0,
+    discountAmount: 0,
+    status: 'active',
+    notes: '',
+    isArchived: false,
+    boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+    additionalCharges: [],
+    createdAt: 2026-07-10T12:05:25.834Z,
+    updatedAt: 2026-07-10T12:05:25.834Z,
+    __v: 0
+  }
+]
+GET /api/customers/6a4e20a25f1163d326fbb845/orders 200 - 95ms
+Fetched customer: {
+  _id: new ObjectId('6a4e20a25f1163d326fbb845'),
+  name: 'Neeraja Sunny',
+  phone: '123456789',
+  email: 'neerajasunny01@gmail.com',
+  address: 'Pathickal (H) , Rayamangalam P.O , Kuruppampady',
+  city: 'Ernakulam',
+  state: 'Kerala',
+  postalCode: '683545',
+  gender: 'female',
+  boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+  createdAt: 2026-07-08T10:04:18.263Z,
+  updatedAt: 2026-07-08T10:04:18.263Z,
+  __v: 0
+}
+GET /api/customers/6a4e20a25f1163d326fbb845 304 - 98ms
+6a4e20a25f1163d326fbb845 id
+Orders: [
+  {
+    _id: new ObjectId('6a58b98e326883c0cdaea5bc'),
+    orderNumber: 'T-566062-895',
+    customer: new ObjectId('6a4e20a25f1163d326fbb845'),
+    items: [ new ObjectId('6a58b98d326883c0cdaea5ba') ],
+    totalAmount: 500,
+    advanceGiven: 0,
+    balanceDue: 500,
+    discountValue: 0,
+    discountAmount: 0,
+    status: 'active',
+    notes: '',
+    isArchived: false,
+    boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+    additionalCharges: [],
+    createdAt: 2026-07-16T10:59:26.064Z,
+    updatedAt: 2026-07-28T08:49:34.289Z,
+    __v: 0,
+    discountType: 'fixed'
+  },
+  {
+    _id: new ObjectId('6a50e0053de15c542ad085ec'),
+    orderNumber: 'T-125834-507',
+    customer: new ObjectId('6a4e20a25f1163d326fbb845'),
+    items: [ new ObjectId('6a50e0053de15c542ad085ea') ],
+    totalAmount: 25555,
+    advanceGiven: 0,
+    balanceDue: 25555,
+    discountValue: 0,
+    discountAmount: 0,
+    status: 'active',
+    notes: '',
+    isArchived: false,
+    boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+    additionalCharges: [],
+    createdAt: 2026-07-10T12:05:25.834Z,
+    updatedAt: 2026-07-10T12:05:25.834Z,
+    __v: 0
+  }
+]
+GET /api/customers/6a4e20a25f1163d326fbb845/orders 304 - 83ms
+Fetched customer: {
+  _id: new ObjectId('6a4e20a25f1163d326fbb845'),
+  name: 'Neeraja Sunny',
+  phone: '123456789',
+  email: 'neerajasunny01@gmail.com',
+  address: 'Pathickal (H) , Rayamangalam P.O , Kuruppampady',
+  city: 'Ernakulam',
+  state: 'Kerala',
+  postalCode: '683545',
+  gender: 'female',
+  boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+  createdAt: 2026-07-08T10:04:18.263Z,
+  updatedAt: 2026-07-08T10:04:18.263Z,
+  __v: 0
+}
+GET /api/customers/6a4e20a25f1163d326fbb845 304 - 87ms
+GET /api/user/get-user 304 - 86ms
+GET /api/customers 304 - 129ms
+GET /api/customers 304 - 133ms
+GET /api/user/get-user 304 - 87ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 200 - 103ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 304 - 112ms
+GET /api/user/get-user 304 - 88ms
+GET /api/user/get-user 304 - 89ms
+GET /api/orders/all?limit=50 304 - 204ms
+GET /api/user/get-user 304 - 99ms
+GET /api/customers 304 - 151ms
+GET /api/customers 304 - 135ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 304 - 114ms
+GET /api/user/get-user 304 - 119ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 304 - 88ms
+GET /api/user/get-user 304 - 83ms
+GET /api/orders/create 500 - 95ms
+GET /api/user/get-user 304 - 142ms
+GET /api/orders/create 500 - 45ms
+GET /api/staff/get 304 - 186ms
+GET /api/staff/get 304 - 138ms
+GET /api/orders/create 500 - 44ms
+GET /api/user/get-user 304 - 86ms
+GET /api/staff/get 304 - 112ms
+GET /api/boutique/active 304 - 350ms
+GET /api/user/get-user 304 - 78ms
+GET /api/orders/all?limit=50 304 - 173ms
+GET /api/user/get-user 304 - 86ms
+GET /api/customers 304 - 159ms
+GET /api/customers 304 - 131ms
+GET /api/user/get-user 304 - 89ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 304 - 95ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 304 - 71ms
+GET /api/user/get-user 401 - 2ms
+POST /api/token/refresh 200 - 0ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 401 - 1ms
+POST /api/token/refresh 200 - 1ms
+GET /api/user/get-user 304 - 82ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 304 - 95ms
+GET /api/boutique/active 304 - 86ms
+GET /api/user/get-user 304 - 88ms
+GET /api/user/get-user 304 - 84ms
+GET /api/boutique/active 304 - 84ms
+GET /api/user/get-user 304 - 87ms
+GET /api/boutique/active 304 - 84ms
+GET /api/user/get-user 304 - 106ms
+GET /api/boutique/active 304 - 83ms
+GET /api/user/get-user 304 - 84ms
+GET /api/boutique/active 304 - 84ms
+GET /api/user/get-user 304 - 83ms
+GET /api/boutique/active 304 - 86ms
+GET /api/user/get-user 304 - 89ms
+GET /api/boutique/active 304 - 95ms
+GET /api/user/get-user 304 - 90ms
+GET /api/boutique/active 304 - 94ms
+GET /api/orders/all 401 - 25ms
+GET /api/orders/all 401 - 1ms
+GET /api/user/get-user 401 - 1ms
+GET /api/boutique/daily-limit 401 - 4ms
+POST /api/token/refresh 200 - 10ms
+GET /api/boutique/daily-limit 401 - 0ms
+POST /api/token/refresh 200 - 1ms
+GET /api/user/get-user 304 - 127ms
+GET /api/boutique/daily-limit 304 - 127ms
+GET /api/orders/all 304 - 248ms
+GET /api/boutique/daily-limit 304 - 114ms
+GET /api/orders/all 304 - 205ms
+GET /api/user/get-user 304 - 104ms
+GET /api/orders/all?limit=50 304 - 200ms
+GET /api/user/get-user 304 - 94ms
+GET /api/customers 304 - 182ms
+GET /api/customers 304 - 151ms
+GET /api/user/get-user 304 - 95ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 304 - 97ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 304 - 92ms
+GET /api/user/get-user 304 - 102ms
+GET /api/user/get-user 304 - 86ms
+GET /api/boutique/active 304 - 80ms
+GET /api/user/get-user 304 - 80ms
+GET /api/boutique/active 304 - 78ms
+GET /api/user/get-user 304 - 78ms
+GET /api/boutique/active 304 - 83ms
+GET /api/user/get-user 401 - 24ms
+POST /api/token/refresh 200 - 4ms
+GET /api/user/get-user 304 - 77ms
+GET /api/user/get-user 304 - 79ms
+GET /api/enquiries 304 - 146ms
+GET /api/user/get-user 304 - 140ms
+GET /api/enquiries 304 - 77ms
+GET /api/orders/all 304 - 440ms
+GET /api/customers 304 - 445ms
+GET /api/customers 304 - 124ms
+GET /api/orders/all 304 - 215ms
+GET /api/user/get-user 304 - 91ms
+GET /api/staff/get 304 - 128ms
+GET /api/staff/get 304 - 119ms
+GET /api/user/get-user 304 - 82ms
+GET /api/revenue/daily?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 304 - 91ms
+GET /api/revenue/summary?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 304 - 95ms
+GET /api/revenue/daily?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 304 - 77ms
+GET /api/revenue/summary?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 304 - 95ms
+GET /api/user/get-user 304 - 81ms
+GET /api/staff/get 304 - 141ms
+GET /api/staff/get 304 - 154ms
+GET /api/revenue/summary?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 304 - 78ms
+GET /api/user/get-user 304 - 79ms
+GET /api/revenue/daily?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 304 - 94ms
+GET /api/revenue/summary?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 304 - 80ms
+GET /api/revenue/daily?period=daily&date=2026-07-28&week=2026-W31&month=2026-07&year=2026 304 - 90ms
+GET /api/boutique/my-boutiques 304 - 84ms
+GET /api/user/get-user 304 - 95ms
+GET /api/boutique/my-boutiques 304 - 82ms
+GET /api/boutique/daily-limit 304 - 93ms
+GET /api/boutique/daily-limit 304 - 93ms
+GET /api/user/get-user 304 - 93ms
+GET /api/orders/all?limit=50 304 - 470ms
+GET /api/user/get-user 304 - 82ms
+GET /api/customers 304 - 118ms
+GET /api/customers 304 - 120ms
+GET /api/boutique/daily-limit 304 - 83ms
+GET /api/user/get-user 304 - 85ms
+GET /api/orders/all 304 - 165ms
+GET /api/boutique/daily-limit 304 - 77ms
+GET /api/orders/all 304 - 164ms
+GET /api/user/get-user 304 - 82ms
+GET /api/user/get-user 304 - 81ms
+GET /api/user/get-user 304 - 96ms
+GET /api/enquiries 304 - 90ms
+GET /api/customers 304 - 125ms
+GET /api/orders/all 304 - 174ms
+GET /api/enquiries 304 - 81ms
+GET /api/customers 304 - 113ms
+GET /api/orders/all 304 - 163ms
+GET /api/user/get-user 304 - 123ms
+GET /api/boutique/my-boutiques 304 - 163ms
+GET /api/boutique/my-boutiques 304 - 76ms
+GET /api/boutique/active 304 - 139ms
+GET /api/enquiries 304 - 120ms
+GET /api/user/get-user 304 - 123ms
+GET /api/customers 304 - 149ms
+GET /api/orders/all 304 - 219ms
+GET /api/boutique/active 304 - 82ms
+GET /api/enquiries 304 - 76ms
+GET /api/customers 304 - 120ms
+GET /api/orders/all 304 - 154ms
+POST /api/auth/logout 200 - 13ms
+Email sent successfully with Gmail SMTP
+POST /api/auth/forgot-password 200 - 3368ms
+POST /api/auth/reset-password 400 - 1ms
+POST /api/auth/reset-password 200 - 353ms
+POST /api/auth/login 200 - 332ms
+GET /api/user/get-user 304 - 80ms
+GET /api/user/get-user 304 - 166ms
+GET /api/enquiries 304 - 226ms
+GET /api/customers 304 - 269ms
+GET /api/boutique/active 304 - 421ms
+GET /api/orders/all 304 - 528ms
+GET /api/user/get-user 304 - 81ms
+GET /api/customers 304 - 130ms
+GET /api/customers 304 - 131ms
+GET /api/boutique/daily-limit 304 - 77ms
+GET /api/user/get-user 304 - 81ms
+GET /api/boutique/daily-limit 304 - 76ms
+GET /api/orders/all 304 - 174ms
+GET /api/orders/all 304 - 184ms
+GET /api/boutique/my-boutiques 304 - 83ms
+GET /api/user/get-user 304 - 90ms
+GET /api/boutique/my-boutiques 304 - 80ms
+GET /api/boutique/daily-limit 304 - 84ms
+GET /api/boutique/daily-limit 304 - 86ms
+GET /api/user/get-user 304 - 88ms
+GET /api/customers 304 - 121ms
+GET /api/customers 304 - 123ms
+GET /api/user/get-user 304 - 80ms
+GET /api/staff/get 304 - 134ms
+GET /api/staff/get 304 - 130ms
+GET /api/user/get-user 304 - 77ms
+GET /api/revenue/summary?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 200 - 92ms
+GET /api/revenue/daily?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 200 - 97ms
+GET /api/revenue/summary?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 81ms
+GET /api/revenue/daily?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 88ms
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+GET /api/revenue/summary?period=monthly&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 200 - 458ms
+GET /api/revenue/summary?period=yearly&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 200 - 87ms
+GET /api/revenue/daily?period=yearly&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 200 - 100ms
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+GET /api/revenue/breakdown/2026-07-08 304 - 482ms
+GET /api/user/get-user 304 - 472ms
+GET /api/revenue/breakdown/2026-07-08 304 - 95ms
+GET /api/revenue/summary?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 82ms
+GET /api/revenue/daily?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 107ms
+GET /api/user/get-user 304 - 102ms
+GET /api/revenue/summary?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 78ms
+GET /api/revenue/daily?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 95ms
+GET /api/user/get-user 304 - 85ms
+GET /api/staff/get 304 - 142ms
+GET /api/staff/get 304 - 132ms
+POST /api/auth/verify-reset-code 400 - 1ms
+GET /api/user/get-user 304 - 101ms
+GET /api/user/get-user 304 - 100ms
+POST /api/auth/logout 200 - 2ms
+POST /api/auth/forgot-password 404 - 46ms
+Email sent successfully with Gmail SMTP
+POST /api/auth/forgot-password 200 - 3412ms
+POST /api/auth/verify-reset-code 200 - 108ms
+GET /api/user/get-user 401 - 6ms
+GET /api/revenue/daily?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 401 - 1ms
+GET /api/revenue/summary?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 401 - 1ms
+POST /api/token/refresh 401 - 0ms
+GET /api/revenue/daily?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 401 - 0ms
+GET /api/revenue/summary?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 401 - 1ms
+POST /api/token/refresh 401 - 1ms
+POST /api/auth/login 200 - 519ms
+GET /api/user/get-user 304 - 93ms
+GET /api/user/get-user 304 - 117ms
+GET /api/boutique/active 304 - 111ms
+GET /api/enquiries 304 - 122ms
+GET /api/customers 304 - 177ms
+GET /api/orders/all 304 - 291ms
+GET /api/revenue/summary?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 90ms
+GET /api/revenue/daily?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 92ms
+GET /api/user/get-user 304 - 110ms
+GET /api/revenue/daily?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 93ms
+GET /api/revenue/summary?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 101ms
+GET /api/revenue/daily?period=yearly&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 96ms
+GET /api/revenue/summary?period=yearly&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 95ms
+GET /api/revenue/summary?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 99ms
+GET /api/revenue/daily?period=daily&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 98ms
+GET /api/revenue/summary?period=weekly&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 200 - 99ms
+GET /api/revenue/daily?period=weekly&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 200 - 100ms
+GET /api/revenue/daily?period=monthly&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 91ms
+GET /api/revenue/summary?period=monthly&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 99ms
+GET /api/revenue/daily?period=yearly&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 100ms
+GET /api/revenue/summary?period=yearly&date=2026-07-29&week=2026-W31&month=2026-07&year=2026 304 - 138ms
+GET /api/boutique/my-boutiques 304 - 98ms
+GET /api/user/get-user 304 - 103ms
+GET /api/boutique/my-boutiques 304 - 90ms
+GET /api/boutique/daily-limit 304 - 94ms
+GET /api/boutique/daily-limit 304 - 94ms
+GET /api/user/get-user 304 - 94ms
+GET /api/orders/all?limit=50 304 - 199ms
+GET /api/user/get-user 304 - 97ms
+GET /api/staff/get 304 - 174ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 229ms
+GET /api/staff/get 304 - 149ms
+GET /api/orders/6a58b98e326883c0cdaea5bc 304 - 179ms
+GET /api/user/get-user 304 - 85ms
+GET /api/orders/all?limit=50 304 - 172ms
+GET /api/user/get-user 304 - 97ms
+GET /api/staff/get 304 - 134ms
+GET /api/orders/6a50e0053de15c542ad085ec 200 - 148ms
+GET /api/staff/get 304 - 134ms
+GET /api/orders/6a50e0053de15c542ad085ec 304 - 160ms
+GET /api/user/get-user 304 - 98ms
+GET /api/orders/all?limit=50 304 - 207ms
+GET /api/user/get-user 304 - 122ms
+GET /api/staff/get 304 - 129ms
+GET /api/orders/6a460b38d582a104323cb4bf 200 - 178ms
+GET /api/staff/get 304 - 143ms
+GET /api/orders/6a460b38d582a104323cb4bf 304 - 154ms
+GET /api/user/get-user 304 - 103ms
+GET /api/orders/all?limit=50 304 - 223ms
+GET /api/user/get-user 304 - 92ms
+GET /api/orders/6a50e0053de15c542ad085ec 304 - 146ms
+GET /api/staff/get 304 - 152ms
+GET /api/orders/6a50e0053de15c542ad085ec 304 - 156ms
+GET /api/staff/get 304 - 131ms
+PATCH /api/orders/6a50e0053de15c542ad085ec/add-extra-charge 200 - 159ms
+GET /api/orders/6a50e0053de15c542ad085ec 200 - 171ms
+PATCH /api/orders/6a50e0053de15c542ad085ec/discount 200 - 172ms
+GET /api/orders/6a50e0053de15c542ad085ec 200 - 140ms
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+GET /api/user/get-user 304 - 114ms
+GET /api/orders/all?limit=50 304 - 167ms
+GET /api/user/get-user 304 - 80ms
+GET /api/customers 304 - 113ms
+GET /api/customers 304 - 106ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 304 - 76ms
+GET /api/user/get-user 304 - 79ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 304 - 71ms
+Fetched customer: {
+  _id: new ObjectId('6a69bd5759c5a2a7dc05efcd'),
+  name: 'asdfghj',
+  phone: '1234567890',
+  email: 'tedff.gmail.com',
+  address: 'esrdytfuyguh',
+  city: 'fyfg',
+  state: 'Kerala',
+  postalCode: '683545',
+  gender: 'male',
+  boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+  createdAt: 2026-07-29T08:44:07.803Z,
+  updatedAt: 2026-07-29T08:44:07.803Z,
+  __v: 0
+}
+GET /api/customers/6a69bd5759c5a2a7dc05efcd 304 - 79ms
+GET /api/user/get-user 304 - 80ms
+Fetched customer: {
+  _id: new ObjectId('6a69bd5759c5a2a7dc05efcd'),
+  name: 'asdfghj',
+  phone: '1234567890',
+  email: 'tedff.gmail.com',
+  address: 'esrdytfuyguh',
+  city: 'fyfg',
+  state: 'Kerala',
+  postalCode: '683545',
+  gender: 'male',
+  boutique: new ObjectId('6a327cf90acffdbd5bfa90da'),
+  createdAt: 2026-07-29T08:44:07.803Z,
+  updatedAt: 2026-07-29T08:44:07.803Z,
+  __v: 0
+}
+GET /api/customers/6a69bd5759c5a2a7dc05efcd 304 - 72ms
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+[31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+GET /api/outfits/get?userId=CURRENT_USER_ID 304 - 274ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 304 - 397ms
+GET /api/outfits/get?userId=CURRENT_USER_ID 304 - 504ms
+DELETE /api/outfits/6a69ba9059c5a2a7dc05ef04 200 - 534ms
+DELETE /api/outfits/6a69baae59c5a2a7dc05ef0f 200 - 686ms
+DELETE /api/outfits/6a69baf559c5a2a7dc05ef1a 200 - 686ms
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node src/server.ts`[39m
+◇ injected env (10) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+MongoDB Connected Successfully
+Server listening on http://localhost:4000
