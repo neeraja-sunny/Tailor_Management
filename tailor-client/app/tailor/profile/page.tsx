@@ -29,7 +29,7 @@ export default function ProfilePage() {
       }).catch(() => setProfileDetails(null));
     }, [user?.role]);
 
-    const profileImage = user?.userPhoto || profileDetails?.userPhoto || "/default.png";
+    const profileImage = user?.userPhoto || profileDetails?.userPhoto || "/images/tailor profile.png";
 
   const handleDeleteAccount = async () => {
     setDeletingAccount(true);

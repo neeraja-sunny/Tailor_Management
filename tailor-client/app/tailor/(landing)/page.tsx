@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import WebpImage from "@/components/WebpImage";
 import { ArrowRight, CalendarDays, FileText, Sparkles, Users } from "lucide-react";
+import { useAuth } from "@/app/context/AuthContext";
 
 const logos = [
   "/logos/burberry.png",
@@ -56,10 +57,12 @@ const editorialHeroSlides = [
 ];
 
 export default function TailorLandingPage() {
+    const { user, logout, loading } = useAuth()
   const movingLogos = [...logos, ...logos];
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
   const heroTouchStartX = useRef<number | null>(null);
   const heroDidSwipe = useRef(false);
+    const isLoggedIn = !!user
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -116,8 +119,8 @@ export default function TailorLandingPage() {
           <h1 className="  mt-4 max-w-[900px] text-[clamp(3rem,7vw,6.4rem)] font-medium leading-[0.95] tracking-[-0.035em]">Your craft. Beautifully organised.</h1>
           <p className=" mt-7 max-w-2xl text-start flex justifty-start leading-7 text-white md:text-xl md:leading-8"   style={{fontWeight:200}}>Bring customers, measurements, orders and payments into one thoughtful workspace made for modern boutiques.</p>
           <div className="mt-9 flex flex-col items-start justify-start gap-3 sm:flex-row">
-            <Link href="/auth" className="inline-flex items-center gap-2 border border-white/80 bg-white/5 px-8 py-4 text-sm font-light text-white backdrop-blur-sm transition duration-300 hover:bg-white hover:text-[#151515] md:text-base">Start with TailorPro <ArrowRight size={18} /></Link>
-            <a href="#features" className="inline-flex items-center gap-2 px-7 py-4 text-sm font-light text-white transition hover:text-white/65 md:text-base">Explore the workspace <ArrowRight size={17} /></a>
+            <Link href={isLoggedIn ? "/tailor/dashboard" : "/tailor"} className="inline-flex items-center gap-2 border border-white/80 bg-white/5 px-8 py-4 text-sm font-light text-white backdrop-blur-sm transition duration-300 hover:bg-white hover:text-[#151515] md:text-base">Start with TailorPro <ArrowRight size={18} /></Link>
+            <a href="#features" className="inline-flex items-center gap-2 px-7 py-4 text-sm font-light text-white transition hover:text-white/65 md:text-base">Explore the features <ArrowRight size={17} /></a>
           </div>
         </div>
         <div className="absolute bottom-7 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2" aria-label={`Hero image ${activeHeroSlide + 1} of ${editorialHeroSlides.length}`}>
@@ -302,8 +305,15 @@ export default function TailorLandingPage() {
             {/* <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/75 md:text-sm">Made for the way boutiques work</p> */}
             <h2 className="font-PlayfairDisplay mt-4 text-5xl font-medium leading-[0.98] tracking-[-0.035em] md:text-7xl">Made with care. Managed with clarity.</h2>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-white/80 md:text-xl md:leading-8">Give every order, fitting and hand-finished detail the attention it deserves.</p>
-            <Link href="/auth" className="mt-9 inline-flex items-center gap-2 border border-white/80 bg-white/5 px-9 py-4 text-sm font-semibold text-white backdrop-blur-sm transition duration-300 hover:bg-white hover:text-[#151515] md:text-base">Begin with TailorPro <ArrowRight size={18} /></Link>
-          </div>
+<Link href={isLoggedIn ? "/tailor/dashboard" : "/tailor"} className=" mt-7 u-btn" type="button">
+  <div className="u-btn-glass u-btn-front">
+    <span className="u-btn-text">Begin with TailorPro</span>
+  </div>
+
+  <div className="u-btn-glass u-btn-back">
+    <span className="u-btn-text">Begin with TailorPro</span>
+  </div>
+</Link>          </div>
         </div>
       </section>
 
@@ -403,7 +413,7 @@ function StoryGallery() {
   }, []);
 
   return (
-    <section aria-label="TailorPro stories" className="bg-[#f5f5f7] py-24 md:py-32">
+    <section id="features" aria-label="TailorPro stories" className="bg-[#f5f5f7] py-24 md:py-32">
       <div className="px-5 text-center md:px-8">
         <h2 className="mx-auto mt-3 max-w-4xl text-4xl font-semibold tracking-[-0.045em] md:text-7xl">
           Your whole boutique. In motion.

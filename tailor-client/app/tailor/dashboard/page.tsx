@@ -49,6 +49,7 @@ type Order = {
   advanceGiven?: number;
   balanceDue?: number;
   createdAt: string;
+  deliveredAt?: string;
   customer?: { _id?: string; name?: string };
   items?: OrderItem[];
 };
@@ -78,6 +79,7 @@ export default function Dashboard() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [customers, setCustomers] = useState<any[]>([]);
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
+  const [revenueTotals, setRevenueTotals] = useState({ current: 0, previous: 0 });
   const [activityTab, setActivityTab] = useState<ActivityTab>("enquiries");
   const [orderTab, setOrderTab] = useState<OrderTab>("due");
   const [enquiryOpen, setEnquiryOpen] = useState(false);
@@ -92,7 +94,7 @@ export default function Dashboard() {
     if (!user) return;
     let active = true;
 
-    Promise.all([
+    const loadDashboard = () => Promise.all([
       api.get("/api/orders/all"),
       api.get("/api/customers"),
       api.get("/api/enquiries"),
@@ -114,10 +116,36 @@ export default function Dashboard() {
         if (active) setLoading(false);
       });
 
+    loadDashboard();
+    const refreshDashboard = () => loadDashboard();
+    window.addEventListener("pageshow", refreshDashboard);
+    window.addEventListener("focus", refreshDashboard);
+
     return () => {
       active = false;
+      window.removeEventListener("pageshow", refreshDashboard);
+      window.removeEventListener("focus", refreshDashboard);
     };
   }, [user?.activeBoutique, user?.boutique]);
+
+  useEffect(() => {
+    if (!user) return;
+    const { previousStart } = getPeriodRange(period, anchorDate);
+    Promise.all([
+      api.get("/api/revenue/summary", { params: getRevenueQuery(period, anchorDate) }),
+      api.get("/api/revenue/summary", { params: getRevenueQuery(period, previousStart) }),
+    ])
+      .then(([currentResponse, previousResponse]) => {
+        setRevenueTotals({
+          current: Number(currentResponse.data?.totalRevenue) || 0,
+          previous: Number(previousResponse.data?.totalRevenue) || 0,
+        });
+      })
+      .catch(() => {
+        setRevenueTotals({ current: 0, previous: 0 });
+        setError("Unable to load dashboard revenue.");
+      });
+  }, [user?.activeBoutique, user?.boutique, period, anchorDate]);
 
   const today = startOfToday();
   const { start: periodStart, end: periodEnd, previousStart, previousEnd } = getPeriodRange(period, anchorDate);
@@ -166,13 +194,12 @@ const previousCustomers = (Array.isArray(customers) ? customers : []).filter((cu
   const activeOrders = periodOrders.filter((order) => order.status !== "cancelled");
   const previousActiveOrders = previousOrders.filter((order) => order.status !== "cancelled");
   const outstanding = activeOrders.reduce((sum, order) => sum + (order.balanceDue || 0), 0);
-  const deliveredOrders = activeOrders.filter((order) => order.status === "delivered").length;
+  const deliveredOrders = orders.filter((order) =>
+    order.status === "delivered" && inRange(order.deliveredAt, periodStart, periodEnd)
+  ).length;
   const pendingOrders = activeOrders.filter((order) => order.status !== "delivered").length;
-  const totalRevenue = activeOrders.reduce(
-    (sum, order) => sum + (order.advanceGiven || 0),
-    0
-  );
-  const previousRevenue = previousActiveOrders.reduce((sum, order) => sum + (order.advanceGiven || 0), 0);
+  const totalRevenue = revenueTotals.current;
+  const previousRevenue = revenueTotals.previous;
 
   const movePeriod = (amount: number) => {
     setAnchorDate((current) => {
@@ -431,6 +458,26 @@ function getPeriodRange(period: DashboardPeriod, anchor: Date) {
     previousStart,
     previousEnd: start,
   };
+}
+
+function getISOWeekValue(date: Date) {
+  const day = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  day.setUTCDate(day.getUTCDate() + 4 - (day.getUTCDay() || 7));
+  const yearStart = new Date(Date.UTC(day.getUTCFullYear(), 0, 1));
+  const week = Math.ceil(((day.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
+  return `${day.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+}
+
+function getRevenueQuery(period: DashboardPeriod, anchor: Date) {
+  if (period === "day") return { period: "daily", date: toDateInputValue(anchor) };
+  if (period === "week") return { period: "weekly", week: getISOWeekValue(anchor) };
+  if (period === "month") {
+    return {
+      period: "monthly",
+      month: `${anchor.getFullYear()}-${String(anchor.getMonth() + 1).padStart(2, "0")}`,
+    };
+  }
+  return { period: "yearly", year: String(anchor.getFullYear()) };
 }
 
 function percentageChange(current: number, previous: number) {

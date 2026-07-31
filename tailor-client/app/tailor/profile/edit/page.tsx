@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Camera, ChevronLeft, Save } from "lucide-react";
+import { Camera, ChevronLeft, Save, Trash2 } from "lucide-react";
 import api from "@/lib/axios";
 import { uploadToCloudinary } from "@/lib/cloudinary";
 import { useAuth } from "@/app/context/AuthContext";
@@ -66,7 +66,14 @@ export default function EditProfilePage() {
     }
   };
 
-  const profileImage = preview || form.userPhoto || "/default.png";
+  const removeProfilePhoto = () => {
+    if (preview) URL.revokeObjectURL(preview);
+    setPhotoFile(null);
+    setPreview("");
+    update("userPhoto", "");
+  };
+
+  const profileImage = preview || form.userPhoto || "/images/tailor profile.png";
 
   return (
     <main className="profile-page mx-auto mt-12 max-w-3xl px-4 pb-12">
@@ -84,7 +91,19 @@ export default function EditProfilePage() {
         <div className="space-y-8 p-6 sm:p-8">
           <div className="flex flex-col items-center text-center">
             <div className="relative">
+              
               <img src={profileImage} alt="Profile preview" className="h-44 w-44 rounded-full border-4 border-white object-cover shadow-md ring-1 ring-gray-300 sm:h-52 sm:w-52" />
+              {(preview || form.userPhoto) && (
+                <button
+                  type="button"
+                  onClick={removeProfilePhoto}
+                  aria-label="Remove profile photo"
+                  title="Remove profile photo"
+                  className="absolute bottom-2 left-1 grid h-11 w-11 place-items-center rounded-full border-2 border-white bg-white text-red-600 shadow transition hover:border-red-600 hover:bg-red-600 hover:text-white"
+                >
+                  <Trash2 size={18} />
+                </button>
+              )}
               <label className="absolute bottom-2 right-1 grid h-11 w-11 cursor-pointer place-items-center rounded-full border-2 border-white bg-brand-color text-white shadow transition hover:bg-white hover:text-brand-color">
                 <Camera size={18} />
                 <span className="sr-only">Change profile photo</span>

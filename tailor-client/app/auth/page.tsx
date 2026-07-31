@@ -194,7 +194,7 @@ export default function AuthPage() {
           className={`h-full p-6 sm:p-10 lg:p-12 ${mode === "signup" ? "overflow-y-auto" : "overflow-hidden"}`}
         >
           <Link
-            href="/"
+            href="/tailor"
             className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-gray-600 transition hover:text-brand-color/90"
           >
             <ArrowLeft size={17} aria-hidden="true" />

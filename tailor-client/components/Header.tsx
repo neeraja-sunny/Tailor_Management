@@ -4,7 +4,7 @@ import { useAuth } from '@/app/context/AuthContext'
 import { ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState, useEffect } from 'react'
+import { useEffect, useRef, useState } from "react"
 import clsx from 'clsx'
 
 export default function Header() {
@@ -14,6 +14,28 @@ export default function Header() {
 
   const [mounted, setMounted] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const profileMenuRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+  if (!open) return
+
+  const closeOnOutsideClick = (event: MouseEvent) => {
+    const target = event.target as Node
+
+    if (
+      profileMenuRef.current &&
+      !profileMenuRef.current.contains(target)
+    ) {
+      setOpen(false)
+    }
+  }
+
+  document.addEventListener("mousedown", closeOnOutsideClick)
+
+  return () => {
+    document.removeEventListener("mousedown", closeOnOutsideClick)
+  }
+}, [open])
 
   useEffect(() => {
     setMounted(true)
@@ -40,11 +62,11 @@ export default function Header() {
           : 'border-b border-black/10 bg-[#f5f5f7]/95 shadow-[0_1px_30px_rgba(0,0,0,0.06)] backdrop-blur-xl',
       )}
     >
-      <div className="flex h-20 w-full items-center justify-between px-3 md:px-8 lg:px-10">
+      <div className="relative flex h-20 w-full items-center justify-between px-3 md:px-8 lg:px-10">
         
-        {/* Left: Logo */}
-        <div className="flex items-center gap-10">
-          <Link href={isLoggedIn ? "/tailor/dashboard" : "/tailor"} className="flex items-center gap-1 ml-0">
+        {/* Center: Logo */}
+        <div className="relative">
+          <Link href={isLoggedIn ? "/tailor/dashboard" : "/tailor"} className="flex items-center gap-1">
             <img
               src="/dressmaker.png"
               alt="TailorPro Logo"
@@ -59,14 +81,14 @@ export default function Header() {
                 isTransparent ? 'text-white' : 'text-black',
               )}
             >
-              Tailor
-              <span className={isTransparent ? 'text-white' : 'text-[ #1d1d1f]'}>
-                Pro
+              TailorPro
+              <span className={isTransparent ? 'text-white' : 'text-[#1d1d1f]'}>
+               
               </span>
             </span>
           </Link>
 
-          {/* Navigation links — ONLY when logged OUT */}
+          {/* Navigation links — ONLY when logged OUT
           {!loading && !isAccountArea && (
             <nav
               className={clsx(
@@ -90,85 +112,117 @@ export default function Header() {
                 </Link>
               ))}
             </nav>
-          )}
+          )} */}
         </div>
 
         {/* Right side */}
-        <div className="flex items-center justify-end w-full max-w-xs">
+        <div className="flex items-center justify-end w-40 max-w-xs hover:bg-white hover:text-brand-color rounded-[4px]  duration-200">
           {loading ? (
-            <div className="h-12 w-32" aria-hidden="true" />
+            <div className="h-12 flex justify-center w-32"  aria-hidden="true" />
           ) : !isLoggedIn ? (
             <Link
               href="/auth"
-              className="
-                flex text-lg items-center gap-3 
-                px-6 py-3 
-                bg-gray-900 
-                rounded-full 
-                text-white 
-                font-medium 
-                transition-all duration-200 ease-out
-                hover:-translate-y-1 hover:scale-[1.03] hover:shadow-xl shadow-gray-700
-              "
+              className={clsx(
+              "flex items-center justify-center gap-3 w-40 rounded-[4px] bg-transparent px-6 py-3",
+              "text-lg font-medium transition-colors duration-200",
+             isTransparent
+              ? "text-white hover:text-brand-color"
+              : "text-black hover:bg-brand-color hover:text-white",
+             )}
             >
-              Login
-              <span className="flex items-center justify-center h-6 w-6 rounded-full bg-black">
-                <ChevronRight size={16} className="text-white" />
-              </span>
-            </Link>
+          Login
+          <ChevronRight size={17} />
+          </Link>
           ) : (
-            <div className="relative z-[1001]">
-              <button
-                onClick={() => setOpen(!open)}
-                className="  flex text-lg items-center gap-3 
-                px-6 py-3 
-                bg-brand-color 
-                rounded-[4px]
-                text-white 
-                font-medium 
-                transition-all duration-200 ease-out
-                hover:-translate-y-1 hover:scale-[1.03] hover:shadow-xl shadow-gray-700"
-              >
-                {user.fullName || user.email}
-                <ChevronRight
-                  size={16}
-                  className={`transition-transform duration-200 ${
-                    open ? 'rotate-90' : ''
-                  }`}
-                />
-              </button>
+            <div ref={profileMenuRef} className="relative z-[1001]">
+  <button
+    type="button"
+    onClick={() => setOpen((current) => !current)}
+    aria-expanded={open}
+    className={clsx(
+      "relative z-10 flex w-fit items-center justify-center",
+      " px-6 py-3  font-medium",
+      "transition-[border-radius] duration-300",
+      open ? "rounded-t-[4px]" : "rounded-[4px]",
 
-              <div
-                className={`absolute right-0 mt-2 w-40 z-[1002] bg-white rounded-md text-black shadow ${
-                  open ? 'block' : 'hidden'
-                }`}
-              >
-                <Link
-                  href="/tailor/dashboard"
-                  onClick={() => setOpen(false)}
-                  className="block px-6 py-4 hover:bg-gray-100 text-md font-medium"
-                >
-                  Dashboard
-                </Link>
-                <Link
-                  href="/tailor/profile"
-                  onClick={() => setOpen(false)}
-                  className="block px-6 py-4 hover:bg-gray-100 text-md font-medium"
-                >
-                  Profile
-                </Link>
+      isTransparent
+              ? "text-black bg-white"
+              : "text-white  bg-brand-color ",
+    )}
+  >
+    <span className="truncate whitespace-nowrap">
+      {user.fullName || user.email}
+    </span>
 
-                <button
-                  onClick={async () => {
-                    await logout()
-                    window.location.href = '/auth'
-                  }}
-                  className="block w-full text-left px-6 py-4 hover:bg-gray-100 text-md font-medium text-red-500"
-                >
-                  Logout
-                </button>
-              </div>
-            </div>
+    <ChevronRight
+      size={16}
+      className={clsx(
+        "ml-3 shrink-0 transition-transform duration-300 ease-out",
+        open && "rotate-90",
+      )}
+    />
+  </button>
+
+  <div
+    className={clsx(
+      "absolute left-0 top-full w-full origin-top overflow-hidden",
+      "rounded-b-[4px]   shadow-xl",
+      "transition-[transform,opacity,visibility] duration-300 ease-out",
+      open
+        ? "visible scale-y-100 opacity-100"
+        : "invisible scale-y-0 opacity-0",
+
+        isTransparent
+              ? "text-black bg-white"
+              : "text-white  bg-brand-color ",
+    )}
+  >
+    <div className="border-t border-white/20">
+      <Link
+        href="/tailor/dashboard"
+        onClick={() => setOpen(false)}
+        className={clsx("block px-6 py-3 w-full text-start transition-colors hover:bg-white/15",
+
+          isTransparent
+              ? "text-black font-normal hover:bg-black/5"
+              : "text-white  bg-brand-color ",
+        )}
+        
+      >
+        Dashboard
+      </Link>
+
+      <Link
+        href="/tailor/profile"
+        onClick={() => setOpen(false)}
+        className={clsx("block px-6 py-3 w-full text-start transition-colors hover:bg-white/15",
+
+          isTransparent
+              ? "text-black font-normal hover:bg-black/5"
+              : "text-white  bg-brand-color ",
+        )}
+      >
+        Profile
+      </Link>
+
+      <button
+        type="button"
+        onClick={async () => {
+          await logout()
+          window.location.href = "/auth"
+        }}
+        className={clsx("block px-6 w-full text-start py-3 transition-colors hover:bg-white/15",
+
+          isTransparent
+              ? "text-black font-normal hover:bg-black/5"
+              : "text-white  bg-brand-color ",
+        )}
+      >
+        Logout
+      </button>
+    </div>
+  </div>
+</div>
           )}
         </div>
       </div>
